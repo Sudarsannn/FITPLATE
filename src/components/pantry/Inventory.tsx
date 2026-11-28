@@ -83,6 +83,12 @@ export function Inventory() {
         </View>
       </FadeIn>
 
+      {featureFlags.groceryOrders ? (
+        <FadeIn i={2}>
+          <GradientButton title="Fill from my Blinkit orders" variant="glass" onPress={() => router.push('/groceries')} style={{ marginTop: 14 }} />
+        </FadeIn>
+      ) : null}
+
       {featureFlags.fridgeRescue && rows.length ? (
         <FadeIn i={2}>
           <GradientButton title="What can I cook with this?" variant="glass" onPress={() => router.push('/fridge')} style={{ marginTop: 14 }} />

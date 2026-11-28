@@ -36,7 +36,27 @@ export type UserSettings = {
   reminderHours?: { start: number; end: number };
   /** A hot or humid day the person marked on the Water screen. Only counts on that date (hydration Topic 31). */
   heatDay?: { date: string; band: 'warm' | 'hot' | 'very' };
+  /** Past grocery orders read from Blinkit (28 Nov 2026), newest first, last 90 days. Items and prices only, no address or payment. */
+  groceryOrders?: GroceryOrder[];
+  /** Grocery order ids whose items were already added to the pantry. */
+  groceryImported?: string[];
+  /** Ingredients the person marked as used up or thrown away, by key, with when (freshness clock). */
+  groceryUsedUp?: Record<string, number>;
 };
+
+/** One item line of a grocery order. `priceInr` is what was paid for the whole line (all packs). */
+export type GroceryLine = {
+  name: string;
+  variant: string | null;
+  priceInr: number | null;
+  packs: number;
+  packQty: number | null;
+  packUnit: string | null;
+  /** FitPlate research ingredient, when the name matched one. */
+  ingredientId: string | null;
+};
+
+export type GroceryOrder = { id: string; vendor: 'blinkit' | 'instamart' | 'zepto'; placedAt: number | null; total: number | null; items: GroceryLine[] };
 
 export type DoctorLimits = { waterMl?: number | null; sodiumMg?: number | null };
 

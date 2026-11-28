@@ -1,3 +1,4 @@
+import { router } from 'expo-router';
 import * as Linking from 'expo-linking';
 import * as WebBrowser from 'expo-web-browser';
 import { useEffect, useState } from 'react';
@@ -165,6 +166,9 @@ export default function VendorsScreen() {
             </Pressable>
           ))}
           <Text style={[k.muted, { marginTop: 6 }]}>Zomato is parked until it offers an official way in. Food orders go through Swiggy.</Text>
+          <Pressable onPress={() => router.push('/groceries')} accessibilityRole="link" style={{ marginTop: 10 }}>
+            <Text style={{ color: colors.accent, fontWeight: '800' }}>Connect Blinkit orders (My groceries)</Text>
+          </Pressable>
         </Section>
 
         <Section title="Swiggy order history">

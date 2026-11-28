@@ -5,7 +5,9 @@ import { AppState } from 'react-native';
 
 import type { IconName } from '../components/Icon';
 import { featureFlags } from '../config/featureFlags';
-import { researchDishes } from '../data/research';
+import { getIngredient, researchDishes } from '../data/research';
+import { myPrices } from '../services/groceries';
+import { setMyPrices } from '../services/myPriceRegistry';
 import type { Dish as ResearchDish } from '../models/research';
 import type { Doc } from '../models/common';
 import type { SupplementLog, WorkoutSet } from '../models/logs';
@@ -315,6 +317,12 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   const state = useMemo(() => toView(docs), [docs]);
   const ready = authReady && active?.owner === owner;
+
+  // Your real prices (Blinkit orders) feed every cost-to-make lookup.
+  const groceryOrders = docs.settings && !docs.settings.deleted ? docs.settings.groceryOrders : undefined;
+  useEffect(() => {
+    setMyPrices(myPrices(groceryOrders ?? [], getIngredient));
+  }, [groceryOrders]);
 
   const store = useMemo<Store>(() => {
     const today = state.days[dayKey()] ?? emptyDay();

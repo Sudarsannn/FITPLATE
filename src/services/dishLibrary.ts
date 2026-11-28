@@ -5,7 +5,7 @@
  * themselves, so the library grows with every import.
  */
 import { featureFlags } from '../config/featureFlags';
-import { getIngredient } from '../data/research';
+import { pricedIngredient } from './myPriceRegistry';
 import type { AllergenId, Dish } from '../models/research';
 import { ALLERGEN_IDS } from '../models/research';
 import { dishCostToMake, rupeesPer10gProtein, savingVsOrder } from './costToMake';
@@ -160,7 +160,7 @@ export const DISH_SORTS: SortOption<Dish>[] = [
 ];
 
 /** Day 8: cost to make one serving from the bundled ingredient prices. */
-export const makeCost = (d: Pick<Dish, 'ingredients'>) => dishCostToMake(d, getIngredient);
+export const makeCost = (d: Pick<Dish, 'ingredients'>) => dishCostToMake(d, pricedIngredient);
 
 function completeMakeCost(d: Dish): number | null {
   const c = makeCost(d);

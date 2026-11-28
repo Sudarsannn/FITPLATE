@@ -65,6 +65,8 @@ export const featureFlags = {
   vendorLinks: true,
   /** Day 15G1: Blinkit rows in that comparison. ON since 28 Nov 2026 (Blinkit search links). */
   vendorBlinkit: true,
+  /** 28 Nov 2026: Blinkit past orders (phone only) power auto-pantry, your prices, freshness, basket health, restock radar and spend. */
+  groceryOrders: true,
   /** Day 30: "What should I eat?" picks and a workout for today. ON. */
   recommendations: true,
   /** Day 29: Charts and Prices views on the Track tab. ON. */
