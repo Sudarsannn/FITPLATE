@@ -137,3 +137,33 @@ eas credentials -p android             # shows the SHA-1 for Step 8
 If `eas build` says "expo config --json exited with non-zero code", it is
 almost always a missing `npm install`. Run `npx expo config --json` to see the
 real error line and send it to Claude.
+
+## Swiggy and Zepto on the Android app
+
+Works now, nothing to set up: Zepto and Instamart search links per ingredient,
+"Order on Swiggy" (opens Swiggy's search), and Swiggy in labelled **sample**
+mode.
+
+Live Swiggy (real menus and cart) needs the FitPlate server, which runs on the
+Mac. To use it from the Oppo on the same home Wi-Fi (free):
+
+1. Mac: System Settings > Wi-Fi > Details: note the IP address (e.g. `192.168.1.42`).
+   Better: in your router, reserve that IP for the Mac so it never changes.
+2. Mac, in the Fitplate folder (make up a long random key once, e.g. from `openssl rand -hex 24`):
+   `HOST=0.0.0.0 FITPLATE_ACCESS_KEY=<your key> npm run server`
+   macOS may ask to allow incoming connections: Allow.
+3. Expo > Environment variables (preview): set
+   `EXPO_PUBLIC_FITPLATE_API_URL=http://<Mac IP>:8787` and
+   `EXPO_PUBLIC_FITPLATE_API_KEY=<your key>` (Sensitive).
+   The app config allows plain http only when this URL starts with `http://`.
+4. Rebuild (`eas build -p android --profile preview`) and install over the old app.
+5. In the app: Profile > Shopping & vendors > Use real Swiggy > Connect, then paste
+   the `localhost…/callback?code=…` address as described in docs/HOSTED_SERVER.md.
+
+Only works while the Mac is on, the server is running and both are on the same
+Wi-Fi. To work anywhere, host the server (docs/HOSTED_SERVER.md, Oracle free VM in
+docs/ORACLE_SETUP.md) and use its `https://` address in step 3 instead.
+
+Note: if your `.env` has `EXPO_PUBLIC_FITPLATE_API_URL=http://localhost:8787`, the
+phone build gets that too, and "localhost" on a phone is the phone itself, so live
+Swiggy fails there. Change or delete it in the Expo preview environment.
