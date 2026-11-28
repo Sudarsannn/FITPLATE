@@ -32,6 +32,9 @@ export function zeptoTarget(link: string | null | undefined): { url: string; exa
 export const zeptoSearchUrl = (query: string) => `https://www.zepto.com/search?query=${encodeURIComponent(query.trim())}`;
 export const instamartSearchUrl = (query: string) => `https://www.swiggy.com/instamart/search?custom_back=true&query=${encodeURIComponent(query.trim())}`;
 
+/** Blinkit's search results for one ingredient (opens the Blinkit app when it is installed and claims the link). */
+export const blinkitSearchUrl = (query: string) => `https://blinkit.com/s/?q=${encodeURIComponent(query.trim())}`;
+
 export const SWIGGY_DINEOUT = 'https://www.swiggy.com/dineout';
 
 /** Swiggy's own search results for a dish (opens the Swiggy app when it is installed and claims the link). */

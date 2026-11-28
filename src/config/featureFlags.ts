@@ -63,8 +63,8 @@ export const featureFlags = {
   vendorCheckout: false,
   /** Day 15G1: per-vendor price sightings and logo-tap search links on the shopping list. ON once tested. */
   vendorLinks: true,
-  /** Day 15G1: Blinkit rows in that comparison. Stays OFF until Blinkit is hooked up. */
-  vendorBlinkit: false,
+  /** Day 15G1: Blinkit rows in that comparison. ON since 28 Nov 2026 (Blinkit search links). */
+  vendorBlinkit: true,
   /** Day 30: "What should I eat?" picks and a workout for today. ON. */
   recommendations: true,
   /** Day 29: Charts and Prices views on the Track tab. ON. */
