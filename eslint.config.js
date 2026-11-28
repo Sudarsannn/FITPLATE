@@ -7,4 +7,9 @@ module.exports = defineConfig([
   {
     ignores: ['dist/*', '.expo/*'],
   },
+  {
+    // The MCP SDK's subpath exports (…/client/index.js) aren't understood by the import resolver.
+    files: ['server/**'],
+    rules: { 'import/no-unresolved': ['error', { ignore: ['^@modelcontextprotocol/sdk/'] }] },
+  },
 ]);

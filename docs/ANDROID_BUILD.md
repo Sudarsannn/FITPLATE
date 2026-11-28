@@ -144,6 +144,10 @@ Works now, nothing to set up: Zepto and Instamart search links per ingredient,
 "Order on Swiggy" (opens Swiggy's search), and Swiggy in labelled **sample**
 mode.
 
+Live Swiggy (real menus and cart) runs on the always-on Cloudflare server: follow
+docs/SWIGGY_CLOUDFLARE.md (free, no Mac needed once set up). The Mac + home Wi-Fi
+route below still works as a fallback.
+
 Live Swiggy (real menus and cart) needs the FitPlate server, which runs on the
 Mac. To use it from the Oppo on the same home Wi-Fi (free):
 

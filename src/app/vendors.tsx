@@ -103,14 +103,14 @@ export default function VendorsScreen() {
           <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
             <View style={{ flex: 1, paddingRight: 12 }}>
               <Text style={k.strong}>Use real Swiggy</Text>
-              <Text style={k.muted}>{liveAvailable ? 'Needs the FitPlate server running on this computer.' : 'Only on the computer that runs the FitPlate server. Everyone else uses sample data.'}</Text>
+              <Text style={k.muted}>{liveAvailable ? (hostedLogin() ? 'Uses the FitPlate server online.' : 'Needs the FitPlate server running on this computer.') : 'Only on the computer that runs the FitPlate server. Everyone else uses sample data.'}</Text>
             </View>
             <Switch value={mode === 'live'} onValueChange={setLive} disabled={!liveAvailable} accessibilityLabel="Use real Swiggy" />
           </View>
           {mode === 'live' ? (
             <>
               <Notice tone={server?.running ? 'ok' : server ? 'bad' : 'info'}>
-                {server == null ? 'Checking the FitPlate server…' : server.running ? 'FitPlate server is running.' : 'Can’t reach the FitPlate server. Start it with “npm run server”.'}
+                {server == null ? 'Checking the FitPlate server…' : server.running ? 'FitPlate server is running.' : (hostedLogin() ? 'Can’t reach the FitPlate server. Check your internet connection.' : 'Can’t reach the FitPlate server. Start it with “npm run server”.')}
               </Notice>
               <View style={{ marginTop: 10, gap: 8 }}>
                 <ConnectRow label="Instamart" connected={conn?.im} onConnect={() => connect('im')} />

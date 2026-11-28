@@ -13,6 +13,7 @@ import { useStore } from '../../lib/store';
 import { useVendors } from '../../lib/useVendors';
 import { pickProduct } from '../../services/vendors/basket';
 import { PAYMENT_CHECK_GAP_MS, PAYMENT_CHECKS } from '../../services/vendors/config';
+import { hostedLogin } from '../../services/vendors/liveSwiggy';
 import { openExternal } from '../../services/vendors/openApp';
 import { VendorError, type Address, type Cart, type Coupon, type InstamartApi, type PaymentMethod, type VendorProduct } from '../../services/vendors/types';
 import { colors, radius, type } from '../../theme';
@@ -257,7 +258,7 @@ export default function InstamartCheckout() {
         {phase === 'connect' ? (
           <Section title="Connect Swiggy once">
             <Text style={k.body}>A Swiggy page asks for your phone number and the OTP, then brings you back here. FitPlate never sees your Swiggy password or payment details.</Text>
-            {mode === 'live' && server && !server.running ? <Notice tone="warn">The FitPlate server on this computer isn’t running. Start it with `npm run server`, then try again.</Notice> : null}
+            {mode === 'live' && server && !server.running ? <Notice tone="warn">{hostedLogin() ? 'Can’t reach the FitPlate server. Check your internet connection and try again.' : 'The FitPlate server on this computer isn’t running. Start it with `npm run server`, then try again.'}</Notice> : null}
             <GradientButton title="Connect Swiggy" onPress={connect} style={{ marginTop: 12 }} />
           </Section>
         ) : null}
