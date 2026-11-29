@@ -38,3 +38,13 @@ Branch claude/project-thread-wchnlm. Last code commit before this file: 99ef238.
 4. Swiggy's login redirect points at localhost, so the in-app sign-in relies on catching that redirect. Confirm it works on your phone after the new APK.
 5. Build a new APK and rebuild iOS to get the WebView sign-in and splash screen.
 6. Say whether feature requests typed in setup should be visible to you in a list (currently logged in the profile only).
+
+## 4. Update after Sudarsan's real tool list (swiggy-tools.json, 29 Nov)
+
+Checked every call against Swiggy's real schemas. Fixed:
+- update_cart needs `selectedAddressId` and items `{spinId (required), skuId (optional), quantity}`. The app was sending the SKU id where the SPIN id belongs; products now carry the SPIN id first.
+- Instamart has NO coupon tools and NO order-details tool. Coupons now return empty and apply-coupon says it is unavailable; past orders without items stay as they are.
+- check_payment_status and confirm_order need `paasId` (from checkout); track uses get_delivery_status with the address, since track_order needs coordinates. Both are remembered per order for this session only.
+- Food: search_menu `vegFilter` is a number (1 or 0); get_food_orders needs an address (first saved one is used).
+- One "Swiggy" connection: after the first sign-in the second service authorises automatically in the same in-app page. Swiggy issues one login per service, so this relies on the page keeping its Swiggy session. If Swiggy asks for the OTP again, that cannot be avoided from the app. Untested live.
+- Rebuild needed? No for these (over the air + Worker redeploy). The in-app sign-in itself still needs the new APK.

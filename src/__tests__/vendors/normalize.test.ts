@@ -13,3 +13,11 @@ describe('saved addresses show their real text (1.1)', () => {
     expect(a?.line).toBe('221B Baker Street, Marylebone, London');
   });
 });
+
+describe('toProduct uses the SPIN id Swiggy update_cart needs', () => {
+  it('prefers spinId over skuId', () => {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const { toProduct } = require('../../services/vendors/normalize');
+    expect(toProduct({ spinId: 'SPIN1', skuId: 'SKU1', name: 'Milk' }).skuId).toBe('SPIN1');
+  });
+});

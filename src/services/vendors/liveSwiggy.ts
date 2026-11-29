@@ -94,6 +94,12 @@ export async function serverHealth(base = FITPLATE_API_URL): Promise<{ running: 
   }
 }
 
+/** What Swiggy needs later (payment id, address) for each order placed in this session. */
+const placed = new Map<string, { paasId?: string; addressId?: string }>();
+
+/** Swiggy's tool list has no coupon or order-detail tools for Instamart, so those calls are skipped, not sent. */
+const NO_COUPONS = new VendorError('OTHER', 'Swiggy has no coupon tool for Instamart, so coupons are not available here.');
+
 export function createLiveInstamart(): InstamartApi {
   const call = (tool: string, args: Record<string, unknown> = {}) => callSwiggy('im', tool, args);
   return {
@@ -116,24 +122,36 @@ export function createLiveInstamart(): InstamartApi {
     clearCart: async () => {
       await call('clear_cart');
     },
-    listCoupons: async (addressId) => N.toCoupons(await call('list_coupons', { addressId })),
-    applyCoupon: async (addressId, code) => N.toCart(await call('apply_coupon', { addressId, couponCode: code })),
-    getPaymentOptions: async (addressId) => N.toPaymentMethods(await call('get_payment_options', { addressId })),
-    checkout: async (addressId, paymentMethodId) => N.toPlacedOrder(await call('checkout', { addressId, paymentMethod: paymentMethodId })),
-    checkPaymentStatus: async (orderId) => N.toPaymentStatus(await call('check_payment_status', { orderId })),
-    confirmOrder: async (orderId) => {
-      await call('confirm_order', { orderId });
+    listCoupons: async () => [],
+    applyCoupon: async () => {
+      throw NO_COUPONS;
     },
-    trackOrder: async (orderId) => N.toTracking(await call('track_order', { orderId }), orderId),
+    getPaymentOptions: async (addressId) => N.toPaymentMethods(await call('get_payment_options', { addressId })),
+    checkout: async (addressId, paymentMethodId) => {
+      const o = N.toPlacedOrder(await call('checkout', { addressId, paymentMethod: paymentMethodId }));
+      placed.set(o.orderId, { paasId: o.paasId, addressId });
+      return o;
+    },
+    checkPaymentStatus: async (orderId) => {
+      const p = placed.get(orderId);
+      return N.toPaymentStatus(await call('check_payment_status', { orderId, paasId: p?.paasId, addressId: p?.addressId }));
+    },
+    confirmOrder: async (orderId) => {
+      const p = placed.get(orderId);
+      await call('confirm_order', { orderId, paasId: p?.paasId, addressId: p?.addressId });
+    },
+    trackOrder: async (orderId) => {
+      const p = placed.get(orderId);
+      // get_delivery_status needs only the order and address; track_order also wants coordinates.
+      const raw = p?.addressId ? await call('get_delivery_status', { orderId, addressId: p.addressId }) : await call('track_order', { orderId });
+      return N.toTracking(raw, orderId);
+    },
     getOrders: async () => N.toOrders(await call('get_orders')),
     getGroceryOrders: async () => {
       const raw = await call('get_orders');
       const out = N.toGroceryOrderLikes(raw);
       // Some responses list orders without their items: ask for the details of the latest few.
-      for (const o of out.filter((x) => x.items.length === 0).slice(0, 10)) {
-        const d = N.toGroceryOrderLikes({ orders: [{ ...(await call('get_order_details', { orderId: o.id })) as object, id: o.id }] })[0];
-        if (d) o.items = d.items;
-      }
+      // (Swiggy has no order-details tool for Instamart, so orders without items stay as they are.)
       return out;
     },
   };
@@ -146,7 +164,7 @@ export function createLiveFood(): SwiggyFoodApi {
     status: () => status('food'),
     connectUrl: (returnTo) => connectUrl('food', returnTo),
     getAddresses: async () => N.toAddresses(await call('get_addresses')),
-    searchMenu: async (query, addressId, vegOnly) => N.toMenu(await call('search_menu', { query, addressId, vegFilter: vegOnly })),
+    searchMenu: async (query, addressId, vegOnly) => N.toMenu(await call('search_menu', { query, addressId, vegFilter: vegOnly ? 1 : 0 })),
     searchRestaurants: async (query, addressId) => N.toRestaurants(await call('search_restaurants', { query, addressId })),
     getRestaurantMenu: async (restaurantId, addressId) => N.toMenu(await call('get_restaurant_menu', { restaurantId, addressId }), { id: restaurantId, name: null }),
     updateFoodCart: async (addressId, restaurantId, items) => N.toFoodCart(await call('update_food_cart', { addressId, restaurantId, items })),
@@ -155,13 +173,25 @@ export function createLiveFood(): SwiggyFoodApi {
       await call('flush_food_cart');
     },
     getPaymentOptions: async (addressId) => N.toPaymentMethods(await call('get_payment_options', { addressId })),
-    placeFoodOrder: async (addressId, paymentMethodId) => N.toPlacedOrder(await call('place_food_order', { addressId, paymentMethod: paymentMethodId })),
-    checkPaymentStatus: async (orderId) => N.toPaymentStatus(await call('check_payment_status', { orderId })),
+    placeFoodOrder: async (addressId, paymentMethodId) => {
+      const o = N.toPlacedOrder(await call('place_food_order', { addressId, paymentMethod: paymentMethodId }));
+      placed.set(o.orderId, { paasId: o.paasId, addressId });
+      return o;
+    },
+    checkPaymentStatus: async (orderId) => {
+      const p = placed.get(orderId);
+      return N.toPaymentStatus(await call('check_payment_status', { orderId, paasId: p?.paasId, addressId: p?.addressId }));
+    },
     confirmOrder: async (orderId) => {
-      await call('confirm_order', { orderId });
+      const p = placed.get(orderId);
+      await call('confirm_order', { orderId, paasId: p?.paasId, addressId: p?.addressId });
     },
     trackFoodOrder: async (orderId) => N.toTracking(await call('track_food_order', { orderId }), orderId),
-    getFoodOrders: async () => N.toPastFoodOrders(await call('get_food_orders')),
+    // get_food_orders needs an address: use the first saved one.
+    getFoodOrders: async () => {
+      const addr = N.toAddresses(await call('get_addresses'))[0];
+      return N.toPastFoodOrders(await call('get_food_orders', addr ? { addressId: addr.id } : {}));
+    },
   };
 }
 

@@ -57,7 +57,8 @@ const inner = (o: unknown): unknown => (isObj(o) && isObj(o.data) ? o.data : o);
 
 
 export function toProduct(raw: unknown): VendorProduct | null {
-  const skuId = str(raw, 'skuId', 'sku_id', 'sku', 'spin', 'spinId', 'variationId', 'productId', 'id');
+  // Swiggy's update_cart wants the SPIN id, so it comes first (the app's `skuId` field carries it).
+  const skuId = str(raw, 'spinId', 'spin_id', 'spin', 'skuId', 'sku_id', 'sku', 'variationId', 'productId', 'id');
   const name = str(raw, 'name', 'displayName', 'display_name', 'productName', 'title');
   if (!skuId || !name) return null;
   const packSize = str(raw, 'packSize', 'pack_size', 'quantity', 'weight', 'size', 'unit');
@@ -204,7 +205,7 @@ export function toPlacedOrder(raw: unknown): PlacedOrder {
   const orderId = str(r, 'orderId', 'order_id', 'id') ?? '';
   const status = (str(r, 'status', 'orderStatus', 'paymentStatus') ?? '').toLowerCase();
   const paymentUrl = findPaymentUrl(r);
-  return { orderId, status: paymentUrl || /pending/.test(status) ? 'pending-payment' : 'placed', paymentUrl, toPay: num(r, 'toPay', 'to_pay', 'amount', 'total') };
+  return { orderId, status: paymentUrl || /pending/.test(status) ? 'pending-payment' : 'placed', paymentUrl, toPay: num(r, 'toPay', 'to_pay', 'amount', 'total'), paasId: str(r, 'paasId', 'paas_id', 'paymentId') ?? undefined };
 }
 
 export function toPaymentStatus(raw: unknown): PaymentStatus {

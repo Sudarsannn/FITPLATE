@@ -61,7 +61,7 @@ export function ConnectionsPanel() {
       {msg ? <Notice tone="warn">{msg}</Notice> : null}
       {swiggy.error ? <Notice tone="warn">{swiggy.error}</Notice> : null}
 
-      <Section title="Swiggy Instamart">
+      <Section title="Swiggy (Instamart and Food)">
         {mode === 'sample' ? (
           <Text style={k.muted}>{liveAvailable ? 'Turn on “Use real Swiggy” under Profile, Shopping and vendors first.' : 'Live Swiggy needs the FitPlate server, which is not set up on this device yet. You are seeing sample data.'}</Text>
         ) : imOn ? (

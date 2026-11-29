@@ -67,6 +67,8 @@ export type CheckoutIssue =
 /** What `checkout` returns. UPI orders start as pending payment. */
 export type PlacedOrder = {
   orderId: string;
+  /** Swiggy's payment id, needed later to check payment and confirm. */
+  paasId?: string;
   status: 'pending-payment' | 'placed';
   /** UPI intent or payment page to open in the user's UPI app. */
   paymentUrl: string | null;
