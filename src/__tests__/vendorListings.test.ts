@@ -48,7 +48,7 @@ describe('vendorRows', () => {
   it('says so when a vendor has no listing and never invents a price', () => {
     const r = vendorRows([], 'milk', true);
     expect(r.every((x) => x.priceLabel === 'no listing seen' && x.seenLabel === null)).toBe(true);
-    expect(r.find((x) => x.vendor === 'blinkit')?.url).toBeNull();
+    expect(r.find((x) => x.vendor === 'blinkit')?.url).toBe('https://blinkit.com/s/?q=milk');
   });
   it('labels sightings as not live and names the lowest only with two vendors', () => {
     const r = vendorRows(ls, 'milk', false);

@@ -28,8 +28,8 @@ export const TRACK_POLL_MS = 15_000;
 export const PAYMENT_CHECKS = 5;
 export const PAYMENT_CHECK_GAP_MS = 3000;
 
-/** Vendors shown in the checkout sheet. Blinkit stays in the data model but is parked (no official access). */
-export const VENDOR_VISIBLE = { instamart: true, zepto: true, blinkit: false } as const;
+/** Vendors shown in the checkout sheet. Blinkit (28 Nov 2026) opens Blinkit's own search per item, like Zepto. */
+export const VENDOR_VISIBLE = { instamart: true, zepto: true, blinkit: true } as const;
 
 /**
  * Food and grocery app hook-ups were paused on 22 Oct 2026 and resumed on

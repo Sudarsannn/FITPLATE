@@ -22,7 +22,7 @@ import { buildShoppingItems, cheapestPer100, isPantryStaple, itemAmountLabel, ne
 import { VENDOR_VISIBLE, VENDORS_PAUSED } from '../services/vendors/config';
 import { VendorCompare } from '../components/vendors/VendorCompare';
 import { VendorPlaceholders } from '../components/vendors/VendorLogos';
-import { instamartSearchUrl, openExternal, zeptoSearchUrl, zeptoTarget } from '../services/vendors/openApp';
+import { blinkitSearchUrl, instamartSearchUrl, openExternal, zeptoSearchUrl, zeptoTarget } from '../services/vendors/openApp';
 import type { VendorProduct } from '../services/vendors/types';
 import { colors, radius, type } from '../theme';
 
@@ -67,7 +67,7 @@ export default function BasketScreen() {
   });
   const [tab, setTab] = useState<'online' | 'shop'>('online');
   const [open, setOpen] = useState<string | null>(null);
-  const [sheet, setSheet] = useState<'vendor' | 'zepto' | 'prep' | null>(null);
+  const [sheet, setSheet] = useState<'vendor' | 'zepto' | 'blinkit' | 'prep' | null>(null);
   const [prepDays, setPrepDays] = useState(2);
   const [stocked, setStocked] = useState(false);
 
@@ -417,6 +417,18 @@ export default function BasketScreen() {
                   <Ionicons name="chevron-forward" size={18} color={colors.muted} />
                 </PressableScale>
               ) : null}
+              {VENDOR_VISIBLE.blinkit ? (
+                <PressableScale style={s.vendor} onPress={() => setSheet('blinkit')}>
+                  <View style={[s.logo, { backgroundColor: '#F8CB46' }]}>
+                    <Text style={[s.logoText, { color: '#0C831F' }]}>b</Text>
+                  </View>
+                  <View style={{ flex: 1 }}>
+                    <Text style={k.strong}>Open items in Blinkit</Text>
+                    <Text style={k.muted}>One tap per item opens Blinkit’s search; add to basket and pay there.</Text>
+                  </View>
+                  <Ionicons name="chevron-forward" size={18} color={colors.muted} />
+                </PressableScale>
+              ) : null}
               <Pressable
                 onPress={() => {
                   setSheet(null);
@@ -428,6 +440,14 @@ export default function BasketScreen() {
                 <Text style={s.plainText}>I’ll buy them myself. Continue</Text>
               </Pressable>
             </>
+          ) : sheet === 'blinkit' ? (
+            <BlinkitList
+              items={included}
+              onDone={() => {
+                setSheet(null);
+                continueToCook('blinkit');
+              }}
+            />
           ) : (
             <ZeptoList
               items={included}
@@ -583,6 +603,29 @@ function ItemRow({
         </View>
       ) : null}
     </View>
+  );
+}
+
+function BlinkitList({ items, onDone }: { items: ShoppingItem[]; onDone: () => void }) {
+  return (
+    <>
+      <Text style={[type.h2, { color: colors.text }]}>Open each item in Blinkit</Text>
+      <Text style={[k.muted, { marginTop: 4 }]}>Tap Blinkit, add the item to your Blinkit basket, come back for the next one. You pay in Blinkit.</Text>
+      <ScrollView style={{ maxHeight: 340, marginTop: 10 }}>
+        {items.map((i) => (
+          <View key={i.key} style={s.zrow}>
+            <View style={{ flex: 1 }}>
+              <Text style={k.strong}>{i.name}</Text>
+              <Text style={k.muted}>{i.variant ?? 'any brand'} · opens a Blinkit search</Text>
+            </View>
+            <Pressable onPress={() => openExternal(blinkitSearchUrl(i.name))} hitSlop={8} accessibilityRole="link" accessibilityLabel={`Search ${i.name} on Blinkit`}>
+              <Text style={{ color: colors.accent, fontWeight: '800', fontSize: 13 }}>Blinkit</Text>
+            </Pressable>
+          </View>
+        ))}
+      </ScrollView>
+      <GradientButton title="Done in Blinkit. Continue" onPress={onDone} style={{ marginTop: 12 }} />
+    </>
   );
 }
 

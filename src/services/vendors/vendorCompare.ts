@@ -1,5 +1,5 @@
 import type { VendorListing } from '../../models/research';
-import { instamartSearchUrl, zeptoSearchUrl } from './openApp';
+import { blinkitSearchUrl, instamartSearchUrl, zeptoSearchUrl } from './openApp';
 
 /**
  * Day 15G1: per-vendor price comparison for one ingredient, built only from listings the
@@ -36,7 +36,7 @@ export function vendorRows(listings: VendorListing[] | undefined, query: string,
   return vendors.map((vendor) => {
     const mine = (listings ?? []).filter((l) => l.vendor === vendor);
     const cheapest = mine.reduce<VendorListing | null>((b, l) => (!b || l.priceMinInr < b.priceMinInr ? l : b), null);
-    const url = vendor === 'zepto' ? zeptoSearchUrl(query) : vendor === 'instamart' ? instamartSearchUrl(query) : null;
+    const url = vendor === 'zepto' ? zeptoSearchUrl(query) : vendor === 'instamart' ? instamartSearchUrl(query) : blinkitSearchUrl(query);
     return {
       vendor,
       name: NAME[vendor],

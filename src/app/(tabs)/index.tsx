@@ -17,6 +17,7 @@ import { DeskBreakCard } from '../../components/DeskBreakCard';
 import { ActivityWeekCard } from '../../components/ActivityWeekCard';
 import { ReminderSync } from '../../components/ReminderSync';
 import { ProfileGapsCard } from '../../components/ProfileGapsCard';
+import { GroceriesCard } from '../../components/GroceriesCard';
 import { RecommendCard } from '../../components/RecommendCard';
 import { LateNightCard } from '../../components/LateNightCard';
 import { LeftoversCard } from '../../components/LeftoversCard';
@@ -213,6 +214,7 @@ export default function Today() {
 
           <FadeIn i={4}>
             <LeftoversCard />
+            <GroceriesCard />
             <RecommendCard />
             <ProfileGapsCard />
             <ReminderSync />

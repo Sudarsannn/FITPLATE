@@ -1,6 +1,7 @@
 import { getIngredient, researchDishes, researchIngredients } from '../../data/research';
 import type { Dish } from '../../models/research';
 import { dishCostToMake } from '../costToMake';
+import { pricedIngredient } from '../myPriceRegistry';
 import { normaliseName } from './basket';
 import { FITPLATE_API_URL } from './config';
 import { createLiveFood, createLiveInstamart } from './liveSwiggy';
@@ -45,7 +46,7 @@ export function swiggyFood(mode: VendorMode): SwiggyFoodApi {
  * the share of counted ingredient lines that have a price.
  */
 export function dishCost(dish: Dish, servings = 1): { inr: number; coveragePct: number } | null {
-  const c = dishCostToMake(dish, getIngredient);
+  const c = dishCostToMake(dish, pricedIngredient);
   if (!c) return null;
   return { inr: Math.max(1, Math.round(c.avg * servings)), coveragePct: Math.round((c.pricedLines / Math.max(1, c.countedLines)) * 100) };
 }

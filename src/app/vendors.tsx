@@ -1,3 +1,4 @@
+import { router } from 'expo-router';
 import * as Linking from 'expo-linking';
 import * as WebBrowser from 'expo-web-browser';
 import { useEffect, useState } from 'react';
@@ -15,7 +16,7 @@ import { colors } from '../theme';
 const VENDORS: { id: VendorId; label: string; note: string }[] = [
   { id: 'instamart', label: 'Swiggy Instamart', note: 'Cart and checkout inside FitPlate' },
   { id: 'zepto', label: 'Zepto', note: 'Opens Zepto on the item, you add it there' },
-  { id: 'blinkit', label: 'Blinkit', note: 'Parked' },
+  { id: 'blinkit', label: 'Blinkit', note: 'Opens Blinkit on the item, you add it there' },
 ];
 
 /**
@@ -164,7 +165,10 @@ export default function VendorsScreen() {
               </View>
             </Pressable>
           ))}
-          <Text style={[k.muted, { marginTop: 6 }]}>Blinkit and Zomato are parked until they offer an official way in.</Text>
+          <Text style={[k.muted, { marginTop: 6 }]}>Zomato is parked until it offers an official way in. Food orders go through Swiggy.</Text>
+          <Pressable onPress={() => router.push('/groceries')} accessibilityRole="link" style={{ marginTop: 10 }}>
+            <Text style={{ color: colors.accent, fontWeight: '800' }}>Connect Blinkit orders (My groceries)</Text>
+          </Pressable>
         </Section>
 
         <Section title="Swiggy order history">
