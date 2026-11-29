@@ -14,10 +14,12 @@ On-demand, requested by Sudarsan after his exams: finish incomplete items and bu
 - 30a Price alerts and 30c cheaper swaps: "Prices on your list" box on the shopping list (cheaper than usual items; researched substitutes that are a known, cheaper ingredient in the same unit).
 - Overhydration guard (Topic 35): soft warning above 750 ml in an hour, stronger at 1000 ml/hour or 1500 ml/2 hours, doctor note above 5 L a day. Never changes the target.
 - Condition profiles: heart disease, PCOS, thyroid and osteoporosis now reach the move safety checks. All condition profiles already drive the doctor-led water and sodium caution from the research data.
+- 16b Parallel timers bar: step timers keep running when you go to the next step (cook and Cook together screens); a strip at the top lists every running or finished timer and rings when one ends. Only rings while a cook screen is open. Unit-tested; not click-tested in a browser.
+- 16k Use-up chain: each leftover on Today lists up to two dishes that reuse its main ingredients.
 - Splash screen: expo-splash-screen installed and configured (dark background, existing icon). Needs an iPhone rebuild to show.
 
 ## 3. NOT DONE (and why)
-- 16a hands-free Next, 16b parallel timers bar, 16k use-up chain, 30b chart tap-through, 31a/31b, 16c ask-to-research tap (nothing reads user requests yet, needs a design decision), Topics 32 (electrolyte tips), 33 (food water), 34 (urine colour check) and 36 (workday timing). Next maintenance runs take these in that order.
+- 16a hands-free Next, 30b chart tap-through, 31a/31b, 16c ask-to-research tap (nothing reads user requests yet, needs a design decision), Topics 32 (electrolyte tips), 33 (food water), 34 (urine colour check) and 36 (workday timing). Next maintenance runs take these in that order.
 
 ## 4. FOR SUDARSAN
 - Splash and camera button need an iPhone rebuild. Nothing else needs sign-off from this build.

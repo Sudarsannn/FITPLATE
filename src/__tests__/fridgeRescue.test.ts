@@ -59,3 +59,12 @@ describe('fridge rescue missing cost (idea 15a)', () => {
     expect(fridgeRescue([a], have('onion', 'tomato'), { category })[0].missingCost).toBeNull();
   });
 });
+
+import { reuseDishes } from '../services/fridgeRescue';
+describe('reuseDishes (idea 16k)', () => {
+  it('ranks dishes by shared main ingredients and skips the leftover itself', () => {
+    const left = dish('dal', ['dal', 'onion', 'tomato', 'salt']);
+    const r = reuseDishes(left, [left, dish('tadka', ['dal', 'onion', 'tomato']), dish('soup', ['tomato', 'onion']), dish('rice', ['rice', 'peas']), dish('one', ['dal', 'peas'])], { category });
+    expect(r.map((x) => x.dish.id)).toEqual(['tadka', 'soup']);
+  });
+});

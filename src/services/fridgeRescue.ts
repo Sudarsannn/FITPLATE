@@ -54,3 +54,22 @@ export function fridgeRescue(
   }
   return out.sort((a, b) => a.missing.length - b.missing.length || (a.missingCost ?? Infinity) - (b.missingCost ?? Infinity) || b.have.length - a.have.length || a.dish.name.localeCompare(b.dish.name)).slice(0, opts.limit ?? 8);
 }
+
+/**
+ * Idea 16k: dishes that reuse a leftover. Ranks other dishes by how many of the leftover dish's
+ * main ingredients they share (seasonings and fats ignored; needs at least two).
+ */
+export function reuseDishes(
+  leftover: Pick<Dish, 'id' | 'ingredients'>,
+  dishes: readonly Dish[],
+  opts: { category?: (ingredientId: string) => string | null; fits?: (d: Dish) => boolean; limit?: number } = {},
+): { dish: Dish; shared: number }[] {
+  const mine = new Set(leftover.ingredients.filter((i) => i.ingredientId && !isSeasoning(i, opts.category)).map((i) => i.ingredientId as string));
+  const out: { dish: Dish; shared: number }[] = [];
+  for (const dish of dishes) {
+    if (dish.id === leftover.id || dish.ai || (opts.fits && !opts.fits(dish))) continue;
+    const shared = new Set(dish.ingredients.filter((i) => i.ingredientId && mine.has(i.ingredientId) && !isSeasoning(i, opts.category)).map((i) => i.ingredientId)).size;
+    if (shared >= 2) out.push({ dish, shared });
+  }
+  return out.sort((a, b) => b.shared - a.shared || a.dish.name.localeCompare(b.dish.name)).slice(0, opts.limit ?? 2);
+}

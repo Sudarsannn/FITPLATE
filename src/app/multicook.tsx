@@ -19,7 +19,7 @@ import { showBeginnerTips } from '../services/kitchen';
 import { dishCost } from '../services/vendors';
 import { openExternal } from '../services/vendors/openApp';
 import { colors, radius, type } from '../theme';
-import { StepTimer } from './steps/[id]';
+import { StepTimer, TimersBar } from './steps/[id]';
 
 const PALETTE = [colors.accent, colors.warm, colors.blue, colors.violet, colors.warn, '#F472B6'];
 const KIND_LABEL: Record<Plan['kind'], string> = { hands: 'Your hands', 'burner-hands': 'Burner + you', 'burner-passive': 'Burner, then free', wait: 'Just wait' };
@@ -204,6 +204,7 @@ function CookStage({ plan, i, setI, colorOf, tips, dishes, finish, readAloud, se
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: colors.bg }}>
       <ScreenTop title="Cook together" subtitle={`Step ${i + 1} of ${plan.length}`} fallback="/cook" />
+      <TimersBar />
       <View style={{ paddingHorizontal: 18 }}>
         <Bar progress={(i + 1) / plan.length} />
       </View>
@@ -218,7 +219,7 @@ function CookStage({ plan, i, setI, colorOf, tips, dishes, finish, readAloud, se
         </View>
         {p.title ? <Text style={[type.h1, { color: colors.text, marginTop: 12 }]}>{p.title}</Text> : null}
         <Text style={[k.body, { fontSize: 18, lineHeight: 27, marginTop: 10 }]}>{p.text}</Text>
-        {p.timerSec ? <StepTimer key={`${p.dishId}-${p.stepIndex}`} seconds={p.timerSec} /> : null}
+        {p.timerSec ? <StepTimer key={`${p.dishId}-${p.stepIndex}`} id={`${p.dishId}-${p.stepIndex}`} label={p.title || `Step ${p.stepIndex + 1}`} seconds={p.timerSec} /> : null}
         {full?.visualCue ? <Notice tone="ok">Looks right when: {full.visualCue}</Notice> : null}
         {full?.tip && tips ? <Notice>Tip: {full.tip}</Notice> : null}
 

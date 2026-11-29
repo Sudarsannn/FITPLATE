@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
 import { activateKeepAwakeAsync, deactivateKeepAwake } from 'expo-keep-awake';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import Animated, { FadeInRight } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -20,6 +20,7 @@ import { useStore } from '../../lib/store';
 import { stepIcon, whyItWorks } from '../../services/cookGuide';
 import { clearCookProgress, loadCookProgress, saveCookProgress, usableProgress, type CookProgress } from '../../services/cookProgress';
 import { deductForCook } from '../../services/pantry';
+import { clock, dueTimers, getTimers, isRunning, leftSeconds, markRung, pauseTimer, removeTimer, setTimers, startTimer, subscribeTimers, type StepTimerState } from '../../services/stepTimers';
 import { showBeginnerTips } from '../../services/kitchen';
 import { LeftoverButton } from '../../components/LeftoverButton';
 import type { CookCompletion } from '../../models/prefs';
@@ -100,6 +101,7 @@ export default function StepsScreen() {
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: colors.bg }}>
       <ScreenTop title={dish.name} subtitle={`for ${servings} · ${steps.length} steps`} fallback="/cook" />
+      <TimersBar />
       <View style={{ paddingHorizontal: 18 }}>
         {steps.length > 0 && steps.length <= 40 ? (
           <View style={{ flexDirection: 'row', gap: 3 }}>
@@ -200,7 +202,7 @@ export default function StepsScreen() {
             </View>
             {step.title ? <Text style={[type.h1, { color: colors.text, marginTop: 12 }]}>{step.title}</Text> : null}
             {step.text && step.text !== step.title ? <Text style={[k.body, { fontSize: 18, lineHeight: 27, marginTop: 8 }]}>{step.text}</Text> : null}
-            {step.timerSec ? <StepTimer key={i} seconds={step.timerSec} /> : null}
+            {step.timerSec ? <StepTimer key={i} id={`${dishId}-${i}`} label={`${dish.name}: ${step.title || `step ${i + 1}`}`} seconds={step.timerSec} /> : null}
 
             {step.visualCue ? (
               <GuideCard icon="eye-outline" tone={colors.accent} label="You should see" body={step.visualCue} />
@@ -396,41 +398,80 @@ function Finished({ dish, servings }: { dish: Dish; servings: number }) {
   );
 }
 
-export function StepTimer({ seconds }: { seconds: number }) {
-  const [left, setLeft] = useState(seconds);
-  const [running, setRunning] = useState(false);
-  useEffect(() => {
-    if (!running) return;
-    const t = setInterval(() => setLeft((l) => (l <= 1 ? 0 : l - 1)), 1000);
-    return () => clearInterval(t);
-  }, [running]);
-  const done = left === 0;
-  useEffect(() => {
-    if (done && running) {
-      success();
-      ringAlarm();
-    }
-  }, [done, running]);
-  const mm = Math.floor(left / 60);
-  const ss = String(left % 60).padStart(2, '0');
+export function StepTimer({ seconds, id, label }: { seconds: number; id: string; label: string }) {
+  const timers = useStepTimers();
+  const t = timers.find((x) => x.id === id);
+  const now = useNow(t != null && isRunning(t));
+  const left = t ? leftSeconds(t, now) : seconds;
+  const running = t != null && isRunning(t);
+  const done = t != null && left === 0;
   return (
     <View style={s.timer}>
       <Ring size={112} stroke={9} progress={seconds > 0 ? left / seconds : 0} colorsFrom={done ? colors.accent2 : colors.warn} colorsTo={done ? colors.accent : colors.warm}>
-        {done ? <Ionicons name="checkmark" size={40} color={colors.accent} /> : <Text style={s.timerNum}>{`${mm}:${ss}`}</Text>}
+        {done ? <Ionicons name="checkmark" size={40} color={colors.accent} /> : <Text style={s.timerNum}>{clock(left)}</Text>}
       </Ring>
       <View style={{ flex: 1, gap: 8 }}>
         <Text style={[type.label, { color: colors.muted }]}>{done ? 'Time is up' : running ? 'Counting down' : 'Timer'}</Text>
         {!done ? (
-          <PressableScale onPress={() => setRunning(!running)} style={s.timerBtn} accessibilityLabel={running ? 'Pause timer' : 'Start timer'}>
+          <PressableScale onPress={() => setTimers(running ? pauseTimer(getTimers(), id, Date.now()) : startTimer(getTimers(), id, label, seconds, Date.now()))} style={s.timerBtn} accessibilityLabel={running ? 'Pause timer' : 'Start timer'}>
             <Ionicons name={running ? 'pause' : 'play'} size={16} color="#06210F" />
             <Text style={{ color: '#06210F', fontWeight: '900' }}>{running ? 'Pause' : 'Start timer'}</Text>
           </PressableScale>
         ) : (
           <Text style={{ color: colors.accent, fontWeight: '800' }}>Move on to the next step</Text>
         )}
+        {running ? <Text style={[type.small, { color: colors.muted }]}>Keeps running if you go to the next step.</Text> : null}
       </View>
     </View>
   );
+}
+
+/** Idea 16b: every timer that is running or finished, in one strip, so you can leave a step and still see them. */
+export function TimersBar() {
+  const timers = useStepTimers();
+  const now = useNow(timers.some(isRunning));
+  useEffect(() => {
+    const due = dueTimers(getTimers(), Date.now());
+    if (due.length) {
+      markRung(due.map((d) => d.id));
+      success();
+      ringAlarm();
+    }
+  }, [now]);
+  const shown = timers.filter((t) => isRunning(t) || leftSeconds(t, now) === 0);
+  if (!shown.length) return null;
+  return (
+    <View style={{ marginHorizontal: 18, marginTop: 8, padding: 10, borderRadius: radius.md, backgroundColor: colors.card, borderWidth: 1, borderColor: colors.border, gap: 6 }} accessibilityLabel="Running timers">
+      {shown.map((t) => {
+        const left = leftSeconds(t, now);
+        return (
+          <View key={t.id} style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+            <Ionicons name={left === 0 ? 'alarm' : 'timer-outline'} size={18} color={left === 0 ? colors.accent : colors.warn} />
+            <Text style={{ flex: 1, color: colors.text, fontWeight: '700' }} numberOfLines={1}>{t.label}</Text>
+            <Text style={{ color: left === 0 ? colors.accent : colors.text, fontWeight: '900' }}>{left === 0 ? 'Done' : clock(left)}</Text>
+            <Pressable onPress={() => setTimers(removeTimer(getTimers(), t.id))} hitSlop={8} accessibilityRole="button" accessibilityLabel={`Remove timer ${t.label}`}>
+              <Ionicons name="close" size={18} color={colors.muted} />
+            </Pressable>
+          </View>
+        );
+      })}
+    </View>
+  );
+}
+
+function useStepTimers(): StepTimerState[] {
+  return useSyncExternalStore(subscribeTimers, getTimers, getTimers);
+}
+
+/** The current time, ticking every second while `active`. */
+function useNow(active: boolean): number {
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    if (!active) return;
+    const t = setInterval(() => setNow(Date.now()), 250);
+    return () => clearInterval(t);
+  }, [active]);
+  return now;
 }
 
 const s = StyleSheet.create({
