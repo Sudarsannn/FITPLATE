@@ -48,3 +48,10 @@ Checked every call against Swiggy's real schemas. Fixed:
 - Food: search_menu `vegFilter` is a number (1 or 0); get_food_orders needs an address (first saved one is used).
 - One "Swiggy" connection: after the first sign-in the second service authorises automatically in the same in-app page. Swiggy issues one login per service, so this relies on the page keeping its Swiggy session. If Swiggy asks for the OTP again, that cannot be avoided from the app. Untested live.
 - Rebuild needed? No for these (over the air + Worker redeploy). The in-app sign-in itself still needs the new APK.
+
+## 5. Start-up speed and transitions (follow-up, 29 Nov)
+
+- Start-up: `metro.config.js` turns on inline requires, so each module (and its big research JSON) is evaluated on first use, not all at launch. The AI-dish load and the server research check now wait until the first screen has finished drawing (InteractionManager).
+- Measured (web build, Chromium with the CPU slowed 4x, median of 5, time until the login page shows text): 1567 ms before, 1486 ms after, about 5% faster. Phones were NOT measured. The real cost is the 9.2 MB of research JSON bundled into the app and read at start; most screens use it straight away, so deferring it needs the data split into lazy chunks. That is a larger change, not done, and the gain would only show on a phone.
+- Transitions: every screen now slides in from the right by default (before, unlisted screens faded up from the bottom), and every screen's content fades in through one layout wrapper in `src/app/_layout.tsx`. The log sheet, cook mode and workout keep their own bottom slide.
+- Rebuild? Inline requires needs a NEW build to take effect (it is a bundler setting, so over-the-air updates also pick it up). Transitions work over the air.

@@ -1,8 +1,10 @@
 import { Stack, usePathname, useRouter } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import Animated, { FadeIn } from 'react-native-reanimated';
 
 import { useEffect } from 'react';
+import { InteractionManager } from 'react-native';
 
 import { useServerResearch } from '../lib/researchLoader';
 import { loadAiDishes } from '../services/ai/store';
@@ -28,7 +30,11 @@ function AuthGuard() {
 export default function RootLayout() {
   useServerResearch();
   useEffect(() => {
-    loadAiDishes().then(() => syncSharedDishes());
+    // Not needed for the first screen: wait until the first screen has finished drawing and animating.
+    const task = InteractionManager.runAfterInteractions(() => {
+      loadAiDishes().then(() => syncSharedDishes());
+    });
+    return () => task.cancel();
   }, []);
   return (
     <GestureHandlerRootView style={{ flex: 1, backgroundColor: colors.bg }}>
@@ -36,10 +42,16 @@ export default function RootLayout() {
         <StatusBar style="light" />
         <AuthGuard />
         <Stack
+          // Every screen's content eases in as the screen slides in, so no screen appears abruptly.
+          screenLayout={({ children }) => (
+            <Animated.View entering={FadeIn.duration(260)} style={{ flex: 1 }}>
+              {children}
+            </Animated.View>
+          )}
           screenOptions={{
             headerShown: false,
             contentStyle: { backgroundColor: colors.bg },
-            animation: 'fade_from_bottom',
+            animation: 'ios_from_right',
           }}
         >
           <Stack.Screen name="index" options={{ animation: 'fade' }} />
