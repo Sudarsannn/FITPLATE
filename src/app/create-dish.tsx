@@ -10,6 +10,9 @@ import Svg, { Circle } from 'react-native-svg';
 import { alpha, IconBadge } from '../components/Icon';
 import { Chip, GradientButton, PressableScale, TopGlow } from '../components/ui';
 import { Notice, ScreenTop } from '../components/vendors/kit';
+import GoogleSignInButton from '../components/GoogleSignInButton';
+import { googleClientIdsFromEnv, googleSignInAvailable } from '../config/googleAuth';
+import { firebaseConfigured } from '../lib/firebase';
 import { useStore } from '../lib/store';
 import { PHASES, type AiPhase } from '../services/ai/client';
 import { askNotifyPermission, cancelAiJob, clock, dismissAiJob, getAiJob, secondsLeft, setMinimised, setNotify, startAiJob, useAiJob } from '../services/ai/job';
@@ -39,9 +42,11 @@ export default function CreateDish() {
   );
 }
 
+const googleReady = googleSignInAvailable(Platform.OS, googleClientIdsFromEnv(), firebaseConfigured);
+
 function CreateDishBody() {
   const params = useLocalSearchParams<{ name?: string; description?: string; returnTo?: string }>();
-  const { profile } = useStore();
+  const { profile, user } = useStore();
   const [name, setName] = useState(params.name ?? '');
   const [description, setDescription] = useState(params.description ?? '');
   const job = useAiJob();
@@ -85,6 +90,12 @@ function CreateDishBody() {
       <ScreenTop title="Create your own dish" subtitle="AI built on FitPlate's research" fallback="/(tabs)/cook" />
       <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
         <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 60 }} keyboardShouldPersistTaps="handled">
+          {user?.guest && googleReady ? (
+            <View style={{ marginBottom: 14 }}>
+              <Notice tone="warn">AI dishes need you to be signed in. Sign in with Google to use this.</Notice>
+              <GoogleSignInButton />
+            </View>
+          ) : null}
           <Animated.View entering={FadeInDown.duration(350)}>
             <View style={styles.card}>
               <Text style={styles.label}>Dish name</Text>

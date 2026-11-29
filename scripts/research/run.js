@@ -351,6 +351,12 @@ if (!dryRun) {
   writeJson(LEDGER, ledger);
 }
 
+// Idea 15d: importer drift alarm. A dish rejected for a missing number usually means a
+// research table changed format, so say so loudly the same day (stderr, and in the report).
+const drift = report.invalid.filter((x) => x.type === 'dish' && x.errors.some((e) => /missing|no (kcal|protein|number|nutrition)/i.test(e)));
+report.driftAlarm = drift.map((x) => ({ id: x.id, errors: x.errors }));
+if (drift.length) console.error(`DRIFT ALARM: ${drift.length} dish(es) rejected for a missing number (${drift.map((x) => x.id).join(', ')}). A research table format may have changed.`);
+
 const json = JSON.stringify(report, null, 2);
 if (reportPath) fs.writeFileSync(reportPath, json + '\n');
 else console.log(json);
