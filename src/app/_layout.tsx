@@ -1,4 +1,4 @@
-import { Stack } from 'expo-router';
+import { Stack, usePathname, useRouter } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
@@ -9,8 +9,21 @@ import { loadAiDishes } from '../services/ai/store';
 import { syncSharedDishes } from '../services/ai/shared';
 import { AiJobBar } from '../components/AiJobBar';
 import { ErrorScreen } from '../components/ErrorScreen';
-import { StoreProvider } from '../lib/store';
+import { StoreProvider, useStore } from '../lib/store';
+import { shouldReturnToLogin } from '../services/authGuard';
 import { colors } from '../theme';
+
+/** Signed out and not a guest: always show the login page. */
+function AuthGuard() {
+  const { user, ready } = useStore();
+  const pathname = usePathname();
+  const router = useRouter();
+  const back = shouldReturnToLogin(user, ready, pathname);
+  useEffect(() => {
+    if (back) router.replace('/');
+  }, [back, router]);
+  return null;
+}
 
 export default function RootLayout() {
   useServerResearch();
@@ -21,6 +34,7 @@ export default function RootLayout() {
     <GestureHandlerRootView style={{ flex: 1, backgroundColor: colors.bg }}>
       <StoreProvider>
         <StatusBar style="light" />
+        <AuthGuard />
         <Stack
           screenOptions={{
             headerShown: false,
