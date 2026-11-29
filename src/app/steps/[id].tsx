@@ -19,6 +19,7 @@ import { speakStep, stepSpeech, stopSpeaking } from '../../lib/speak';
 import { useStore } from '../../lib/store';
 import { stepIcon, whyItWorks } from '../../services/cookGuide';
 import { clearCookProgress, loadCookProgress, saveCookProgress, usableProgress, type CookProgress } from '../../services/cookProgress';
+import { deductForCook } from '../../services/pantry';
 import { showBeginnerTips } from '../../services/kitchen';
 import { LeftoverButton } from '../../components/LeftoverButton';
 import type { CookCompletion } from '../../models/prefs';
@@ -307,7 +308,9 @@ function OverviewStat({ icon, value, label }: { icon: keyof typeof Ionicons.glyp
 }
 
 function Finished({ dish, servings }: { dish: Dish; servings: number }) {
-  const { rateDish, ratings } = useStore();
+  const { rateDish, ratings, settings, updateSettings } = useStore();
+  const [taken, setTaken] = useState<string[] | null>(null);
+  const preview = deductForCook(settings.pantry ?? {}, dish.ingredients, servings);
   const { cost, orderTotal } = prices(dish, servings);
   const saved = cost && orderTotal ? Math.max(0, Math.round(orderTotal - cost.inr)) : null;
   const n = dish.nutritionPerServing;
@@ -343,6 +346,26 @@ function Finished({ dish, servings }: { dish: Dish; servings: number }) {
             <Text style={{ color: colors.accent, fontWeight: '800' }}>View</Text>
           </Pressable>
         </View>
+
+        {preview.used.length > 0 || taken ? (
+          <Section title="Your ingredients">
+            {taken ? (
+              <Text style={k.body}>Taken off your ingredients: {taken.join(', ')}.</Text>
+            ) : (
+              <>
+                <Text style={k.body}>This used up about {preview.used.slice(0, 4).join(', ')}{preview.used.length > 4 ? ` and ${preview.used.length - 4} more` : ''} from your kitchen.</Text>
+                <GradientButton
+                  title="Take them off my ingredients"
+                  onPress={() => {
+                    updateSettings({ pantry: preview.pantry });
+                    setTaken(preview.used);
+                  }}
+                  style={{ marginTop: 10 }}
+                />
+              </>
+            )}
+          </Section>
+        ) : null}
 
         <Section title="How was it?">
           <View style={{ flexDirection: 'row', gap: 8, justifyContent: 'center' }}>

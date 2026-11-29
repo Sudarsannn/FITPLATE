@@ -9,6 +9,7 @@ import { featureFlags } from '../config/featureFlags';
 import { getIngredient } from '../data/research';
 import { useResearchDishes } from '../lib/useResearch';
 import { useStore } from '../lib/store';
+import { lineCost } from '../services/costToMake';
 import { fridgeRescue } from '../services/fridgeRescue';
 import { fitsSurvey } from '../services/surveyMatch';
 import { colors, radius, type } from '../theme';
@@ -19,7 +20,7 @@ export default function Fridge() {
   const { settings, profile } = useStore();
   const pantry = settings.pantry;
   const matches = useMemo(
-    () => fridgeRescue(dishes, pantry ?? {}, { category: (id) => getIngredient(id)?.category ?? null, fits: (d) => fitsSurvey(profile.diet, profile.survey, d) }),
+    () => fridgeRescue(dishes, pantry ?? {}, { category: (id) => getIngredient(id)?.category ?? null, fits: (d) => fitsSurvey(profile.diet, profile.survey, d), lineCost: (l, d) => lineCost(l, l.ingredientId ? getIngredient(l.ingredientId) : undefined, d.number ?? null)?.avg ?? null }),
     [dishes, pantry, profile.diet, profile.survey],
   );
   const empty = !pantry || Object.keys(pantry).length === 0;
@@ -48,7 +49,7 @@ export default function Fridge() {
                 <Text style={{ color: m.missing.length ? colors.warn : colors.accent, fontWeight: '700', marginTop: 2 }}>
                   {m.missing.length ? `You have ${m.have.length} of ${m.have.length + m.missing.length} main ingredients` : 'You have everything'}
                 </Text>
-                {m.missing.length ? <Text style={[type.small, { color: colors.muted, marginTop: 2 }]}>Missing: {m.missing.join(', ')}</Text> : null}
+                {m.missing.length ? <Text style={[type.small, { color: colors.muted, marginTop: 2 }]}>Missing: {m.missing.join(', ')}{m.missingCost != null ? `. About ₹${m.missingCost} to buy` : ''}</Text> : null}
               </PressableScale>
             </FadeIn>
           ))

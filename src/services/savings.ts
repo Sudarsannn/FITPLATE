@@ -62,3 +62,12 @@ export function savingsSummary(days: Record<string, DayLog | undefined>, dishOf:
       .flatMap((k) => days[k]?.meals ?? []);
   return { today: period(within(todayKey), dishOf), week: period(within(weekStart), dishOf), month: period(within(monthStart), dishOf) };
 }
+
+export const SAVINGS_GOALS = [500, 1000, 2000, 5000] as const;
+
+/** Idea 16m: progress toward the monthly savings goal, 0 to 1, and what is left. */
+export function goalProgress(savedInr: number, goalInr: number | undefined): { fraction: number; leftInr: number } | null {
+  if (!goalInr || goalInr <= 0) return null;
+  const saved = Math.max(0, savedInr);
+  return { fraction: Math.min(1, saved / goalInr), leftInr: Math.max(0, Math.round(goalInr - saved)) };
+}

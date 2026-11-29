@@ -8,7 +8,7 @@ import { ingredientKey } from './vendors/basket';
  * their main ingredients are already there (seasonings and cooking fats like salt and oil
  * are ignored). Pure, so Jest can test it.
  */
-export type RescueMatch = { dish: Dish; have: string[]; missing: string[] };
+export type RescueMatch = { dish: Dish; have: string[]; missing: string[]; /** Idea 15a: ₹ for only the missing items (per serving), null when none of them has a price. */ missingCost: number | null };
 
 /** Seasonings and cooking fats: always assumed at hand. Rice, dal and flour are NOT ignored, they are often the base of the dish. */
 const SEASONING = /\b(spice|masala|oil|fat|condiment|sweetener|sugar|salt|seasoning)s?\b/i;
@@ -27,7 +27,7 @@ const isSeasoning = (i: { ingredientId: string | null; name: string }, category?
 export function fridgeRescue(
   dishes: readonly Dish[],
   pantry: Record<string, PantryItem>,
-  opts: { category?: (ingredientId: string) => string | null; fits?: (d: Dish) => boolean; limit?: number } = {},
+  opts: { category?: (ingredientId: string) => string | null; fits?: (d: Dish) => boolean; limit?: number; /** ₹ for one ingredient line of a dish, or null when unpriced. */ lineCost?: (line: Dish['ingredients'][number], dish: Dish) => number | null } = {},
 ): RescueMatch[] {
   const out: RescueMatch[] = [];
   for (const dish of dishes) {
@@ -36,9 +36,21 @@ export function fridgeRescue(
     if (main.length < 2) continue;
     const have: string[] = [];
     const missing: string[] = [];
-    for (const i of main) (has(pantry, ingredientKey(i.ingredientId, i.name)) ? have : missing).push(i.name);
+    let cost = 0;
+    let priced = 0;
+    for (const i of main) {
+      if (has(pantry, ingredientKey(i.ingredientId, i.name))) have.push(i.name);
+      else {
+        missing.push(i.name);
+        const c = opts.lineCost?.(i, dish);
+        if (c != null) {
+          cost += c;
+          priced += 1;
+        }
+      }
+    }
     if (have.length < 2) continue;
-    out.push({ dish, have, missing });
+    out.push({ dish, have, missing, missingCost: priced > 0 ? Math.round(cost) : null });
   }
-  return out.sort((a, b) => a.missing.length - b.missing.length || b.have.length - a.have.length || a.dish.name.localeCompare(b.dish.name)).slice(0, opts.limit ?? 8);
+  return out.sort((a, b) => a.missing.length - b.missing.length || (a.missingCost ?? Infinity) - (b.missingCost ?? Infinity) || b.have.length - a.have.length || a.dish.name.localeCompare(b.dish.name)).slice(0, opts.limit ?? 8);
 }
