@@ -19,7 +19,6 @@ import { colors, radius, type } from '../theme';
 
 type Line = { key: string; name: string; qty: number; dish: Dish | null; on: boolean };
 type Step = 'cart' | 'list' | 'what' | 'how' | 'store' | 'online';
-const ORDER: Step[] = ['cart', 'list', 'what', 'how'];
 
 /**
  * Swiggy cart, then cook, then buy: one step per screen (review 29 Nov, section 8).

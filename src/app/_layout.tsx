@@ -67,6 +67,7 @@ export default function RootLayout() {
           <Stack.Screen name="multicook" options={{ animation: 'ios_from_right' }} />
           <Stack.Screen name="create-dish" options={{ animation: 'slide_from_bottom' }} />
           <Stack.Screen name="analyse" options={{ animation: 'ios_from_right' }} />
+          <Stack.Screen name="profile-section" options={{ animation: 'ios_from_right' }} />
           <Stack.Screen name="cart-flow" options={{ animation: 'ios_from_right' }} />
           <Stack.Screen name="vendors" options={{ animation: 'ios_from_right' }} />
           <Stack.Screen name="photo-credits" options={{ animation: 'ios_from_right' }} />

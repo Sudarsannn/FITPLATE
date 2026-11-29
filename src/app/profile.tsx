@@ -1,20 +1,15 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { Alert, Image, Pressable, ScrollView, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
+import { Alert, Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { featureFlags } from '../config/featureFlags';
 import { ConfirmDeleteData } from '../components/ConfirmDeleteData';
 import { PAGE_TITLE, SURVEY_PAGES } from '../components/survey/SurveyFlow';
 import { surveySummary } from '../components/survey/surveySummary';
 import { FadeIn, Glass, GradientButton, PressableScale, TopGlow } from '../components/ui';
-import { useReminders } from '../lib/useReminders';
 import { useStore } from '../lib/store';
 import { useTargets } from '../lib/useTargets';
-import { amountLabel } from '../services/dayNutrition';
-import { DOCTOR_LINE } from '../services/healthLimits';
-import { showBeginnerTips } from '../services/kitchen';
 import { syncStatusLine } from '../services/userSession';
 import { IconBadge } from '../components/Icon';
 import { colors, type } from '../theme';
@@ -22,15 +17,10 @@ import { colors, type } from '../theme';
 // `asTab` is set by the Profile tab of the new shell: no back button, and room
 // at the bottom for the floating tab bar.
 export function ProfileScreen({ asTab = false }: { asTab?: boolean }) {
-  const { privateFlags, setPrivateFlag, profile, settings, updateSettings, sex, body, equipmentOwned, signOut, deleteMyData, deleteMyAccount, resetDemo, user, favourites, cloud, syncError } = useStore();
-  const reminders = useReminders();
+  const { profile, sex, body, equipmentOwned, signOut, deleteMyData, deleteMyAccount, resetDemo, user, favourites, cloud, syncError } = useStore();
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [confirmAccount, setConfirmAccount] = useState(false);
-  const { goal: targets, energy, micros, health, sodium } = useTargets();
-  const saveLimit = (key: 'waterMl' | 'sodiumMg', text: string) => {
-    const v = Number(text.replace(/[^0-9.]/g, ''));
-    updateSettings({ doctorLimits: { ...settings.doctorLimits, [key]: v > 0 ? Math.round(v) : null } });
-  };
+  const { goal: targets } = useTargets();
   const canDelete = Boolean(user && !user.guest && cloud);
   return (
     <SafeAreaView edges={asTab ? ['top'] : undefined} style={{ flex: 1, backgroundColor: colors.bg }}>
@@ -68,7 +58,7 @@ export function ProfileScreen({ asTab = false }: { asTab?: boolean }) {
 
         <FadeIn i={1}>
           <Glass>
-            <Text style={styles.label}>Your answers</Text>
+            <Text style={styles.label}>Edit your profile</Text>
             <Text style={[type.small, { color: colors.muted, marginBottom: 6 }]}>
               Target {targets.kcal} kcal and {targets.protein} g protein a day. Tap any line to change it.
             </Text>
@@ -86,129 +76,35 @@ export function ProfileScreen({ asTab = false }: { asTab?: boolean }) {
           </Glass>
         </FadeIn>
 
-        {featureFlags.personalTargets ? (
-          <FadeIn i={1}>
-            <Glass style={{ marginTop: 14 }}>
-              <Text style={styles.label}>Your daily targets</Text>
-              <Text style={{ color: colors.text, fontWeight: '800' }}>
-                {targets.kcal} kcal · {targets.protein} g protein
-              </Text>
-              <Text style={[type.small, { color: colors.muted, marginTop: 2 }]}>
-                {energy.source === 'formula'
-                  ? 'An estimate from your age, height, weight, activity and goal (Mifflin-St Jeor). Not medical advice.'
-                  : energy.note ?? 'A general starting point for your goal.'}
-              </Text>
-              {micros.some((m) => m.value != null) ? (
-                <Text style={[type.small, { color: colors.muted, marginTop: 8 }]}>
-                  {micros
-                    .filter((m) => m.value != null && ['iron', 'calcium', 'zinc', 'vitamin-c', 'vitamin-d'].includes(m.id))
-                    .map((m) => `${m.name} ${amountLabel(m.value as number, m.unit)}`)
-                    .join(' · ')}
-                  {'\n'}From ICMR-NIN figures as the research found them (some not yet confirmed from the source).
-                </Text>
-              ) : null}
-              {health.needsDoctor ? (
-                <Text style={[type.small, { color: colors.warn, marginTop: 8 }]}>
-                  {DOCTOR_LINE}. For {health.names.join(', ')} the research leaves limits to your doctor, so FitPlate pushes no higher water target.
-                </Text>
-              ) : null}
-              {sodium ? (
-                <Text style={[type.small, { color: colors.muted, marginTop: 6 }]}>
-                  Sodium limit {sodium.mg} mg a day ({sodium.source === 'doctor' ? 'from your doctor' : `researched for ${health.sodium?.from.join(', ')}`}).
-                </Text>
-              ) : null}
-              <Text style={[styles.label, { marginTop: 12 }]}>Your doctor&apos;s limits (optional)</Text>
-              <Text style={[type.small, { color: colors.muted }]}>If your doctor gave you a number, enter it. It replaces the app&apos;s number. Leave blank to use the app&apos;s.</Text>
-              <View style={styles.flagRow}>
-                <Text style={{ color: colors.text, flex: 1 }}>Water (ml a day)</Text>
-                <TextInput
-                  key={`w${settings.doctorLimits?.waterMl ?? ''}`}
-                  defaultValue={settings.doctorLimits?.waterMl ? String(settings.doctorLimits.waterMl) : ''}
-                  onEndEditing={(e) => saveLimit('waterMl', e.nativeEvent.text)}
-                  keyboardType="number-pad"
-                  placeholder="none"
-                  placeholderTextColor={colors.faint}
-                  style={styles.limitInput}
-                  accessibilityLabel="Doctor's water limit in millilitres"
-                />
-              </View>
-              <View style={styles.flagRow}>
-                <Text style={{ color: colors.text, flex: 1 }}>Sodium (mg a day)</Text>
-                <TextInput
-                  key={`s${settings.doctorLimits?.sodiumMg ?? ''}`}
-                  defaultValue={settings.doctorLimits?.sodiumMg ? String(settings.doctorLimits.sodiumMg) : ''}
-                  onEndEditing={(e) => saveLimit('sodiumMg', e.nativeEvent.text)}
-                  keyboardType="number-pad"
-                  placeholder="none"
-                  placeholderTextColor={colors.faint}
-                  style={styles.limitInput}
-                  accessibilityLabel="Doctor's sodium limit in milligrams"
-                />
-              </View>
-              <View style={styles.flagRow}>
-                <Text style={{ color: colors.text, flex: 1 }}>I am pregnant</Text>
-                <Switch value={Boolean(privateFlags.pregnant)} onValueChange={(v) => setPrivateFlag('pregnant', v)} trackColor={{ true: colors.accent, false: '#333' }} thumbColor="#fff" accessibilityLabel="I am pregnant" />
-              </View>
-              <View style={styles.flagRow}>
-                <Text style={{ color: colors.text, flex: 1 }}>I am breastfeeding</Text>
-                <Switch value={Boolean(privateFlags.lactating)} onValueChange={(v) => setPrivateFlag('lactating', v)} trackColor={{ true: colors.accent, false: '#333' }} thumbColor="#fff" accessibilityLabel="I am breastfeeding" />
-              </View>
-              <Text style={[type.small, { color: colors.faint }]}>Private to you. These only change your targets.</Text>
-            </Glass>
-          </FadeIn>
-        ) : null}
-
         <FadeIn i={2}>
-          <Glass style={{ marginTop: 14, flexDirection: 'row', alignItems: 'center', gap: 12 }}>
-            <IconBadge name="moon-outline" color={colors.violet} size={42} />
-            <View style={{ flex: 1 }}>
-              <Text style={{ color: colors.text, fontWeight: '800' }}>Breakfast & batch-cook nudges</Text>
-              <Text style={[type.small, { color: colors.muted }]}>Night-before prep reminder, Sunday batch-cook reminder. More in Settings.</Text>
-            </View>
-            <Switch
-              accessibilityLabel="Breakfast and batch-cook nudges"
-              value={profile.breakfastReminder}
-              onValueChange={(v) => {
-                reminders.change({ cookPrep: v }).catch(() => {});
-              }}
-              trackColor={{ true: colors.accent, false: '#333' }}
-              thumbColor="#fff"
-            />
+          <Glass style={{ marginTop: 14 }}>
+            <Text style={styles.label}>More to edit</Text>
+            {(
+              [
+                ['targets', 'Targets and health limits', `${targets.kcal} kcal · ${targets.protein} g protein`, 'speedometer-outline'],
+                ['cooking', 'Cooking and reminders', 'Tips, desk breaks, prep nudges', 'flame-outline'],
+              ] as const
+            ).map(([sec, title, sub, icon]) => (
+              <PressableScale key={sec} onPress={() => router.push({ pathname: '/profile-section', params: { section: sec } })} style={styles.answer} scaleTo={0.98} accessibilityLabel={`Edit ${title}`}>
+                <IconBadge name={icon} color={colors.accent} size={36} />
+                <View style={{ flex: 1, minWidth: 0 }}>
+                  <Text style={styles.answerTitle}>{title}</Text>
+                  <Text style={styles.answerSub} numberOfLines={1}>{sub}</Text>
+                </View>
+                <Ionicons name="chevron-forward" size={18} color={colors.muted} />
+              </PressableScale>
+            ))}
+            <PressableScale onPress={() => router.push('/connections')} style={styles.answer} scaleTo={0.98} accessibilityLabel="Store connections">
+              <IconBadge name="link-outline" color={colors.warm} size={36} />
+              <View style={{ flex: 1, minWidth: 0 }}>
+                <Text style={styles.answerTitle}>Store connections</Text>
+                <Text style={styles.answerSub} numberOfLines={1}>Swiggy Instamart, Blinkit, Zepto and order sync</Text>
+              </View>
+              <Ionicons name="chevron-forward" size={18} color={colors.muted} />
+            </PressableScale>
           </Glass>
         </FadeIn>
 
-        <FadeIn i={2}>
-          <Glass style={{ marginTop: 14, flexDirection: 'row', alignItems: 'center', gap: 12 }}>
-            <IconBadge name="bulb-outline" color={colors.warn} size={42} />
-            <View style={{ flex: 1 }}>
-              <Text style={{ color: colors.text, fontWeight: '800' }}>Beginner tips while cooking</Text>
-              <Text style={[type.small, { color: colors.muted }]}>Extra tips on each step. On for beginner cooks; change your level under Kitchen.</Text>
-            </View>
-            <Switch
-              value={showBeginnerTips(profile.level, settings.featureToggles)}
-              onValueChange={(v) => updateSettings({ featureToggles: { ...settings.featureToggles, beginnerTips: v } })}
-              trackColor={{ true: colors.accent, false: '#333' }}
-              thumbColor="#fff"
-              accessibilityLabel="Beginner tips while cooking"
-            />
-          </Glass>
-          {featureFlags.deskBreak ? (
-            <Glass style={{ marginTop: 14, flexDirection: 'row', alignItems: 'center', gap: 12 }}>
-              <IconBadge name="body-outline" color={colors.blue} size={42} />
-              <View style={{ flex: 1 }}>
-                <Text style={{ color: colors.text, fontWeight: '800' }}>Desk breaks</Text>
-                <Text style={[type.small, { color: colors.muted }]}>On weekdays 10 am to 6 pm, Today suggests one short desk stretch.</Text>
-              </View>
-              <Switch
-                value={settings.featureToggles.deskBreak === true}
-                onValueChange={(v) => updateSettings({ featureToggles: { ...settings.featureToggles, deskBreak: v } })}
-                trackColor={{ true: colors.accent, false: '#333' }}
-                thumbColor="#fff"
-                accessibilityLabel="Desk breaks"
-              />
-            </Glass>
-          ) : null}
-        </FadeIn>
 
         <FadeIn i={3}>
           <Glass style={{ marginTop: 14 }}>
