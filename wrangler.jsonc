@@ -11,7 +11,7 @@
     "binding": "ASSETS",
     "not_found_handling": "single-page-application",
     "run_worker_first": ["/api/*"]
-  }
-  // Live Swiggy login store (docs/SWIGGY_CLOUDFLARE.md). Add once the namespace exists:
-  // ,"kv_namespaces": [{ "binding": "SWIGGY", "id": "<namespace id>" }]
+  },
+  // Live Swiggy login store (docs/SWIGGY_CLOUDFLARE.md), namespace fitplate-swiggy.
+  "kv_namespaces": [{ "binding": "SWIGGY", "id": "bdf9c6d453ee49cfb6a5fc75bd262834" }]
 }
