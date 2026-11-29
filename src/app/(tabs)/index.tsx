@@ -21,6 +21,9 @@ import { GroceriesCard } from '../../components/GroceriesCard';
 import { RecommendCard } from '../../components/RecommendCard';
 import { LateNightCard } from '../../components/LateNightCard';
 import { LeftoversCard } from '../../components/LeftoversCard';
+import { SyncButton } from '../../components/SyncButton';
+import { TodayStatusCard } from '../../components/TodayStatusCard';
+import { useOrderSync } from '../../lib/useOrderSync';
 import { StreakButton } from '../../components/StreakButton';
 import { addDays, dayKey, dayTotals, FIBRE_TARGET, recommend, useStore } from '../../lib/store';
 import { useTargets } from '../../lib/useTargets';
@@ -80,6 +83,7 @@ export default function Today() {
   const s = useStore();
   const { profile, today, moneySaved, user, sex } = s;
   const { goal, water, health } = useTargets();
+  const orderSync = useOrderSync();
   const t = dayTotals(today);
   const left = goal.kcal - t.kcalIn + t.kcalOut;
   const picks = recommend(profile).slice(0, 6);
@@ -108,6 +112,7 @@ export default function Today() {
                 <Text style={[type.h1, { color: colors.text }]}>{profile.name || 'there'}</Text>
               </View>
               <View style={{ flexDirection: 'row', gap: 10, alignItems: 'center' }}>
+                <SyncButton busy={orderSync.syncing} onPress={() => void orderSync.sync()} />
                 <StreakButton />
                 <PressableScale onPress={() => router.push(profileHref())} style={styles.avatar} accessibilityLabel="Open your profile">
                   {user?.photo ? (
@@ -120,6 +125,7 @@ export default function Today() {
             </View>
           </FadeIn>
 
+          {orderSync.message ? <Text style={[type.small, { color: colors.muted, marginTop: 8 }]}>{orderSync.message}</Text> : null}
           <FadeIn i={1}>
             <Glass style={{ marginTop: 18 }}>
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 18 }}>
@@ -216,6 +222,7 @@ export default function Today() {
             <LeftoversCard />
             <GroceriesCard />
             <RecommendCard />
+            <TodayStatusCard />
             <ProfileGapsCard />
             <ReminderSync />
             <DeskBreakCard />

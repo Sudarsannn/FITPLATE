@@ -127,7 +127,11 @@ export type InstamartApi = {
   trackOrder(orderId: string): Promise<Tracking>;
   /** Recent orders, for the "did it go through?" check after a server error. */
   getOrders(): Promise<{ orderId: string; placedAt: number | null; toPay: number | null }[]>;
+  /** Past Instamart orders with their item lines, for syncing ingredients (review 29 Nov, section 5). */
+  getGroceryOrders(): Promise<GroceryOrderLike[]>;
 };
+
+export type GroceryOrderLike = { id: string; placedAt: number | null; total: number | null; items: { name: string; quantity: number; priceInr: number | null }[] };
 
 /** A dish on Swiggy Food (`search_menu`). */
 export type MenuDish = {

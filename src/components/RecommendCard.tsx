@@ -1,5 +1,7 @@
 import { router } from 'expo-router';
+import { useEffect, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
+import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 
 import { featureFlags } from '../config/featureFlags';
 import { useStore } from '../lib/store';
@@ -17,8 +19,16 @@ export function RecommendCard() {
   const r = useRecommend();
   const { water, health } = useTargets();
   const { profile } = useStore();
+  // The suggestion changes by itself every few seconds (and on tap), so Today never feels static.
+  const [idx, setIdx] = useState(0);
+  const count = r.meals.picks.length;
+  useEffect(() => {
+    if (count < 2) return;
+    const t = setInterval(() => setIdx((n) => n + 1), 6000);
+    return () => clearInterval(t);
+  }, [count]);
   if (!featureFlags.recommendations || !entitled) return null;
-  const top = r.meals.picks[0];
+  const top = count ? r.meals.picks[idx % count] : undefined;
   const w = r.workout.pick;
   if (!top && !w) return null;
   return (
@@ -32,10 +42,10 @@ export function RecommendCard() {
           </View>
         </View>
         {top ? (
-          <View style={{ marginTop: 10 }}>
+          <Animated.View key={top.dish.id} entering={FadeIn.duration(450)} exiting={FadeOut.duration(250)} style={{ marginTop: 10 }}>
             <Text style={s.name}>{top.dish.name}</Text>
             {top.reasons[0] ? <Text style={s.why}>{top.reasons[0]}</Text> : null}
-          </View>
+          </Animated.View>
         ) : null}
         {!health.waterCaution ? <Text style={[s.why, { marginTop: 8 }]}>Drink: {water.glasses} glasses of water today</Text> : null}
         {w ? <Text style={[s.why, { marginTop: 4 }]}>Move: {w.name}, about {w.minutes} min</Text> : null}

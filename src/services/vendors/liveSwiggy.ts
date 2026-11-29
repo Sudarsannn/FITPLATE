@@ -126,6 +126,16 @@ export function createLiveInstamart(): InstamartApi {
     },
     trackOrder: async (orderId) => N.toTracking(await call('track_order', { orderId }), orderId),
     getOrders: async () => N.toOrders(await call('get_orders')),
+    getGroceryOrders: async () => {
+      const raw = await call('get_orders');
+      const out = N.toGroceryOrderLikes(raw);
+      // Some responses list orders without their items: ask for the details of the latest few.
+      for (const o of out.filter((x) => x.items.length === 0).slice(0, 10)) {
+        const d = N.toGroceryOrderLikes({ orders: [{ ...(await call('get_order_details', { orderId: o.id })) as object, id: o.id }] })[0];
+        if (d) o.items = d.items;
+      }
+      return out;
+    },
   };
 }
 

@@ -30,6 +30,10 @@ export type UserSettings = {
   pantry?: Record<string, PantryItem>;
   /** Cooked dishes put away as leftovers, with a use-by date (Day 14). */
   leftovers?: Leftover[];
+  /** Automatic past-order sync (review 29 Nov, section 5): how often, and when it last ran. */
+  orderSync?: { mode: 'off' | 'daily' | 'twice'; lastAt?: number };
+  /** Things the person asked for that FitPlate doesn't have yet (setup free-text goal, Profile). */
+  featureRequests?: { text: string; at: number; source: string }[];
   /** Monthly savings goal in rupees (idea 16m); unset means no goal. */
   savingsGoalInr?: number;
   /** Limits the user's doctor gave (review 2026-11-06). When set they replace the app's number. Private. */

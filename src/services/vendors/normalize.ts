@@ -1,5 +1,5 @@
 import { packGrams, per100 } from './basket';
-import type { Address, BillLine, Cart, CheckoutIssue, Coupon, FoodCart, MenuDish, PastFoodOrder, PaymentMethod, PaymentStatus, PlacedOrder, Restaurant, Tracking, VendorProduct } from './types';
+import type { GroceryOrderLike, Address, BillLine, Cart, CheckoutIssue, Coupon, FoodCart, MenuDish, PastFoodOrder, PaymentMethod, PaymentStatus, PlacedOrder, Restaurant, Tracking, VendorProduct } from './types';
 
 /**
  * Swiggy's tool results, turned into FitPlate's shapes. The tools return JSON
@@ -280,3 +280,22 @@ export const toPastFoodOrders = (raw: unknown): PastFoodOrder[] =>
       return { orderId, placedAt: typeof t === 'number' ? t : typeof t === 'string' ? Date.parse(t) || null : null, items, toPay: num(o, 'toPay', 'total', 'amount', 'orderTotal') };
     })
     .filter((o): o is PastFoodOrder => o !== null);
+
+/** Past grocery orders with item lines, whatever the field names (orders > items > name, quantity, price). */
+export function toGroceryOrderLikes(raw: unknown): GroceryOrderLike[] {
+  return list(raw, 'orders', 'items', 'results')
+    .map((o) => {
+      const id = str(o, 'orderId', 'order_id', 'id');
+      if (!id) return null;
+      const t = pick(o, 'placedAt', 'orderTime', 'order_time', 'createdAt', 'created_at', 'orderDate');
+      const items = list(o, 'items', 'orderItems', 'order_items', 'products', 'lineItems')
+        .map((i) => {
+          const name = typeof i === 'string' ? i : str(i, 'name', 'itemName', 'productName', 'displayName');
+          if (!name) return null;
+          return { name, quantity: (typeof i === 'string' ? 1 : num(i, 'quantity', 'qty', 'count')) ?? 1, priceInr: typeof i === 'string' ? null : num(i, 'price', 'total', 'amount', 'finalPrice') };
+        })
+        .filter((x): x is { name: string; quantity: number; priceInr: number | null } => x !== null);
+      return { id, placedAt: typeof t === 'number' ? (t < 1e12 ? t * 1000 : t) : typeof t === 'string' ? Date.parse(t) || null : null, total: num(o, 'toPay', 'total', 'amount', 'orderTotal'), items };
+    })
+    .filter((o): o is GroceryOrderLike => o !== null);
+}

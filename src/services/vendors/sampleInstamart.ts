@@ -135,6 +135,7 @@ export function createSampleInstamart(opts: { priceHint?: (query: string) => num
       const eta = Math.max(0, 12 - Math.floor((now() - start) / 60_000));
       return { orderId, status: eta === 0 ? 'Delivered' : eta > 9 ? 'Packing your order' : 'On the way', etaMin: eta, delivered: eta === 0 };
     },
+    getGroceryOrders: async () => [],
     getOrders: async () => [...orders.entries()].map(([orderId, o]) => ({ orderId, placedAt: o.placedAt, toPay: o.toPay })),
   };
 }
