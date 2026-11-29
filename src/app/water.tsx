@@ -42,11 +42,10 @@ export default function WaterScreen() {
   const [note, setNote] = useState<string | null>(null);
   const [clock, setClock] = useState(() => Date.now());
   useEffect(() => {
-    setClock(Date.now());
     const t = setInterval(() => setClock(Date.now()), 60_000);
     return () => clearInterval(t);
-  }, [settings.waterRecent]);
-  const guard = overhydration(settings.waterRecent, clock, glassesToMl(today.water));
+  }, []);
+  const guard = overhydration(settings.waterRecent, Math.max(clock, ...(settings.waterRecent ?? []).map((e) => e.t)), glassesToMl(today.water));
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: colors.bg }}>
