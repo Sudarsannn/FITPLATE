@@ -88,3 +88,29 @@ export function lineCoverage(pantry: Pantry, line: { ingredientId: string | null
 }
 
 export const keyFor = ingredientKey;
+
+/**
+ * Idea 16l: cooking a dish uses up ingredients. Subtracts each recipe line (times servings)
+ * from the matching inventory item when the units agree; never below zero. Items in another
+ * unit, or with no amount, are left alone. `used` lists what was taken off.
+ */
+export function deductForCook(
+  pantry: Pantry,
+  lines: { ingredientId: string | null; name: string; quantity: number | null; unit: string | null }[],
+  servings: number,
+  now = Date.now(),
+): { pantry: Pantry; used: string[] } {
+  let next = pantry;
+  const used: string[] = [];
+  for (const line of lines) {
+    if (line.quantity == null) continue;
+    const key = ingredientKey(line.ingredientId, line.name);
+    const have = next[key];
+    if (!have || have.quantity == null) continue;
+    const a = baseAmount(line.quantity * servings, line.unit);
+    if ((have.unit ?? null) !== (a.unit ?? null) || a.quantity == null) continue;
+    next = { ...next, [key]: { ...have, quantity: Math.max(0, Math.round((have.quantity - a.quantity) * 100) / 100), updatedAt: now } };
+    used.push(have.name);
+  }
+  return { pantry: next, used };
+}

@@ -30,11 +30,15 @@ export type UserSettings = {
   pantry?: Record<string, PantryItem>;
   /** Cooked dishes put away as leftovers, with a use-by date (Day 14). */
   leftovers?: Leftover[];
+  /** Monthly savings goal in rupees (idea 16m); unset means no goal. */
+  savingsGoalInr?: number;
   /** Limits the user's doctor gave (review 2026-11-06). When set they replace the app's number. Private. */
   doctorLimits?: DoctorLimits;
   /** Day 33: the person's workday window for reminders (hours, 24-hour clock). Defaults to 9 to 19. */
   reminderHours?: { start: number; end: number };
   /** A hot or humid day the person marked on the Water screen. Only counts on that date (hydration Topic 31). */
+  /** Recent water adds (last 2 hours only), for the overhydration guard (Topic 35). */
+  waterRecent?: { t: number; ml: number }[];
   heatDay?: { date: string; band: 'warm' | 'hot' | 'very' };
   /** Past grocery orders read from Blinkit (28 Nov 2026), newest first, last 90 days. Items and prices only, no address or payment. */
   groceryOrders?: GroceryOrder[];

@@ -5,6 +5,7 @@ import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import Animated, { FadeIn as RFadeIn } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { isEnabled } from '../../config/featureFlags';
 import { exerciseById, liveItems, resolveRoutine, startParams } from '../../services/routines';
 import { ScreenTop } from '../../components/vendors/kit';
 import { GuideCard } from '../../components/Guide';
@@ -298,6 +299,9 @@ function Player({ e, target, routine }: { e: Exercise; target: number | null; ro
                   if (voice) speakStep(countCue(n, target0));
                 }}
               />
+            ) : null}
+            {phase.kind === 'work' && !phase.seconds && !gated && isEnabled('cameraWorkout') && e.repCounter && e.repCounter.mode !== 'none' ? (
+              <GradientButton title="Count with camera" variant="glass" style={{ alignSelf: 'stretch', marginTop: 8 }} onPress={() => router.push({ pathname: '/camera/[id]', params: { id: e.id } })} />
             ) : null}
             {phase.kind === 'work' && isStrength ? (
               <View style={[styles.card, { alignSelf: 'stretch' }]}>

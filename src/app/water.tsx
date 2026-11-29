@@ -1,5 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -12,7 +12,7 @@ import { addDays, dayKey, useStore } from '../lib/store';
 import { DOCTOR_LINE } from '../services/healthLimits';
 import { useTargets } from '../lib/useTargets';
 import type { HeatBand } from '../services/targets';
-import { glassesToMl, litres, PRESETS, waterHistory, waterStreak } from '../services/water';
+import { GLASS_ML, glassesToMl, litres, overhydration, PRESETS, recordWater, waterHistory, waterStreak } from '../services/water';
 import { colors, radius, type } from '../theme';
 
 const HEAT_CHOICES: { key: HeatBand | null; label: string }[] = [
@@ -40,6 +40,12 @@ export default function WaterScreen() {
   const heatToday = settings.heatDay?.date === dayKey(now) ? settings.heatDay.band : null;
   const remindersOn = Boolean(settings.featureToggles.waterReminders);
   const [note, setNote] = useState<string | null>(null);
+  const [clock, setClock] = useState(() => Date.now());
+  useEffect(() => {
+    const t = setInterval(() => setClock(Date.now()), 60_000);
+    return () => clearInterval(t);
+  }, []);
+  const guard = overhydration(settings.waterRecent, Math.max(clock, ...(settings.waterRecent ?? []).map((e) => e.t)), glassesToMl(today.water));
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: colors.bg }}>
@@ -74,6 +80,7 @@ export default function WaterScreen() {
                   onPress={() => {
                     select();
                     addWater(p.glasses);
+                    updateSettings({ waterRecent: recordWater(settings.waterRecent, p.glasses * GLASS_ML, Date.now()) });
                   }}
                   style={styles.preset}
                   scaleTo={0.95}
@@ -85,6 +92,7 @@ export default function WaterScreen() {
                 </PressableScale>
               ))}
             </View>
+            {guard.message ? <Text style={{ color: guard.level === 2 ? colors.bad : colors.warn, marginTop: 8, fontWeight: '700' }}>{guard.message}</Text> : null}
             <PressableScale onPress={() => addWater(-1)} style={styles.undo} accessibilityLabel="Remove one glass">
               <Text style={{ color: colors.muted }}>Undo one glass</Text>
             </PressableScale>

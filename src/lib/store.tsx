@@ -39,7 +39,7 @@ import {
   type UserDocs,
   type UserSession,
 } from '../services/userSession';
-import { deleteAllClips } from '../services/clips';
+import { countClips, deleteAllClips } from '../services/clips';
 import { firebaseConfigured, getFirebaseAuth } from './firebase';
 
 /** The user's diet preference (the research dishes carry `dietType`). */
@@ -372,7 +372,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       exportMyData: async () => {
         if (!active) return '{}';
         await active.session.idle();
-        return JSON.stringify({ exportedAt: new Date(clock.now()).toISOString(), app: 'FitPlate', data: await active.data.exportAll() }, null, 2);
+        return JSON.stringify({ exportedAt: new Date(clock.now()).toISOString(), app: 'FitPlate', workoutClipsOnThisPhone: countClips(), clipsNote: 'Workout clips are video files kept on the phone. They are not inside this export; save them from the phone before deleting your data.', data: await active.data.exportAll() }, null, 2);
       },
       deleteMyAccount: async () => {
         if (!ready || !active || active.owner === GUEST_OWNER || !active.data.cloud || !active.remote) return false;

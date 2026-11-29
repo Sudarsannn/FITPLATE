@@ -46,3 +46,25 @@ describe('fridge rescue fats and water', () => {
     expect(fridgeRescue([d], have('a', 'b'), { category: () => 'Other' })[0].missing).toEqual([]);
   });
 });
+
+describe('fridge rescue missing cost (idea 15a)', () => {
+  const a = dish('a', ['onion', 'tomato', 'paneer', 'peas']);
+  const b = dish('b', ['onion', 'tomato', 'cream', 'cashew']);
+  it('adds up only the missing items and puts the cheaper shop first', () => {
+    const price: Record<string, number> = { paneer: 40, peas: 10, cream: 30, cashew: 60 };
+    const r = fridgeRescue([b, a], have('onion', 'tomato'), { category, lineCost: (l) => price[l.ingredientId as string] ?? null });
+    expect(r.map((m) => [m.dish.id, m.missingCost])).toEqual([['a', 50], ['b', 90]]);
+  });
+  it('is null when nothing missing has a price', () => {
+    expect(fridgeRescue([a], have('onion', 'tomato'), { category })[0].missingCost).toBeNull();
+  });
+});
+
+import { reuseDishes } from '../services/fridgeRescue';
+describe('reuseDishes (idea 16k)', () => {
+  it('ranks dishes by shared main ingredients and skips the leftover itself', () => {
+    const left = dish('dal', ['dal', 'onion', 'tomato', 'salt']);
+    const r = reuseDishes(left, [left, dish('tadka', ['dal', 'onion', 'tomato']), dish('soup', ['tomato', 'onion']), dish('rice', ['rice', 'peas']), dish('one', ['dal', 'peas'])], { category });
+    expect(r.map((x) => x.dish.id)).toEqual(['tadka', 'soup']);
+  });
+});

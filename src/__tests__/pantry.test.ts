@@ -32,3 +32,16 @@ describe('pantry', () => {
     expect(out[2].included).toBe(true);
   });
 });
+
+import { deductForCook } from '../services/pantry';
+describe('deductForCook (idea 16l)', () => {
+  const line = (id: string, q: number | null, unit: string | null) => ({ ingredientId: id, name: id, quantity: q, unit });
+  const have = { onion: { name: 'onion', ingredientId: 'onion', quantity: 500, unit: 'g', updatedAt: 0 }, milk: { name: 'milk', ingredientId: 'milk', quantity: 100, unit: 'ml', updatedAt: 0 } };
+  it('subtracts servings worth, never below zero, skips other units', () => {
+    const r = deductForCook(have as never, [line('onion', 100, 'g'), line('milk', 300, 'ml'), line('salt', 1, 'g')], 2);
+    expect(r.pantry.onion.quantity).toBe(300);
+    expect(r.pantry.milk.quantity).toBe(0);
+    expect(r.used).toEqual(['onion', 'milk']);
+    expect(deductForCook(have as never, [line('onion', 1, 'cup')], 1).used).toEqual([]);
+  });
+});

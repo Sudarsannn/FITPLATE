@@ -47,3 +47,13 @@ describe('savings', () => {
     expect(mealSaving(meal({ how: undefined, cooked: true, costInr: 10, orderInr: 60 }), undefined).moneyInr).toBe(50);
   });
 });
+
+import { goalProgress } from '../services/savings';
+describe('goalProgress (idea 16m)', () => {
+  it('works out the fraction and what is left', () => {
+    expect(goalProgress(250, 1000)).toEqual({ fraction: 0.25, leftInr: 750 });
+    expect(goalProgress(1500, 1000)).toEqual({ fraction: 1, leftInr: 0 });
+    expect(goalProgress(-5, 500)?.fraction).toBe(0);
+    expect(goalProgress(100, undefined)).toBeNull();
+  });
+});
