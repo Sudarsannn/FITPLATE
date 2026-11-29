@@ -22,7 +22,7 @@ const ORDER_TOOLS = new Set(['checkout', 'place_food_order', 'confirm_order']);
 // FitPlate's argument names → other spellings a tool's input schema may use.
 const SYNONYMS = {
   query: ['query', 'q', 'searchquery', 'search', 'searchterm', 'keyword', 'text', 'dishname', 'productname'],
-  addressId: ['addressid', 'address', 'deliveryaddressid', 'addrid', 'locationid'],
+  addressId: ['addressid', 'selectedaddressid', 'selectedaddress', 'address', 'deliveryaddressid', 'deliveryaddress', 'addrid', 'locationid'],
   items: ['items', 'cartitems', 'products', 'lines', 'skus'],
   couponCode: ['couponcode', 'coupon', 'code', 'promocode'],
   paymentMethod: ['paymentmethod', 'paymentmode', 'method', 'paymenttype', 'paymentoption', 'paymentmethodid'],
@@ -52,11 +52,44 @@ function adaptArgs(args, schema) {
       continue;
     }
     const options = SYNONYMS[key] || [norm(key)];
-    const hit = options.map((o) => byNorm.get(norm(o))).find((p) => p && !(p in out));
+    let hit = options.map((o) => byNorm.get(norm(o))).find((p) => p && !(p in out));
+    // Last resort: a property whose name contains ours (selectedAddressId for addressId) and is still free.
+    if (!hit) hit = props.find((p) => !(p in out) && !(p in (args || {})) && (norm(p).includes(norm(key)) || norm(key).includes(norm(p))) && norm(p).length > 2);
     if (hit) out[hit] = value;
+  }
+  // Id arguments are sent as the text the tool gave us, and list items use the item schema's own field names.
+  for (const [k, v] of Object.entries(out)) {
+    const def = schema.properties[k] || {};
+    if (/id$/i.test(k) && typeof v === 'number') out[k] = String(v);
+    if (Array.isArray(v) && def.items && def.items.properties) out[k] = v.map((row) => adaptRow(row, def.items));
   }
   const required = Array.isArray(schema.required) ? schema.required : [];
   return { args: out, missing: required.filter((r) => !(r in out)) };
+}
+
+const ROW_SYNONYMS = {
+  skuId: ['spinid', 'skuid', 'sku', 'variantid', 'productid', 'itemid', 'variationid', 'id'],
+  quantity: ['quantity', 'qty', 'count', 'units', 'quantityselected'],
+  itemId: ['itemid', 'menuitemid', 'id'],
+};
+
+/** One list element (a cart line) renamed to the field names its schema uses. */
+function adaptRow(row, itemSchema) {
+  if (!row || typeof row !== 'object') return row;
+  const props = Object.keys(itemSchema.properties || {});
+  if (!props.length) return row;
+  const byNorm = new Map(props.map((p) => [norm(p), p]));
+  const out = {};
+  for (const [key, value] of Object.entries(row)) {
+    if (props.includes(key)) {
+      out[key] = value;
+      continue;
+    }
+    const options = ROW_SYNONYMS[key] || [norm(key)];
+    const hit = options.map((o) => byNorm.get(norm(o))).find((p) => p && !(p in out));
+    out[hit || key] = value;
+  }
+  return out;
 }
 
 /** A tool result (MCP CallToolResult) as plain data: structured content, else JSON text, else the text. */

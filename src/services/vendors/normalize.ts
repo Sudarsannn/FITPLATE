@@ -85,12 +85,28 @@ export function toProduct(raw: unknown): VendorProduct | null {
 
 export const toProducts = (raw: unknown) => list(raw, 'products', 'items', 'results', 'variations').map(toProduct).filter((p): p is VendorProduct => p !== null);
 
+const GENERIC_LABEL = /^(address|addr|location)\s*#?\d*$/i;
+const ADDRESS_PARTS = ['flatNo', 'flat_no', 'houseNo', 'house_no', 'building', 'addressLine1', 'address_line_1', 'addressLine2', 'address_line_2', 'line1', 'line2', 'street', 'landmark', 'area', 'locality', 'city', 'pincode', 'pinCode', 'zipcode'];
+
+/** A saved Swiggy address: a tag like Home or Work when there is one, and the real address text under it. */
 export function toAddress(raw: unknown): Address | null {
-  const id = str(raw, 'id', 'addressId', 'address_id');
+  const id = str(raw, 'id', 'addressId', 'address_id', 'addrId');
   if (!id) return null;
-  const label = str(raw, 'label', 'annotation', 'tag', 'type', 'name') ?? 'Address';
-  const line = str(raw, 'line', 'address', 'displayAddress', 'formattedAddress', 'area', 'flatNo') ?? label;
-  return { id, label, line };
+  const tag = str(raw, 'annotation', 'tag', 'addressTag', 'address_tag', 'label', 'category', 'addressType', 'name');
+  const whole = str(raw, 'displayAddress', 'display_address', 'formattedAddress', 'formatted_address', 'fullAddress', 'full_address', 'address', 'addressText', 'line');
+  const parts = ADDRESS_PARTS.map((k) => str(raw, k)).filter((x): x is string => Boolean(x));
+  let line = whole && !GENERIC_LABEL.test(whole) ? whole : [...new Set(parts)].join(', ');
+  if (!line && isObj(raw)) {
+    // Unknown field names: use whatever text looks like an address (the longest strings that aren't ids or phone numbers).
+    line = Object.entries(raw)
+      .filter(([k, v]) => typeof v === 'string' && v.trim().length > 6 && !/id$|phone|mobile|lat|lng|long/i.test(k))
+      .map(([, v]) => (v as string).trim())
+      .sort((x, y) => y.length - x.length)
+      .slice(0, 2)
+      .join(', ');
+  }
+  const label = tag && !GENERIC_LABEL.test(tag) ? tag : line ? line.split(',')[0].slice(0, 40) : 'Saved address';
+  return { id, label, line: line || label };
 }
 export const toAddresses = (raw: unknown) => list(raw, 'addresses', 'items').map(toAddress).filter((a): a is Address => a !== null);
 

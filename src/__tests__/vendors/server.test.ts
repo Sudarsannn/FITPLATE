@@ -53,3 +53,22 @@ describe('local FitPlate server helpers', () => {
     expect(tools.originAllowed('https://evil.example', 'https://fit.example.dev')).toBe(false);
   });
 });
+
+const { adaptArgs } = tools;
+describe('adaptArgs for real Swiggy schemas (1.1)', () => {
+  const schema = {
+    properties: {
+      selectedAddressId: { type: 'string' },
+      items: { type: 'array', items: { type: 'object', properties: { spinId: { type: 'string' }, quantity: { type: 'number' } } } },
+    },
+    required: ['selectedAddressId', 'items'],
+  };
+  it('maps addressId to selectedAddressId and cart lines to the schema field names', () => {
+    const r = adaptArgs({ addressId: 'a1', items: [{ skuId: 's9', quantity: 2 }] }, schema);
+    expect(r.missing).toEqual([]);
+    expect(r.args).toEqual({ selectedAddressId: 'a1', items: [{ spinId: 's9', quantity: 2 }] });
+  });
+  it('sends numeric ids as text', () => {
+    expect(adaptArgs({ addressId: 42 as never, items: [] }, schema).args.selectedAddressId).toBe('42');
+  });
+});
