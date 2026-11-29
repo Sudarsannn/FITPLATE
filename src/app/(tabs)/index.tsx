@@ -165,7 +165,7 @@ export default function Today() {
                 </View>
                 <Ionicons name="chevron-forward" size={18} color={colors.muted} />
               </PressableScale>
-              <PressableScale onPress={() => router.push('/analyse')} scaleTo={0.98} style={[styles.panel, { backgroundColor: 'rgba(255,138,61,0.10)', borderColor: 'rgba(255,138,61,0.30)' }]} accessibilityLabel="Make your Swiggy cart at home">
+              <PressableScale onPress={() => router.push('/cart-flow')} scaleTo={0.98} style={[styles.panel, { backgroundColor: 'rgba(255,138,61,0.10)', borderColor: 'rgba(255,138,61,0.30)' }]} accessibilityLabel="Make your Swiggy cart at home">
                 <IconBadge name="cart-outline" color={colors.warm} size={44} />
                 <View style={{ flex: 1 }}>
                   <Text style={styles.panelTitle}>Make your Swiggy cart at home</Text>
