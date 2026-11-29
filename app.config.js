@@ -1,6 +1,9 @@
 // Dynamic Expo config on top of app.json (priority plan P1-a). Reads only
 // public, non-secret values from the environment; never put keys in here.
 const { withAndroidManifest, withEntitlementsPlist } = require('expo/config-plugins');
+
+// Expo project (account sudarsans-team). Used by EAS Build and EAS Update.
+const EAS_PROJECT_ID = 'c426de0a-1f9f-439e-8a3f-f55e48f43d7b';
 const queried = require('./src/config/queriedSchemes.json');
 
 // expo-notifications adds the remote-push entitlement, which a free Apple ID
@@ -63,5 +66,12 @@ module.exports = ({ config }) => {
       },
     },
     plugins: [...(config.plugins || []), 'expo-dev-client'],
+    owner: 'sudarsans-team',
+    extra: { ...config.extra, eas: { ...(config.extra && config.extra.eas), projectId: EAS_PROJECT_ID } },
+    // Over-the-air updates (docs/OTA_UPDATES.md). "fingerprint" means an update only
+    // reaches an installed app whose native parts match, so a JS-only change goes
+    // over the air and a new native package waits for a rebuild instead of crashing.
+    runtimeVersion: { policy: 'fingerprint' },
+    updates: { url: `https://u.expo.dev/${EAS_PROJECT_ID}` },
   }));
 };
