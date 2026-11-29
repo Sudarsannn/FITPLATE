@@ -23,6 +23,11 @@ const HEALTH_TO_CONDITION: Record<string, string> = {
   'type-2-diabetes': 'type2_diabetes',
   'high-ldl-cholesterol': 'high_cholesterol',
   'high-triglycerides': 'high_cholesterol',
+  'heart-disease-after-cardiac-event': 'heart_disease',
+  pcos: 'pcos',
+  hypothyroidism: 'thyroid',
+  hyperthyroidism: 'thyroid',
+  'osteoporosis-low-bone-density': 'osteoporosis',
 };
 
 export type Concern = { condition: string; label: string };
@@ -36,6 +41,10 @@ const LABEL: Record<string, string> = {
   hypertension: 'high blood pressure',
   type2_diabetes: 'type 2 diabetes',
   high_cholesterol: 'high cholesterol',
+  heart_disease: 'heart condition',
+  pcos: 'PCOS',
+  thyroid: 'thyroid condition',
+  osteoporosis: 'low bone density',
 };
 
 /** Conditions the user told us about, plus the answers we have no research condition for (so we ask). */

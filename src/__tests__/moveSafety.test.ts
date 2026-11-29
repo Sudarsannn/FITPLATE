@@ -21,3 +21,11 @@ describe('moveSafety', () => {
     expect(moveFit(e([]), []).fit).toBe('ok');
   });
 });
+
+import { userConcerns as concernsOf } from '../services/moveSafety';
+describe('more condition profiles reach the move checks', () => {
+  it('maps heart, thyroid, PCOS and bone density to the fitness research conditions', () => {
+    const r = concernsOf({ limits: [], healthIssues: ['heart-disease-after-cardiac-event', 'hypothyroidism', 'osteoporosis-low-bone-density', 'pcos'] } as never);
+    expect(r.concerns.map((c) => c.condition).sort()).toEqual(['heart_disease', 'osteoporosis', 'pcos', 'thyroid']);
+  });
+});
