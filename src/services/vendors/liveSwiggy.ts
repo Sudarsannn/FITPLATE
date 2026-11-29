@@ -9,6 +9,11 @@ import { VendorError, type InstamartApi, type SwiggyFoodApi, type VendorErrorCod
  */
 type Server = 'im' | 'food';
 
+const OFFLINE_MSG = hostedLoginMsg();
+function hostedLoginMsg(): string {
+  return FITPLATE_API_KEY ? 'Can’t reach the FitPlate server. Check your internet connection.' : 'Can’t reach the FitPlate server on this computer. Is `npm run server` running?';
+}
+
 const keyHeader = (): Record<string, string> => (FITPLATE_API_KEY ? { 'X-FitPlate-Key': FITPLATE_API_KEY } : {});
 
 /** True when the server is hosted off this computer, so login is by pasting the return address. */
@@ -24,7 +29,7 @@ export async function callSwiggy(server: Server, tool: string, args: Record<stri
       body: JSON.stringify({ tool, args }),
     });
   } catch {
-    throw new VendorError('OFFLINE', 'Can’t reach the FitPlate server on this computer. Is `npm run server` running?');
+    throw new VendorError('OFFLINE', OFFLINE_MSG);
   }
   let body: { ok?: boolean; data?: unknown; code?: VendorErrorCode; message?: string } = {};
   try {
@@ -44,7 +49,7 @@ async function status(server: Server, base = FITPLATE_API_URL): Promise<{ connec
     const j = await r.json();
     return { connected: Boolean(j.connected) };
   } catch {
-    throw new VendorError('OFFLINE', 'Can’t reach the FitPlate server on this computer. Is `npm run server` running?');
+    throw new VendorError('OFFLINE', OFFLINE_MSG);
   }
 }
 
