@@ -1,3 +1,4 @@
+import { kcalShift, proteinPerKg } from './goals';
 import type { Hydration, Nutrient, TargetGroup } from '../models/nutrient';
 import type { ActivityLevel, Goal, UserProfile } from '../models/user';
 
@@ -36,7 +37,7 @@ export const GOAL_KCAL_SHIFT: Record<Goal, number> = { lose: -500, maintain: 0, 
 export const PROTEIN_PER_KG: Record<Goal, number> = { lose: 0.83, maintain: 0.83, gain: 1.0, muscle: 1.6 };
 const KCAL_FLOOR = { male: 1500, female: 1200 } as const;
 
-export type TargetProfile = Pick<UserProfile, 'age' | 'sex' | 'heightCm' | 'weightKg' | 'activityLevel' | 'goal'> & { privateFlags?: Record<string, boolean> };
+export type TargetProfile = Pick<UserProfile, 'age' | 'sex' | 'heightCm' | 'weightKg' | 'activityLevel' | 'goal'> & { privateFlags?: Record<string, boolean>; /** Every main goal picked (review 29 Nov 2.2); empty means just `goal`. */ goals?: Goal[] };
 
 export type EnergyTarget = {
   kcal: number;
@@ -63,8 +64,8 @@ export function energyTarget(p: TargetProfile): EnergyTarget {
   if (p.age == null || p.heightCm == null || p.weightKg == null || p.activityLevel == null) return fallback('Add your age, height, weight and activity under About you to personalise this.');
   if (p.age < 18) return fallback('The formula is for adults. Ask a doctor or dietitian for numbers for under 18s.');
   const bmr = restingEnergy(p.sex, p.weightKg, p.heightCm, p.age);
-  const kcal = Math.max(KCAL_FLOOR[p.sex], Math.round(((bmr * ACTIVITY_FACTOR[p.activityLevel] + GOAL_KCAL_SHIFT[p.goal]) / 10)) * 10);
-  const protein = Math.round(p.weightKg * PROTEIN_PER_KG[p.goal]);
+  const kcal = Math.max(KCAL_FLOOR[p.sex], Math.round(((bmr * ACTIVITY_FACTOR[p.activityLevel] + kcalShift(p.goals ?? [], GOAL_KCAL_SHIFT, p.goal)) / 10)) * 10);
+  const protein = Math.round(p.weightKg * proteinPerKg(p.goals ?? [], PROTEIN_PER_KG, p.goal));
   return { kcal, protein, source: 'formula', note: null, bmr: Math.round(bmr) };
 }
 

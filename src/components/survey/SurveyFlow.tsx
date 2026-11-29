@@ -28,12 +28,20 @@ import { GOALS, useStore, type Goal, type Level } from '../../lib/store';
 import type { Survey } from '../../models/survey';
 import type { ActivityLevel, DietType, Sex } from '../../models/user';
 import { QUICK_PAGES } from '../../services/onboardingFlow';
+import { showBeginnerTips } from '../../services/kitchen';
+import { answerCustomGoal, primaryGoal } from '../../services/goals';
+import { ConnectionsPanel } from '../ConnectionsPanel';
+import { Personalising } from './Personalising';
+import type { MainGoal } from '../../models/survey';
 import { colors, radius, type } from '../../theme';
 import { Bar, GradientButton, PressableScale, VideoBackground } from '../ui';
 
 export const SURVEY_PAGES = ['name', 'goals', 'health', 'body', 'diet', 'food', 'kitchen', 'training'] as const;
-export type SurveyPage = (typeof SURVEY_PAGES)[number];
+export type SurveyPage = (typeof SURVEY_PAGES)[number] | 'welcome' | 'special' | 'connect';
 export const PAGE_TITLE: Record<SurveyPage, string> = {
+  welcome: 'Welcome',
+  special: 'Special features',
+  connect: 'Store connections',
   name: 'Your name',
   goals: 'Goals',
   health: 'Health',
@@ -155,7 +163,9 @@ type Draft = {
  */
 export function SurveyFlow({ mode, start = 'name' }: { mode: 'onboarding' | 'edit'; start?: SurveyPage }) {
   const store = useStore();
-  const { profile, user, body, sex, updateProfile, updateBody, equipmentOwned, setEquipmentOwned } = store;
+  const { profile, user, body, sex, updateProfile, updateBody, equipmentOwned, setEquipmentOwned, settings, updateSettings, privateFlags, setPrivateFlag } = store;
+  const [personalising, setPersonalising] = useState(false);
+  const [goalReply, setGoalReply] = useState<string | null>(null);
   // Editing from Profile opens just the one page, with Save.
   const pages: readonly SurveyPage[] = mode === 'onboarding' ? QUICK_PAGES : [start];
   const [step, setStep] = useState(Math.max(0, pages.indexOf(start)));
@@ -187,7 +197,7 @@ export function SurveyFlow({ mode, start = 'name' }: { mode: 'onboarding' | 'edi
     save(last);
     if (!last) return setStep(step + 1);
     success();
-    if (mode === 'onboarding') router.replace('/(tabs)');
+    if (mode === 'onboarding') return setPersonalising(true);
     else if (router.canGoBack()) router.back();
     else router.replace('/profile');
   };
@@ -197,6 +207,39 @@ export function SurveyFlow({ mode, start = 'name' }: { mode: 'onboarding' | 'edi
     list.map((c) => <Option key={c.id} icon={c.icon} title={c.label} sub={c.sub} on={value === c.id} onPress={() => onPick(c.id)} />);
 
   const screens: Record<SurveyPage, ReactNode> = {
+    welcome: (
+      <View style={{ paddingTop: 40 }}>
+        <Text style={styles.q}>Hi there!</Text>
+        <Text style={[styles.hint, { fontSize: 17, lineHeight: 25 }]}>
+          Since you are here for the first time, let us set a few things up for you. We will ask some questions. Your answers shape the whole app: the food we suggest, your targets, your workouts and your reminders.
+        </Text>
+        <Text style={styles.hint}>It takes a few minutes. Skip anything you like and change it later in Profile.</Text>
+      </View>
+    ),
+    special: (
+      <View>
+        <Text style={styles.q}>Anything that changes how the app works for you?</Text>
+        <Text style={styles.hint}>Private to you. These only adjust your targets and suggestions.</Text>
+        <Group title="Pregnancy and feeding">
+          <Option multi title="I am pregnant" on={Boolean(privateFlags.pregnant)} onPress={() => setPrivateFlag('pregnant', !privateFlags.pregnant)} />
+          <Option multi title="I am breastfeeding" on={Boolean(privateFlags.lactating)} onPress={() => setPrivateFlag('lactating', !privateFlags.lactating)} />
+        </Group>
+        <Group title="At work">
+          <Option multi icon="body-outline" title="Desk breaks" sub="On weekdays, Today suggests a short stretch." on={settings.featureToggles.deskBreak === true} onPress={() => updateSettings({ featureToggles: { ...settings.featureToggles, deskBreak: settings.featureToggles.deskBreak !== true } })} />
+        </Group>
+        <Group title="In the kitchen">
+          <Option multi icon="bulb-outline" title="Beginner tips while cooking" sub="Extra tips on every step." on={showBeginnerTips(d.level, settings.featureToggles)} onPress={() => updateSettings({ featureToggles: { ...settings.featureToggles, beginnerTips: !showBeginnerTips(d.level, settings.featureToggles) } })} />
+        </Group>
+        <Text style={styles.hint}>Reminders for water, meals and workouts are set later under Profile.</Text>
+      </View>
+    ),
+    connect: (
+      <View>
+        <Text style={styles.q}>Connect your grocery apps</Text>
+        <Text style={styles.hint}>Optional. Connect once and FitPlate can read your past orders to know what is in your kitchen, and fill a basket for you. Pick how often it syncs.</Text>
+        <ConnectionsPanel />
+      </View>
+    ),
     name: (
       <View>
         <Text style={styles.q}>First, what should we call you?</Text>
@@ -207,12 +250,28 @@ export function SurveyFlow({ mode, start = 'name' }: { mode: 'onboarding' | 'edi
     goals: (
       <View>
         <Text style={styles.q}>What are you working towards?</Text>
-        <Text style={styles.hint}>Your main goal sets today&apos;s calorie and protein target. Pick as many extras as you like.</Text>
-        <Text style={styles.groupTitle}>Main goal</Text>
+        <Text style={styles.hint}>Pick every goal that matters. Together they shape your targets, the food we suggest and the exercises we pick.</Text>
+        <Text style={styles.groupTitle}>Main goals</Text>
         <View style={{ marginTop: 10 }}>
-          {(Object.keys(GOALS) as Goal[]).map((g) => (
-            <Option key={g} icon={GOALS[g].icon} title={GOALS[g].label} sub={GOALS[g].blurb} on={d.goal === g} onPress={() => set({ goal: g })} />
-          ))}
+          {(Object.keys(GOALS) as Goal[]).map((g) => {
+            const picked = (s.mainGoals.length ? s.mainGoals : [d.goal]) as MainGoal[];
+            const on = picked.includes(g);
+            return (
+              <Option
+                key={g}
+                multi
+                icon={GOALS[g].icon}
+                title={GOALS[g].label}
+                sub={GOALS[g].blurb}
+                on={on}
+                onPress={() => {
+                  const next = on ? picked.filter((x) => x !== g) : [...picked, g];
+                  const list = next.length ? next : [g];
+                  setD((x) => ({ ...x, goal: primaryGoal(list, g), survey: { ...x.survey, mainGoals: list } }));
+                }}
+              />
+            );
+          })}
         </View>
         <Group title="Also want to" hint="Select all that apply">
           <Pills>
@@ -220,6 +279,24 @@ export function SurveyFlow({ mode, start = 'name' }: { mode: 'onboarding' | 'edi
               <Pill key={g.id} label={g.label} icon={g.icon} on={s.goals.includes(g.id)} onPress={() => setS({ goals: toggle(s.goals, g.id) })} />
             ))}
           </Pills>
+        </Group>
+        <Group title="Something else?" hint="Type it in your own words. We will tell you how the app adapts, or pass it on as a request.">
+          <TextInput
+            value={s.goalOther}
+            onChangeText={(goalOther) => setS({ goalOther })}
+            onSubmitEditing={() => {
+              const r = answerCustomGoal(s.goalOther);
+              if (r.goal && !s.goals.includes(r.goal)) setS({ goals: [...s.goals, r.goal] });
+              if (!r.goal && s.goalOther.trim()) updateSettings({ featureRequests: [...(settings.featureRequests ?? []), { text: s.goalOther.trim(), at: Date.now(), source: 'setup-goal' }] });
+              setGoalReply(r.reply);
+            }}
+            returnKeyType="done"
+            placeholder="e.g. sleep better, train for a 10K"
+            placeholderTextColor={colors.faint}
+            style={styles.text}
+            accessibilityLabel="Another goal in your own words"
+          />
+          {goalReply ? <Text style={[styles.hint, { marginTop: 8, marginBottom: 0, color: colors.accent }]}>{goalReply}</Text> : null}
         </Group>
       </View>
     ),
@@ -373,6 +450,7 @@ export function SurveyFlow({ mode, start = 'name' }: { mode: 'onboarding' | 'edi
     ),
   };
 
+  if (personalising) return <Personalising onDone={() => router.replace('/(tabs)')} />;
   return (
     <View style={{ flex: 1, backgroundColor: colors.bg }}>
       {mode === 'onboarding' ? <VideoBackground source={require('../../../assets/videos/ambient.mp4')} dim={0.6} /> : null}

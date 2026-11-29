@@ -1,13 +1,14 @@
 import type { Survey } from '../models/survey';
 
 /**
- * Day 31: quick setup. First run asks six short pages, every one skippable, in the order that matters most for a
+ * Setup (rebuilt 29 Nov: complete, one topic per page, every page skippable; was the Day 31 quick setup of six pages). It asks, every one skippable, in the order that matters most for a
  * useful Today screen: name, goal, diet, body (for exact targets), kitchen and cooking level, and where you train.
  * Health conditions and food habits are asked afterwards from a "Finish your profile" card on Today, so nobody
  * is held at the door, but nothing safety-related is forgotten. Pure, so Jest can test it.
  */
-export const QUICK_PAGES = ['name', 'goals', 'diet', 'body', 'kitchen', 'training'] as const;
-export const LATER_PAGES = ['health', 'food'] as const;
+export const QUICK_PAGES = ['welcome', 'name', 'goals', 'health', 'diet', 'food', 'body', 'kitchen', 'training', 'special', 'connect'] as const;
+/** Nothing is left for later any more: setup asks every page (review 29 Nov, section 2). */
+export const LATER_PAGES = [] as const;
 
 export type GapPage = 'health' | 'food' | 'body' | 'training' | 'kitchen';
 export type ProfileGap = { page: GapPage; label: string; why: string };

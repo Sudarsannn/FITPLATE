@@ -164,3 +164,13 @@ export function createLiveFood(): SwiggyFoodApi {
     getFoodOrders: async () => N.toPastFoodOrders(await call('get_food_orders')),
   };
 }
+
+/** The page Swiggy sends you to after you sign in (it only works on localhost): the app catches it instead of loading it. */
+export function isLoginReturn(url: string): boolean {
+  try {
+    const u = new URL(url);
+    return (u.hostname === 'localhost' || u.hostname === '127.0.0.1') && /\/callback/.test(u.pathname) && (u.searchParams.has('code') || u.searchParams.has('error'));
+  } catch {
+    return false;
+  }
+}

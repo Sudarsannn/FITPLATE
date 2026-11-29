@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Link, Redirect } from 'expo-router';
 import { useEffect } from 'react';
-import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import Animated, {
   FadeIn,
   FadeInDown,
@@ -57,6 +57,8 @@ function RotatingWord() {
 export default function Welcome() {
   const { user, ready, profile, continueAsGuest, guestOffer, copyGuestData, skipGuestCopy } = useStore();
   // A newly signed-in user first answers "Bring your data with you?", then moves on.
+  // Signed in but the account is still loading: a short loading page, not the login page again.
+  if (user && !ready) return <View style={{ flex: 1, backgroundColor: colors.bg, alignItems: 'center', justifyContent: 'center' }}><ActivityIndicator color={colors.accent} size="large" /><Text style={{ color: colors.muted, marginTop: 14 }}>Getting things ready…</Text></View>;
   if (ready && user && guestOffer === 0) return <Redirect href={profile.onboarded ? '/(tabs)' : '/onboarding'} />;
 
   return (

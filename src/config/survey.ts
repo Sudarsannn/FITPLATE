@@ -25,6 +25,20 @@ export const EXTRA_GOALS: Choice<ExtraGoal>[] = [
   { id: 'regular-meals', label: 'Eat at regular times', icon: 'time-outline' },
   { id: 'better-sleep', label: 'Sleep better', icon: 'moon-outline' },
   { id: 'eat-for-condition', label: 'Eat for a health condition', icon: 'medkit-outline' },
+  { id: 'eat-healthy', label: 'Eat healthier every day', icon: 'nutrition-outline' },
+  { id: 'wake-early', label: 'Wake up early', icon: 'alarm-outline' },
+  { id: 'drink-water', label: 'Drink more water', icon: 'water-outline' },
+  { id: 'more-protein', label: 'Get enough protein', icon: 'barbell-outline' },
+  { id: 'less-sugar', label: 'Cut down sugar', icon: 'cafe-outline' },
+  { id: 'less-salt', label: 'Cut down salt', icon: 'remove-circle-outline' },
+  { id: 'heart-health', label: 'Look after my heart', icon: 'heart-outline' },
+  { id: 'gut-health', label: 'Gut health', icon: 'leaf-outline' },
+  { id: 'less-junk', label: 'Less junk and packaged food', icon: 'fast-food-outline' },
+  { id: 'meal-prep', label: 'Meal prep for the week', icon: 'calendar-outline' },
+  { id: 'save-time', label: 'Save time in the kitchen', icon: 'timer-outline' },
+  { id: 'reduce-stress', label: 'Feel less stressed', icon: 'happy-outline' },
+  { id: 'stay-active', label: 'Move more through the day', icon: 'walk-outline' },
+  { id: 'build-habits', label: 'Build a steady routine', icon: 'repeat-outline' },
 ];
 
 export const ALLERGIES: Choice<AllergenId>[] = [

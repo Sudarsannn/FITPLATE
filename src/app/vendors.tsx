@@ -1,8 +1,6 @@
 import { router } from 'expo-router';
-import * as Linking from 'expo-linking';
-import * as WebBrowser from 'expo-web-browser';
 import { useEffect, useState } from 'react';
-import { Platform, Pressable, ScrollView, Switch, Text, TextInput, View } from 'react-native';
+import { Pressable, ScrollView, Switch, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Notice, Radio, SampleBanner, ScreenTop, Section, k } from '../components/vendors/kit';
@@ -10,7 +8,8 @@ import { useStore } from '../lib/store';
 import { useVendors } from '../lib/useVendors';
 import type { VendorId } from '../models/prefs';
 import { CHECKOUT_LIVE, VENDOR_VISIBLE } from '../services/vendors/config';
-import { hostedAuthUrl, hostedFinish, hostedLogin } from '../services/vendors/liveSwiggy';
+import { hostedFinish, hostedLogin } from '../services/vendors/liveSwiggy';
+import { useSwiggyConnect } from '../lib/useSwiggyConnect';
 import { colors } from '../theme';
 
 const VENDORS: { id: VendorId; label: string; note: string }[] = [
@@ -46,16 +45,15 @@ export default function VendorsScreen() {
   const [pasted, setPasted] = useState('');
   const [pasteMsg, setPasteMsg] = useState<string | null>(null);
 
+  const imConnect = useSwiggyConnect('im', im, '/vendors', () => setTick((t) => t + 1));
+  const foodConnect = useSwiggyConnect('food', food, '/vendors', () => setTick((t) => t + 1));
   const connectHosted = async (which: 'im' | 'food') => {
     setPasteMsg(null);
     try {
-      const r = await hostedAuthUrl(which);
-      if (r.connected) return setTick((t) => t + 1);
-      if (r.authUrl) {
+      const r = await (which === 'im' ? imConnect : foodConnect).start();
+      if (r === 'paste') {
         setPasting(which);
         setPasted('');
-        if (Platform.OS === 'web') window.open(r.authUrl, '_blank');
-        else await WebBrowser.openBrowserAsync(r.authUrl);
       }
     } catch (e) {
       setPasteMsg(e instanceof Error ? e.message : 'Couldn’t start the Swiggy sign-in.');
@@ -74,18 +72,7 @@ export default function VendorsScreen() {
     }
   };
 
-  const connect = async (which: 'im' | 'food') => {
-    if (hostedLogin()) return connectHosted(which);
-    const back = Platform.OS === 'web' ? window.location.href : Linking.createURL('/vendors');
-    const url = (which === 'im' ? im : food).connectUrl(back);
-    if (!url) return;
-    if (Platform.OS === 'web') {
-      window.location.href = url;
-      return;
-    }
-    await WebBrowser.openAuthSessionAsync(url, back);
-    setTick((t) => t + 1);
-  };
+  const connect = async (which: 'im' | 'food') => connectHosted(which);
 
   const disconnect = async () => {
     await im.disconnect();
@@ -97,6 +84,8 @@ export default function VendorsScreen() {
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: colors.bg }}>
       <ScreenTop title="Shopping & vendors" fallback="/(tabs)/me" />
+      {imConnect.element}
+      {foodConnect.element}
       <ScrollView contentContainerStyle={{ padding: 18, paddingBottom: 60 }}>
         {mode === 'sample' ? <SampleBanner /> : null}
 

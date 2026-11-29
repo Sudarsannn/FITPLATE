@@ -9,12 +9,14 @@ const SURVEY_PAGES = ['name', 'goals', 'health', 'body', 'diet', 'food', 'kitche
 const none = { age: null, heightCm: null, weightKg: null };
 
 describe('quick setup', () => {
-  it('is six pages or fewer, all real survey pages', () => {
-    expect(QUICK_PAGES.length).toBeLessThanOrEqual(6);
-    for (const p of QUICK_PAGES) expect(SURVEY_PAGES).toContain(p);
+  it('asks every survey page, framed by a welcome, the special features and store connections', () => {
+    for (const p of SURVEY_PAGES) expect(QUICK_PAGES).toContain(p);
+    expect(QUICK_PAGES[0]).toBe('welcome');
+    expect(QUICK_PAGES[QUICK_PAGES.length - 1]).toBe('connect');
+    expect(QUICK_PAGES).toContain('special');
   });
-  it('the pages left for later are the rest of the survey', () => {
-    expect([...QUICK_PAGES, ...LATER_PAGES].sort()).toEqual([...SURVEY_PAGES].sort());
+  it('leaves nothing for later', () => {
+    expect(LATER_PAGES.length).toBe(0);
   });
 });
 

@@ -5,14 +5,21 @@ import type { AllergenId } from './research';
  * Stored on the profile document under `survey`. Every answer is optional:
  * empty arrays and nulls mean "not answered", never a guess.
  */
-export type ExtraGoal = 'eat-cheaper' | 'cook-more' | 'more-energy' | 'better-digestion' | 'eat-for-condition' | 'less-ordering' | 'regular-meals' | 'better-sleep';
+export type ExtraGoal =
+  | 'eat-cheaper' | 'cook-more' | 'more-energy' | 'better-digestion' | 'eat-for-condition' | 'less-ordering' | 'regular-meals' | 'better-sleep'
+  | 'eat-healthy' | 'wake-early' | 'drink-water' | 'more-protein' | 'less-sugar' | 'less-salt' | 'heart-health' | 'gut-health' | 'less-junk' | 'meal-prep' | 'save-time' | 'reduce-stress' | 'stay-active' | 'build-habits';
+export type MainGoal = 'lose' | 'maintain' | 'gain' | 'muscle';
 export type Budget = 'under-100' | '100-200' | '200-350' | '350-plus';
 export type TrainWhere = 'home' | 'gym' | 'outdoors';
 export type Experience = 'new' | 'some' | 'regular';
 
 export type Survey = {
-  /** Goals besides the main one (the main one is `UserProfile.goal`). */
+  /** Every main goal picked (the first by priority also sets `UserProfile.goal`). Empty means only the profile's goal. */
+  mainGoals: MainGoal[];
+  /** Goals besides the main ones. */
   goals: ExtraGoal[];
+  /** A goal typed in the person's own words. */
+  goalOther: string;
   /** Health-condition research ids, or 'none' / 'prefer-not'. Private. */
   healthIssues: string[];
   /** Anything else, in the user's words. Private. */
@@ -34,7 +41,9 @@ export type Survey = {
 };
 
 export const DEFAULT_SURVEY: Survey = {
+  mainGoals: [],
   goals: [],
+  goalOther: '',
   healthIssues: [],
   healthOther: '',
   allergies: [],

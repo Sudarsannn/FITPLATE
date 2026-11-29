@@ -12,7 +12,7 @@ export function useTargets(): { goal: (typeof GOALS)[keyof typeof GOALS]; energy
   const { profile, body, sex, privateFlags, settings, today } = useStore();
   const workoutMinToday = today.exercise.reduce((n, e) => n + (e.minutes > 0 ? e.minutes : 0), 0);
   return useMemo(() => {
-    const p = { ...body, sex, goal: profile.goal, privateFlags };
+    const p = { ...body, sex, goal: profile.goal, goals: profile.survey.mainGoals, privateFlags };
     const energy = featureFlags.personalTargets ? energyTarget(p) : { ...GOAL_PRESETS[profile.goal], source: 'preset' as const, note: null, bmr: null };
     const health = healthContext(profile.survey, researchConditions);
     const doctor = settings.doctorLimits;

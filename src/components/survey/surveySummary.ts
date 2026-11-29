@@ -43,5 +43,7 @@ export function surveySummary(page: SurveyPage, p: Profile, body: Body, kitchen:
         s.daysPerWeek ? `${s.daysPerWeek} days a week` : null,
         s.sessionMin ? `${s.sessionMin} min` : null,
       ]);
+    default:
+      return '';
   }
 }

@@ -1,9 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
-import * as WebBrowser from 'expo-web-browser';
-import * as Linking from 'expo-linking';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { AppState, Modal, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { AppState, Modal, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { BillRows, k, Loading, Notice, Radio, SampleBanner, ScreenTop, Section } from '../../components/vendors/kit';
@@ -15,6 +13,7 @@ import { pickProduct } from '../../services/vendors/basket';
 import { PAYMENT_CHECK_GAP_MS, PAYMENT_CHECKS } from '../../services/vendors/config';
 import { hostedLogin } from '../../services/vendors/liveSwiggy';
 import { openExternal } from '../../services/vendors/openApp';
+import { useSwiggyConnect } from '../../lib/useSwiggyConnect';
 import { VendorError, type Address, type Cart, type Coupon, type InstamartApi, type PaymentMethod, type VendorProduct } from '../../services/vendors/types';
 import { colors, radius, type } from '../../theme';
 
@@ -131,16 +130,14 @@ export default function InstamartCheckout() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mode, listId, hasList]);
 
+  const swiggy = useSwiggyConnect('im', im, `/checkout/instamart?list=${listId}`, () => void start());
   const connect = async () => {
-    const back = Platform.OS === 'web' ? window.location.href : Linking.createURL(`/checkout/instamart?list=${listId}`);
-    const url = im.connectUrl(back);
-    if (!url) return start();
-    if (Platform.OS === 'web') {
-      window.location.href = url;
-      return;
+    try {
+      const r = await swiggy.start();
+      if (r === 'paste') setError('Sign in on Swiggy in the page that opened, then open Profile, Shopping and vendors to finish connecting.');
+    } catch (e) {
+      fail(e);
     }
-    await WebBrowser.openAuthSessionAsync(url, back);
-    start();
   };
 
   const change = async (key: string, patch: Partial<{ product: VendorProduct | null; quantity: number }>) => {
@@ -253,6 +250,8 @@ export default function InstamartCheckout() {
         {mode === 'sample' ? <SampleBanner /> : null}
         {error ? <Notice tone="bad">{error}</Notice> : null}
 
+        {swiggy.element}
+        {swiggy.error ? <Notice tone="warn">{swiggy.error}</Notice> : null}
         {phase === 'checking' ? <Loading label="Opening Swiggy…" /> : null}
 
         {phase === 'connect' ? (
