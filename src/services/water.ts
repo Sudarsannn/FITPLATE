@@ -56,3 +56,30 @@ const BASE_TIMES: { hour: number; minute: number }[] = [
 
 export const inQuietHours = (hour: number) => hour >= QUIET.startHour || hour < QUIET.endHour;
 export const waterReminderTimes = () => BASE_TIMES.filter((t) => !inQuietHours(t.hour));
+
+// ------------------------------------------------- overhydration guard (Topic 35)
+
+export type WaterEntry = { t: number; ml: number };
+const HOUR = 3_600_000;
+
+/** Adds one drink and forgets anything older than 2 hours. Removing water (negative ml) is not tracked. */
+export function recordWater(recent: readonly WaterEntry[] | undefined, ml: number, now: number): WaterEntry[] {
+  const keep = (recent ?? []).filter((e) => now - e.t < 2 * HOUR);
+  return ml > 0 ? [...keep, { t: now, ml }] : keep;
+}
+
+export type Overhydration = { level: 0 | 1 | 2; message: string | null };
+
+/**
+ * Researched guards (FitPlate estimates, Topic 35): a soft warning above 750 ml in an hour, a stronger one at
+ * 1000 ml in an hour or 1500 ml in two hours, and a doctor note above 5000 ml in a day. Never changes the target.
+ */
+export function overhydration(recent: readonly WaterEntry[] | undefined, now: number, todayMl: number): Overhydration {
+  const sum = (ms: number) => (recent ?? []).filter((e) => now - e.t < ms).reduce((s, e) => s + e.ml, 0);
+  const h1 = sum(HOUR);
+  const h2 = sum(2 * HOUR);
+  if (todayMl > 5000) return { level: 2, message: 'Over 5 litres today is a lot. Stop here and talk to a doctor if you feel sick, dizzy or confused.' };
+  if (h1 >= 1000 || h2 >= 1500) return { level: 2, message: 'That is a lot of water in a short time. Pause for a while and sip to thirst. Very fast drinking can dilute the salt in your blood.' };
+  if (h1 > 750) return { level: 1, message: 'More than 750 ml in the last hour. Slow down and spread the rest over the day.' };
+  return { level: 0, message: null };
+}

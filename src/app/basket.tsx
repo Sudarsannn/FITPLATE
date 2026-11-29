@@ -7,7 +7,8 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Checkbox, k, Loading, Notice, Radio, SampleBanner, ScreenTop, ZeptoCircle } from '../components/vendors/kit';
 import { featureFlags } from '../config/featureFlags';
 import { Bar, Chip, GradientButton, PressableScale } from '../components/ui';
-import { getDish, getIngredient } from '../data/research';
+import { getDish, getIngredient, researchIngredients } from '../data/research';
+import { cheaperSwaps, priceAlerts } from '../services/priceHelp';
 import { select, success } from '../lib/haptics';
 import { addDays, dayKey, useStore } from '../lib/store';
 import { useVendors } from '../lib/useVendors';
@@ -234,6 +235,8 @@ export default function BasketScreen() {
             {cost.coveragePct < 100 ? ` (prices known for ${cost.coveragePct}% of them)` : ''}. Packs cost more; you keep the rest.
           </Text>
         ) : null}
+
+        <PriceNotes ids={included.map((i) => i.ingredientId)} />
 
         <CostPerIngredient dishes={dishes} servings={list.servings} />
 
@@ -728,6 +731,34 @@ function CostPerIngredient({ dishes, servings }: { dishes: Dish[]; servings: Rec
           ))
         : null}
       {open ? <Text style={[k.muted, { fontSize: 11.5, marginTop: 4 }]}>Researched shop prices for the amount you need. Packs cost more; cooking gas isn&apos;t included.</Text> : null}
+    </View>
+  );
+}
+
+/** Ideas 30a and 30c: cheaper-than-usual items on the list, and cheaper researched swaps for dearer ones. */
+function PriceNotes({ ids }: { ids: (string | null)[] }) {
+  const alerts = priceAlerts(ids, (id) => getIngredient(id));
+  const swaps = ids
+    .filter((id, i): id is string => !!id && ids.indexOf(id) === i)
+    .flatMap((id) => {
+      const ing = getIngredient(id);
+      return ing ? cheaperSwaps(ing, researchIngredients) : [];
+    });
+  if (!alerts.length && !swaps.length) return null;
+  return (
+    <View style={{ marginTop: 12, padding: 12, borderRadius: radius.md, backgroundColor: colors.card, borderWidth: 1, borderColor: colors.border, gap: 4 }}>
+      <Text style={{ color: colors.text, fontWeight: '800' }}>Prices on your list</Text>
+      {alerts.map((a) => (
+        <Text key={a.id} style={{ color: colors.accent, fontWeight: '700' }}>
+          {a.name} is cheaper than usual{a.row.changePct != null ? ` (${a.row.changePct}% since first seen)` : ''}. Good time to buy.
+        </Text>
+      ))}
+      {swaps.map((w) => (
+        <Text key={w.toId} style={[k.muted]}>
+          {w.from} is dearer than usual. The research says {w.to} can stand in, about ₹{w.saveInr} less {w.unit.replace('₹ ', '')}.
+        </Text>
+      ))}
+      <Text style={[k.muted, { fontSize: 11 }]}>Research estimates, not live shop prices.</Text>
     </View>
   );
 }

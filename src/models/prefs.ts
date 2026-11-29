@@ -37,6 +37,8 @@ export type UserSettings = {
   /** Day 33: the person's workday window for reminders (hours, 24-hour clock). Defaults to 9 to 19. */
   reminderHours?: { start: number; end: number };
   /** A hot or humid day the person marked on the Water screen. Only counts on that date (hydration Topic 31). */
+  /** Recent water adds (last 2 hours only), for the overhydration guard (Topic 35). */
+  waterRecent?: { t: number; ml: number }[];
   heatDay?: { date: string; band: 'warm' | 'hot' | 'very' };
   /** Past grocery orders read from Blinkit (28 Nov 2026), newest first, last 90 days. Items and prices only, no address or payment. */
   groceryOrders?: GroceryOrder[];

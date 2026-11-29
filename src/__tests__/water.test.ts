@@ -47,3 +47,19 @@ describe('reminders', () => {
     expect(WORKDAYS).toEqual([2, 3, 4, 5, 6]);
   });
 });
+
+import { overhydration, recordWater } from '../services/water';
+describe('overhydration guard (Topic 35)', () => {
+  const now = 10_000_000;
+  it('warns softly above 750 ml in an hour, strongly at 1000 ml', () => {
+    const soft = recordWater(recordWater(undefined, 500, now - 1000), 500, now);
+    expect(overhydration([{ t: now, ml: 800 }], now, 800).level).toBe(1);
+    expect(overhydration(soft, now, 1000).level).toBe(2);
+    expect(overhydration([{ t: now, ml: 750 }], now, 750).level).toBe(0);
+  });
+  it('forgets drinks older than two hours and flags a 5 litre day', () => {
+    expect(recordWater([{ t: now - 3 * 3_600_000, ml: 900 }], 250, now)).toEqual([{ t: now, ml: 250 }]);
+    expect(overhydration([], now, 5100).level).toBe(2);
+    expect(overhydration([{ t: now - 90 * 60_000, ml: 800 }, { t: now - 100 * 60_000, ml: 800 }], now, 1600).level).toBe(2);
+  });
+});
