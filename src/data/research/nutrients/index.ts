@@ -18,6 +18,7 @@ import item_pantothenic_acid from './pantothenic-acid.json';
 import item_phosphorus from './phosphorus.json';
 import item_potassium from './potassium.json';
 import item_riboflavin from './riboflavin.json';
+import item_riboflavin_b2 from './riboflavin-b2.json';
 import item_selenium from './selenium.json';
 import item_sodium from './sodium.json';
 import item_thiamine from './thiamine.json';
@@ -49,6 +50,7 @@ export const items: Nutrient[] = [
   item_phosphorus as unknown as Nutrient,
   item_potassium as unknown as Nutrient,
   item_riboflavin as unknown as Nutrient,
+  item_riboflavin_b2 as unknown as Nutrient,
   item_selenium as unknown as Nutrient,
   item_sodium as unknown as Nutrient,
   item_thiamine as unknown as Nutrient,

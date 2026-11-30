@@ -14,22 +14,22 @@
       "toMainUnitFactor": 0.016667
     },
     {
-      "unit": "mcg",
+      "unit": "µg",
       "toMainUnitFactor": 0.001
     }
   ],
   "unitConversions": [
     {
       "fromUnit": "mg",
-      "compound": "dietary tryptophan",
+      "compound": "tryptophan",
       "toMainUnitFactor": 0.0166667,
-      "raw": "60 mg dietary tryptophan | 1 mg niacin (1 mg NE)"
+      "raw": "60 mg tryptophan | 1 mg NE"
     },
     {
       "fromUnit": "g",
       "compound": "protein",
-      "toMainUnitFactor": 10,
-      "raw": "1 g protein | about 10 mg tryptophan (rough average; range found in IFCT: about 6 mg in maize to 17 mg in soya bean)"
+      "toMainUnitFactor": 0.17,
+      "raw": "1 g protein | about 0.17 mg NE (est.)"
     }
   ],
   "targets": [
@@ -38,56 +38,56 @@
       "ear": 12,
       "rda": 14,
       "ai": null,
-      "source": "ICMR-NIN 2020 short report (via search snippets; EAR 5.6 mg per 1,000 kcal + 20%)"
+      "source": "ICMR-NIN 2020 (secondary, unverified)"
     },
     {
       "group": "adult_male_moderate",
       "ear": null,
       "rda": 18,
       "ai": null,
-      "source": "ICMR-NIN 2020 brief note table and secondary summary; EAR not found (about 15 by calculation)"
+      "source": "ICMR-NIN 2020 (secondary, unverified); EAR not found (about 15 by calculation)"
     },
     {
       "group": "adult_male_heavy",
       "ear": null,
       "rda": 23,
       "ai": null,
-      "source": "ICMR-NIN 2020 via secondary summary (Metabolic Health Digest); EAR not found"
+      "source": "ICMR-NIN 2020 (secondary, unverified; lower confidence); EAR not found"
     },
     {
       "group": "adult_female_sedentary",
       "ear": 9,
       "rda": 11,
       "ai": null,
-      "source": "ICMR-NIN 2020 short report (via search snippets)"
+      "source": "ICMR-NIN 2020 (secondary, unverified)"
     },
     {
       "group": "adult_female_moderate",
       "ear": null,
       "rda": 14,
       "ai": null,
-      "source": "ICMR-NIN 2020 brief note table and secondary summary; EAR not found (about 12 by calculation)"
+      "source": "ICMR-NIN 2020 (secondary, unverified); EAR not found (about 12 by calculation)"
     },
     {
       "group": "adult_female_heavy",
       "ear": null,
       "rda": 18,
       "ai": null,
-      "source": "ICMR-NIN 2020 via secondary summary only; lower confidence"
+      "source": "ICMR-NIN 2020 (secondary, unverified; lower confidence)"
     },
     {
       "group": "pregnant",
       "ear": null,
       "rda": 13.5,
       "ai": null,
-      "source": "ICMR-NIN 2020 +2.5 mg/day (secondary summary) added to sedentary woman RDA 11 mg; base assumed; lower confidence"
+      "source": "ICMR-NIN 2020 +2.5 mg/day (secondary, unverified) added to sedentary woman RDA 11 (est.; base not found; lower confidence)"
     },
     {
       "group": "lactating",
       "ear": null,
       "rda": 16,
       "ai": null,
-      "source": "ICMR-NIN 2020 +5 mg/day (secondary summary) added to sedentary woman RDA 11 mg; base assumed; lower confidence"
+      "source": "ICMR-NIN 2020 +5 mg/day (secondary, unverified) added to sedentary woman RDA 11 (est.; base not found; lower confidence)"
     },
     {
       "group": "age_60_plus",
@@ -106,9 +106,9 @@
   },
   "upperLimit": {
     "value": 35,
-    "unit": "mg/day",
+    "unit": "mg",
     "appliesTo": "supplements_only",
-    "source": "ICMR-NIN 2020 TUL (via CRN review and secondary summary) and US NASEM 1998 UL; applies to niacin from supplements, fortified foods and medicines, not natural food niacin. EU SCF: nicotinic acid 10 mg, nicotinamide 900 mg"
+    "source": "ICMR-NIN 2020 TUL 35 mg/day (secondary, unverified); US NASEM 1998 UL 35 mg/day for supplements, fortified foods and medicines, not natural food niacin; EU SCF 2002: nicotinic acid 10 mg, nicotinamide 900 mg; NHS: nicotinic acid 17 mg, nicotinamide 500 mg"
   },
   "topFoodSources": [
     {
@@ -116,7 +116,7 @@
       "veg": false,
       "per100g": 8.06,
       "servingG": 100,
-      "servingLabel": "1 medium piece, raw weight",
+      "servingLabel": "1 medium piece, raw weight (est.)",
       "perServing": 8.06
     },
     {
@@ -124,7 +124,7 @@
       "veg": false,
       "per100g": 12.88,
       "servingG": 50,
-      "servingLabel": "small portion, raw weight",
+      "servingLabel": "small portion, raw weight (est.)",
       "perServing": 6.44
     },
     {
@@ -132,7 +132,7 @@
       "veg": false,
       "per100g": 5.6,
       "servingG": 100,
-      "servingLabel": "1 leg piece, raw weight",
+      "servingLabel": "1 leg piece, raw weight (est.)",
       "perServing": 5.6
     },
     {
@@ -148,7 +148,7 @@
       "veg": false,
       "per100g": 4.73,
       "servingG": 100,
-      "servingLabel": "1 steak, raw weight",
+      "servingLabel": "1 steak, raw (est.)",
       "perServing": 4.73
     },
     {
@@ -156,15 +156,15 @@
       "veg": true,
       "per100g": 11.35,
       "servingG": 30,
-      "servingLabel": "3 tbsp, a small handful",
-      "perServing": 3.41
+      "servingLabel": "small handful (est.)",
+      "perServing": 3.4
     },
     {
       "food": "Mackerel (bangda)",
       "veg": false,
       "per100g": 2.67,
       "servingG": 100,
-      "servingLabel": "1 medium fish, edible part",
+      "servingLabel": "1 medium fish, edible part (est.)",
       "perServing": 2.67
     },
     {
@@ -180,7 +180,7 @@
       "veg": true,
       "per100g": 3.4,
       "servingG": 75,
-      "servingLabel": "1 bowl cooked",
+      "servingLabel": "75 g raw, 1 bowl cooked (est.)",
       "perServing": 2.55
     },
     {
@@ -188,7 +188,7 @@
       "veg": true,
       "per100g": 2.51,
       "servingG": 75,
-      "servingLabel": "1 bowl cooked",
+      "servingLabel": "75 g raw, 1 bowl cooked (est.)",
       "perServing": 1.88
     },
     {
@@ -200,12 +200,36 @@
       "perServing": 1.42
     },
     {
-      "food": "Rajma, red (kidney beans)",
+      "food": "Rajma, red",
       "veg": true,
       "per100g": 2.42,
       "servingG": 50,
-      "servingLabel": "1 katori cooked",
+      "servingLabel": "50 g dry, 1 katori cooked (est.)",
       "perServing": 1.21
+    },
+    {
+      "food": "Goat leg (mutton)",
+      "veg": false,
+      "per100g": 5.15,
+      "servingG": 100,
+      "servingLabel": "4-5 curry pieces, raw (est.)",
+      "perServing": 5.15
+    },
+    {
+      "food": "Wheat flour, atta",
+      "veg": true,
+      "per100g": 2.37,
+      "servingG": 60,
+      "servingLabel": "2 medium rotis (est.)",
+      "perServing": 1.42
+    },
+    {
+      "food": "Green gram dal (moong dal)",
+      "veg": true,
+      "per100g": 1.84,
+      "servingG": 40,
+      "servingLabel": "40 g dry, 1 katori cooked (est.)",
+      "perServing": 0.74
     }
   ],
   "goodSourceDishes": [
@@ -256,6 +280,10 @@
     {
       "dishNumber": 14,
       "dishName": "Egg Bhurji"
+    },
+    {
+      "dishNumber": 93,
+      "dishName": "Mutton Keema"
     }
   ],
   "deficiencyRiskIndia": "low",
@@ -265,7 +293,12 @@
     "whole or less-polished grains instead of maida and polished rice",
     "combining cereals with pulses",
     "alkali (lime) treatment of maize frees bound niacin",
-    "keeping cooking water and gravies"
+    "keeping cooking water and gravies",
+    "Enough protein (tryptophan converts to niacin: 60 mg = 1 mg)",
+    "Adequate vitamin B6, riboflavin (B2) and iron",
+    "Whole or less-polished grains (atta, brown or parboiled rice, millets)",
+    "Cereal plus pulse meals",
+    "Using cooking liquid and not draining rice water"
   ],
   "absorptionBlockers": [
     "alcohol",
@@ -274,7 +307,10 @@
     "vitamin B6, riboflavin or iron deficiency",
     "grain polishing and refining",
     "discarding cooking water",
-    "isoniazid and some other medicines"
+    "isoniazid and some other medicines",
+    "Maize- or jowar-dominant diets with little protein (bound niacin, low tryptophan, high leucine in jowar)",
+    "Isoniazid (TB medicine) and low B6",
+    "Highly polished grains and maida"
   ],
   "logPresets": [
     {
@@ -336,6 +372,56 @@
       "mainAmount": null,
       "mainAmountRange": null,
       "prescriptionDose": false
+    },
+    {
+      "label": "Multivitamin tablet (label niacinamide about 14 mg, est.)",
+      "amount": 14,
+      "unit": "mg",
+      "toMainFactor": 1,
+      "factorSource": "same-unit",
+      "mainAmount": 14,
+      "mainAmountRange": null,
+      "prescriptionDose": false
+    },
+    {
+      "label": "Pre-workout powder with nicotinic acid (about 30 mg, est.; flushing likely)",
+      "amount": 30,
+      "unit": "mg",
+      "toMainFactor": 1,
+      "factorSource": "same-unit",
+      "mainAmount": 30,
+      "mainAmountRange": null,
+      "prescriptionDose": false
+    },
+    {
+      "label": "Nerve B-complex tablet (nicotinamide about 45 mg, low-confidence label) (prescription dose)",
+      "amount": 45,
+      "unit": "mg",
+      "toMainFactor": 1,
+      "factorSource": "same-unit",
+      "mainAmount": 45,
+      "mainAmountRange": null,
+      "prescriptionDose": true
+    },
+    {
+      "label": "B-complex capsule (niacinamide 100 mg) (prescription dose)",
+      "amount": 100,
+      "unit": "mg",
+      "toMainFactor": 1,
+      "factorSource": "same-unit",
+      "mainAmount": 100,
+      "mainAmountRange": null,
+      "prescriptionDose": true
+    },
+    {
+      "label": "Nicotinic acid 500 mg tablet (prescription dose)",
+      "amount": 500,
+      "unit": "mg",
+      "toMainFactor": 1,
+      "factorSource": "same-unit",
+      "mainAmount": 500,
+      "mainAmountRange": null,
+      "prescriptionDose": true
     }
   ],
   "warnings": [
@@ -345,7 +431,15 @@
     "Niacin added to statins did not reduce heart attacks in large trials; do not self-treat cholesterol with niacin.",
     "Check labels for duplicate B-complex products; many Indian capsules contain 100 mg niacinamide each.",
     "A recurring dark scaly rash on sun-exposed skin with diarrhoea or confusion, especially with heavy drinking or TB treatment, needs medical care.",
-    "General information, not medical advice. Check with a doctor before starting supplements."
+    "General information, not medical advice. Check with a doctor before starting supplements.",
+    "Upper limit 35 mg/day applies to supplements and fortified foods only; food niacin is never capped",
+    "Nicotinic acid flushing starts at about 30 mg; slow-release and high-dose nicotinic acid can harm the liver; requires_doctor_input",
+    "Many Indian B-complex capsules contain niacinamide 100 mg, above the 35 mg limit; avoid stacking products",
+    "Do not use niacin for cholesterol without a doctor; trials showed no heart benefit added to statins",
+    "Liver disease, diabetes, gout, stomach ulcer, pregnancy, breastfeeding, alcohol use or regular medicines: talk to a doctor; requires_doctor_input",
+    "Rash on sun-exposed skin with diarrhoea or confusion (alcohol use, TB treatment, poor diet) needs a doctor",
+    "NR and NMN are not counted as niacin; safety evidence is limited",
+    "General information, not medical advice"
   ],
   "conditionAdjustments": [
     {
@@ -431,13 +525,164 @@
       "value": null,
       "unit": "",
       "source": "No change found"
+    },
+    {
+      "profileId": "P1",
+      "change": "No change to food target; high-dose nicotinic acid can raise blood sugar",
+      "value": null,
+      "unit": "mg",
+      "source": "NIH ODS (via search)"
+    },
+    {
+      "profileId": "P2",
+      "change": "No change to food target; high-dose nicotinic acid can raise blood sugar",
+      "value": null,
+      "unit": "mg",
+      "source": "NIH ODS (via search)"
+    },
+    {
+      "profileId": "P4",
+      "change": "No change to food target; do not suggest niacin supplements for cholesterol; Lipid Association of India position not found",
+      "value": null,
+      "unit": "mg",
+      "source": "AIM-HIGH and HPS2-THRIVE (secondary); no Indian guideline found"
+    },
+    {
+      "profileId": "P5",
+      "change": "No change to food target; flag niacin products above 35 mg for doctor review",
+      "value": null,
+      "unit": "mg",
+      "source": "AIM-HIGH and HPS2-THRIVE (secondary)"
+    },
+    {
+      "profileId": "P6",
+      "change": "No change to food target; raising HDL with niacin did not cut heart events",
+      "value": null,
+      "unit": "mg",
+      "source": "AIM-HIGH and HPS2-THRIVE (secondary)"
+    },
+    {
+      "profileId": "P7",
+      "change": "No change to food target; strong caution on high-dose or slow-release nicotinic acid; requires_doctor_input",
+      "value": null,
+      "unit": "mg",
+      "source": "NIH ODS (via search)"
+    },
+    {
+      "profileId": "P13",
+      "change": "No change found for food niacin; any supplement doctor-led; requires_doctor_input",
+      "value": null,
+      "unit": "mg",
+      "source": "No change found"
+    },
+    {
+      "profileId": "P15",
+      "change": "No change to food target; high-dose nicotinic acid raises uric acid and can trigger gout",
+      "value": null,
+      "unit": "mg",
+      "source": "NIH ODS and Mayo Clinic (secondary)"
+    },
+    {
+      "profileId": "P17",
+      "change": "No change to food target; large nicotinic acid doses can irritate the stomach",
+      "value": null,
+      "unit": "mg",
+      "source": "Mayo Clinic (secondary)"
+    },
+    {
+      "profileId": "P22",
+      "change": "Raise by +2.5 mg/day (13.5 sedentary, est.); UL 35 mg from supplements; requires_doctor_input",
+      "value": 13.5,
+      "unit": "mg",
+      "source": "ICMR-NIN 2020 (secondary, unverified); NIH ODS"
+    },
+    {
+      "profileId": "P23",
+      "change": "Raise by +5 mg/day (16 sedentary, est.); requires_doctor_input",
+      "value": 16,
+      "unit": "mg",
+      "source": "ICMR-NIN 2020 (secondary, unverified)"
+    },
+    {
+      "profileId": "P25",
+      "change": "No change; very low-calorie diets lower intake, keep protein foods",
+      "value": null,
+      "unit": "mg",
+      "source": "No change found"
+    },
+    {
+      "profileId": "P27",
+      "change": "Use moderate (18 male, 14 female) or heavy (23 male, 18 female) activity RDA if selected; count nicotinic acid pre-workouts toward 35 mg",
+      "value": 18,
+      "unit": "mg",
+      "source": "ICMR-NIN 2020 (secondary, unverified)"
+    },
+    {
+      "profileId": "P28",
+      "change": "No change found; use selected activity category",
+      "value": null,
+      "unit": "mg",
+      "source": "No change found"
+    },
+    {
+      "profileId": "P29",
+      "change": "Use moderate or heavy activity RDA if selected; not per workout",
+      "value": 18,
+      "unit": "mg",
+      "source": "ICMR-NIN 2020 (secondary, unverified)"
+    },
+    {
+      "profileId": "P30",
+      "change": "No change; extra niacin does not boost energy in non-deficient people",
+      "value": null,
+      "unit": "mg",
+      "source": "NIH ODS (via search)"
+    },
+    {
+      "profileId": "P31",
+      "change": "No separate ICMR 60+ value; 14 mg men, 11 mg women applied",
+      "value": 14,
+      "unit": "mg",
+      "source": "ICMR-NIN 2020 (secondary, unverified); NASEM"
+    },
+    {
+      "profileId": "P33",
+      "change": "No change; peanuts, pulses, whole grains, milk and paneer give enough NE",
+      "value": null,
+      "unit": "mg",
+      "source": "IFCT 2017 (my analysis)"
+    },
+    {
+      "profileId": "P34",
+      "change": "No change; rely on peanuts, pulses, soya, whole grains and seeds",
+      "value": null,
+      "unit": "mg",
+      "source": "IFCT 2017 (my analysis)"
+    },
+    {
+      "profileId": "alcohol-use",
+      "change": "No target change; main pellagra risk group; doctor-led; requires_doctor_input",
+      "value": null,
+      "unit": "mg",
+      "source": "Indian pellagra reports (via search)"
+    },
+    {
+      "profileId": "tb-treatment",
+      "change": "Isoniazid lowers niacin conversion and B6; doctor-led; requires_doctor_input",
+      "value": null,
+      "unit": "mg",
+      "source": "Case reports (via search)"
     }
   ],
-  "lastResearched": "2026-10-14",
+  "lastResearched": "2026-11-30",
   "versions": [
     {
       "date": "2026-10-14",
       "file": "FitPlate_Nutrients_2026-10-14.md"
+    },
+    {
+      "date": "2026-11-30",
+      "file": "FitPlate_Nutrients_2026-11-30.md"
     }
   ],
   "mergeMethod": {
@@ -452,6 +697,7 @@
   },
   "mergeNotes": [],
   "needsReview": [
-    "app_default_target.age_60_plus = 14 has no ICMR row to match (age_60_plus: \"ICMR-NIN 2020 value for 60+ not found; app applies sedentary adult RDA (14 mg men, 11 mg women)\"); set to null"
+    "2026-11-30 niacin: \"group\" has unexpected value \"age_60_plus_male\"; treated as not found",
+    "2026-11-30 niacin: \"group\" has unexpected value \"age_60_plus_female\"; treated as not found"
   ]
 }

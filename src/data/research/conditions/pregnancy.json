@@ -1,0 +1,639 @@
+{
+  "id": "pregnancy",
+  "type": "condition",
+  "name": "Pregnancy",
+  "surveyQuestion": "Are you pregnant or planning pregnancy? (Pregnant, trimester 1 / 2 / 3 / Planning / Breastfeeding instead / Not sure / No / Prefer not to say)",
+  "targets": [
+    {
+      "nutrient": "Energy",
+      "unit": "kcal",
+      "generalAdult": null,
+      "profileValue": 350,
+      "min": 300,
+      "max": 350,
+      "direction": "raise",
+      "source": "Extra energy from the 2nd trimester only (none in the 1st): ICMR-NIN 2020 via Vikaspedia and RDA summary (secondary, unverified); one source says 300; no calorie restriction or weight-loss target; weight gain doctor-set; requires_doctor_input"
+    },
+    {
+      "nutrient": "Protein",
+      "unit": "g/kg/day (base) plus extra g/day",
+      "generalAdult": 0.83,
+      "profileValue": null,
+      "min": null,
+      "max": null,
+      "direction": "raise",
+      "source": "Base 0.83 g/kg ICMR-NIN 2020 (secondary, unverified); extra in 2nd and 3rd trimester about 10-20 g/day (est.; ICMR increments conflict: 8 and 18, 9.5 and 22, 14, 15 g, none verified); NASEM 71 g/day total; requires_doctor_input"
+    },
+    {
+      "nutrient": "Total fat",
+      "unit": "% energy",
+      "generalAdult": 30,
+      "profileValue": null,
+      "min": 20,
+      "max": 30,
+      "direction": "same",
+      "source": "DGI 2024 (secondary, unverified); as P4; no pregnancy-specific change found"
+    },
+    {
+      "nutrient": "Saturated fat",
+      "unit": "% energy",
+      "generalAdult": 10,
+      "profileValue": null,
+      "min": null,
+      "max": 10,
+      "direction": "same",
+      "source": "WHO 2023 general; no pregnancy-specific value found"
+    },
+    {
+      "nutrient": "Trans fat",
+      "unit": "% energy",
+      "generalAdult": 1,
+      "profileValue": 1,
+      "min": null,
+      "max": 1,
+      "direction": "limit",
+      "source": "WHO 2023 (as P4); avoid vanaspati, margarine, reused-oil snacks"
+    },
+    {
+      "nutrient": "MUFA",
+      "unit": "share of fat",
+      "generalAdult": null,
+      "profileValue": null,
+      "min": null,
+      "max": null,
+      "direction": "same",
+      "source": "Not found for pregnancy"
+    },
+    {
+      "nutrient": "PUFA",
+      "unit": "share of fat",
+      "generalAdult": null,
+      "profileValue": null,
+      "min": null,
+      "max": null,
+      "direction": "same",
+      "source": "Not found for pregnancy"
+    },
+    {
+      "nutrient": "Omega-3 (DHA, EPA+DHA)",
+      "unit": "mg/day",
+      "generalAdult": null,
+      "profileValue": 250,
+      "min": 200,
+      "max": null,
+      "direction": "raise",
+      "source": "EFSA 2010 (250 mg EPA+DHA plus 100-200 mg extra DHA); FAO at least 200 mg DHA; AJOG-MFM 2023 review (secondary); ICMR Not found; food first (low-mercury fish 2-3 servings a week, FDA/EPA); capsules doctor-led; requires_doctor_input"
+    },
+    {
+      "nutrient": "Dietary cholesterol",
+      "unit": "mg",
+      "generalAdult": null,
+      "profileValue": null,
+      "min": null,
+      "max": null,
+      "direction": "same",
+      "source": "No pregnancy limit found; fully cooked eggs are a choline source"
+    },
+    {
+      "nutrient": "Total carbohydrate",
+      "unit": "g/day",
+      "generalAdult": null,
+      "profileValue": 175,
+      "min": 135,
+      "max": null,
+      "direction": "same",
+      "source": "NASEM RDA 175 g/day and EAR 135 g/day (secondary); GDM: dietitian-set; requires_doctor_input"
+    },
+    {
+      "nutrient": "Added sugar",
+      "unit": "g",
+      "generalAdult": 25,
+      "profileValue": 25,
+      "min": null,
+      "max": 25,
+      "direction": "limit",
+      "source": "WHO 2015; as P6; GDM stricter and doctor-set"
+    },
+    {
+      "nutrient": "Fibre",
+      "unit": "g",
+      "generalAdult": 30,
+      "profileValue": 28,
+      "min": 28,
+      "max": 30,
+      "direction": "raise",
+      "source": "ICMR-NIN 2020 about 30 g per 2,000 kcal (secondary, unverified); NASEM AI 28 g"
+    },
+    {
+      "nutrient": "Sodium",
+      "unit": "mg",
+      "generalAdult": 2000,
+      "profileValue": 2000,
+      "min": null,
+      "max": 2000,
+      "direction": "limit",
+      "source": "WHO 2012; DGI 2024; topic 18; no pregnancy-specific sodium number found; with high BP, swelling or pre-eclampsia doctor-set; requires_doctor_input"
+    },
+    {
+      "nutrient": "Salt",
+      "unit": "g",
+      "generalAdult": 5,
+      "profileValue": 5,
+      "min": null,
+      "max": 5,
+      "direction": "limit",
+      "source": "WHO; DGI 2024; use iodised salt, do not cut to zero; doctor-set with complications; requires_doctor_input"
+    },
+    {
+      "nutrient": "Potassium",
+      "unit": "mg",
+      "generalAdult": 3510,
+      "profileValue": null,
+      "min": null,
+      "max": null,
+      "direction": "same",
+      "source": "WHO 2012; topic 19; EFSA AI 3,500 mg; ICMR pregnancy Not found; no supplements or lite salt without the doctor"
+    },
+    {
+      "nutrient": "Calcium",
+      "unit": "mg",
+      "generalAdult": 1000,
+      "profileValue": 1000,
+      "min": 1000,
+      "max": null,
+      "direction": "raise",
+      "source": "ICMR-NIN 2020 (secondary, unverified); MoHFW 2014 calcium plus vitamin D tablets; WHO 1.5-2.0 g elemental calcium/day only in low-calcium settings; tablet dose doctor-set; requires_doctor_input"
+    },
+    {
+      "nutrient": "Iron",
+      "unit": "mg",
+      "generalAdult": 29,
+      "profileValue": 27,
+      "min": 27,
+      "max": null,
+      "direction": "raise",
+      "source": "ICMR-NIN 2020 via FSSAI direction report (secondary, unverified); programme IFA 60 mg iron plus 500 ug folic acid daily from the 4th month for at least 180 days (MoHFW/AMB, secondary); WHO 30-60 mg, up to 120 mg for anaemia; tablet dose doctor-set; requires_doctor_input"
+    },
+    {
+      "nutrient": "Magnesium",
+      "unit": "mg",
+      "generalAdult": 370,
+      "profileValue": null,
+      "min": null,
+      "max": null,
+      "direction": "same",
+      "source": "ICMR pregnancy Not found; NIH 350-360 mg for comparison only (topic 17)"
+    },
+    {
+      "nutrient": "Vitamin D",
+      "unit": "ug",
+      "generalAdult": 15,
+      "profileValue": 15,
+      "min": 15,
+      "max": 100,
+      "direction": "same",
+      "source": "ICMR-NIN 2020 (secondary, unverified); NASEM 15 ug; NHS 10 ug supplement and 100 ug upper limit; dose doctor-set; requires_doctor_input"
+    },
+    {
+      "nutrient": "Vitamin B12",
+      "unit": "ug",
+      "generalAdult": 2.2,
+      "profileValue": 2.6,
+      "min": 2.6,
+      "max": null,
+      "direction": "raise",
+      "source": "NASEM RDA 2.6 ug (ICMR pregnancy value Not found; topic 13); test and supplement only as advised; requires_doctor_input"
+    },
+    {
+      "nutrient": "Folate",
+      "unit": "ug DFE",
+      "generalAdult": 220,
+      "profileValue": 570,
+      "min": 520,
+      "max": 570,
+      "direction": "raise",
+      "source": "ICMR-NIN 2020 table 570 (method text implies 520) (secondary, unverified); WHO and NHS 400 ug folic acid before conception to 12 weeks; 5 mg prescription-only for high-risk groups; supplement folic acid UL 1,000 ug (topic 12); requires_doctor_input"
+    },
+    {
+      "nutrient": "Iodine",
+      "unit": "ug",
+      "generalAdult": 150,
+      "profileValue": 220,
+      "min": 220,
+      "max": null,
+      "direction": "raise",
+      "source": "ICMR-NIN 2020 via educational resource (secondary, unverified); WHO 250 ug; EFSA AI 200 ug; iodised salt is the base; thyroid disease P9; requires_doctor_input"
+    },
+    {
+      "nutrient": "Vitamin A (retinol equivalents)",
+      "unit": "ug",
+      "generalAdult": 840,
+      "profileValue": 900,
+      "min": 900,
+      "max": 3000,
+      "direction": "same",
+      "source": "ICMR-NIN 2020 RDA 900 (secondary, unverified); preformed vitamin A upper limit 3,000 ug/day (EFSA, COT UK); no liver or retinol capsules unless the doctor advises; topic 1"
+    },
+    {
+      "nutrient": "Choline",
+      "unit": "mg",
+      "generalAdult": 400,
+      "profileValue": 480,
+      "min": 480,
+      "max": 3500,
+      "direction": "raise",
+      "source": "EFSA 2016 AI 480 mg (ICMR sets none; NASEM 450 mg); UL 3,500 mg (NASEM); topic 14"
+    },
+    {
+      "nutrient": "Zinc",
+      "unit": "mg",
+      "generalAdult": 13.2,
+      "profileValue": null,
+      "min": null,
+      "max": null,
+      "direction": "same",
+      "source": "ICMR pregnancy Not found; NIH 11 mg comparison only; topic 22; doctor-led"
+    },
+    {
+      "nutrient": "Caffeine",
+      "unit": "mg",
+      "generalAdult": 300,
+      "profileValue": 200,
+      "min": null,
+      "max": 200,
+      "direction": "limit",
+      "source": "ACOG Committee Opinion 462 (2010); EFSA 2015; NHS (secondary); general ICMR about 300 mg (DGI 2024 news, secondary, unverified)"
+    },
+    {
+      "nutrient": "Alcohol",
+      "unit": "g/week",
+      "generalAdult": null,
+      "profileValue": 0,
+      "min": null,
+      "max": 0,
+      "direction": "limit",
+      "source": "CDC: no known safe amount; ACOG (via secondary summaries)"
+    },
+    {
+      "nutrient": "Water and fluid",
+      "unit": "ml",
+      "generalAdult": null,
+      "profileValue": null,
+      "min": null,
+      "max": null,
+      "direction": "same",
+      "source": "No app target; NASEM total water AI 3.0 L (about 20% from food) and EFSA +300 ml as context only; requires_doctor_input; Follow your doctor's advice"
+    }
+  ],
+  "bloodMarkers": [
+    {
+      "marker": "Haemoglobin (anaemia)",
+      "target": "Anaemia in pregnancy under 11.0 g/dL; severe under 7.0 g/dL; FOGSI document lists under 10.5 g/dL in the 2nd trimester (other trimester rows Not found); doctor interprets",
+      "unit": "g/dL",
+      "source": "WHO haemoglobin cut-offs guideline (summary); FOGSI IDA recommendation (secondary)"
+    },
+    {
+      "marker": "Serum ferritin",
+      "target": "Iron deficiency under 15 (adult WHO; under 70 with inflammation); pregnancy-specific cut-off Not found",
+      "unit": "ug/L",
+      "source": "WHO 2020 (as P11)"
+    },
+    {
+      "marker": "OGTT (gestational diabetes)",
+      "target": "DIPSI: single non-fasting 75 g OGTT, 2-hour above 140 diagnostic; IADPSG thresholds and treatment targets Not found in this run; doctor-set",
+      "unit": "mg/dL",
+      "source": "BMC Public Health 2024 review; FOGSI 2024 binder (not read in full)"
+    },
+    {
+      "marker": "HbA1c (before pregnancy)",
+      "target": "Preferred below 6.5% before conception (FOGSI 2024 excerpt); pregnancy targets doctor-set",
+      "unit": "%",
+      "source": "FOGSI-ICOG 2024 (excerpt)"
+    },
+    {
+      "marker": "Blood pressure",
+      "target": "Hypertension in pregnancy commonly 140/90 mmHg or more after 20 weeks (general definition, not verified from a guideline text); doctor-set",
+      "unit": "mmHg",
+      "source": "General clinical definition; requires_doctor_input"
+    },
+    {
+      "marker": "TSH",
+      "target": "ITS 2012 upper reference 2.5 (1st trimester), 3.0 (2nd), 3.0 (3rd); ATA 2017 local range else 4.0; doctor-led",
+      "unit": "mIU/L",
+      "source": "ITS 2012 via FOGSI (secondary); ATA 2017 (summary); as P9"
+    },
+    {
+      "marker": "Vitamin B12 and vitamin D",
+      "target": "As P12; pregnancy-specific cut-offs Not found; doctor-led",
+      "unit": "pg/mL; ng/mL",
+      "source": "P12; topic 13"
+    }
+  ],
+  "waterMl": {
+    "min": null,
+    "max": null,
+    "notes": "requires_doctor_input: no app water target and no drink-more push; the general adult range (topic 30) is shown with 'Follow your doctor's advice'; NASEM total water AI 3.0 L/day (about 20% from food) and EFSA +300 ml are context only; with swelling, high BP or pre-eclampsia, GDM, kidney or heart disease or diuretics the doctor sets fluid; vomiting and not keeping fluids down is a red flag. Follow your doctor's advice."
+  },
+  "sodiumMgMax": 2000,
+  "dietaryCholesterolMgMax": null,
+  "foodsFavour": [
+    "dals and pulses (masoor, moong, rajma, chana, lobia) with lemon or amla",
+    "green leafy vegetables, methi, drumstick leaves",
+    "ragi, til, milk and curd (pasteurised), paneer from pasteurised milk, cooked",
+    "eggs, chicken and low-mercury fish, fully cooked",
+    "cooked sprouts, whole grains, millets, fruit",
+    "walnuts, flax, nuts in small amounts",
+    "iodised salt in measured amount",
+    "chaas, nimbu pani, boiled and cooled water",
+    "dry snacks, khichdi and ginger tea for nausea"
+  ],
+  "foodsLimit": [
+    "raw or semi-ripe papaya (ripe papaya is fine)",
+    "unpasteurised milk, kaccha paneer or soft cheese, street lassi",
+    "raw or undercooked eggs and meat, raw fish and shellfish",
+    "high-mercury fish: shark, swordfish, king mackerel, marlin, bigeye tuna, orange roughy, Gulf tilefish; Indian species such as seer fish: check with the doctor",
+    "liver and liver products, fish-liver oil, retinol (vitamin A) capsules",
+    "alcohol and any tobacco",
+    "caffeine over 200 mg/day (strong chai, coffee, cola, energy drinks)",
+    "raw sprouts and unwashed salads",
+    "herbal, ayurvedic and kadha products unless the doctor says",
+    "pickles, papad, namkeen, instant noodles, packaged foods (hidden salt)",
+    "sweets, mithai, sugary drinks (added sugar, GDM)",
+    "tea or coffee with IFA or calcium tablets"
+  ],
+  "goodFitDishes": [
+    {
+      "dishNumber": 5,
+      "dishName": "Dal Tadka"
+    },
+    {
+      "dishNumber": 80,
+      "dishName": "Masoor Dal"
+    },
+    {
+      "dishNumber": 52,
+      "dishName": "Moong Dal Khichdi"
+    },
+    {
+      "dishNumber": 9,
+      "dishName": "Idli with Sambar"
+    },
+    {
+      "dishNumber": 71,
+      "dishName": "Ragi Dosa"
+    },
+    {
+      "dishNumber": 56,
+      "dishName": "Pesarattu"
+    },
+    {
+      "dishNumber": 26,
+      "dishName": "Moong Dal Chilla"
+    },
+    {
+      "dishNumber": 12,
+      "dishName": "Rajma Chawal"
+    },
+    {
+      "dishNumber": 8,
+      "dishName": "Chole (Chana Masala)"
+    },
+    {
+      "dishNumber": 17,
+      "dishName": "Palak Paneer"
+    },
+    {
+      "dishNumber": 35,
+      "dishName": "Curd Rice"
+    },
+    {
+      "dishNumber": 38,
+      "dishName": "Egg Curry"
+    },
+    {
+      "dishNumber": 46,
+      "dishName": "Methi Thepla"
+    },
+    {
+      "dishNumber": 55,
+      "dishName": "Prawn Masala"
+    },
+    {
+      "dishNumber": 31,
+      "dishName": "Indian-style Overnight Oats"
+    },
+    {
+      "dishNumber": 82,
+      "dishName": "Methi Chicken"
+    },
+    {
+      "dishNumber": 67,
+      "dishName": "Mix Veg Curry"
+    },
+    {
+      "dishNumber": 85,
+      "dishName": "South Indian Veg Kurma"
+    },
+    {
+      "dishNumber": 58,
+      "dishName": "Khaman Dhokla"
+    }
+  ],
+  "cautionDishes": [
+    {
+      "dishNumber": 66,
+      "dishName": "Sprouts Chaat",
+      "reason": "raw sprouts; cook or steam them; salty chutneys and sev"
+    },
+    {
+      "dishNumber": 33,
+      "dishName": "Goan Fish Curry",
+      "reason": "seer fish mercury data for India Not found; check with the doctor; coconut and coconut oil add saturated fat"
+    },
+    {
+      "dishNumber": 73,
+      "dishName": "Rava Fish Fry",
+      "reason": "fish species unknown; shallow-fried; cook through"
+    },
+    {
+      "dishNumber": 21,
+      "dishName": "Masala Omelette",
+      "reason": "eggs must be fully set, not runny"
+    },
+    {
+      "dishNumber": 14,
+      "dishName": "Egg Bhurji",
+      "reason": "cook until fully set"
+    },
+    {
+      "dishNumber": 45,
+      "dishName": "Tandoori Chicken",
+      "reason": "cook through; no pink meat"
+    },
+    {
+      "dishNumber": 53,
+      "dishName": "Paneer Tikka",
+      "reason": "paneer only from pasteurised milk and served hot"
+    },
+    {
+      "dishNumber": 93,
+      "dishName": "Mutton Keema",
+      "reason": "undercooked minced meat risk; red meat and fat"
+    },
+    {
+      "dishNumber": 77,
+      "dishName": "Keema Pav",
+      "reason": "undercooked minced meat risk; refined pav"
+    },
+    {
+      "dishNumber": 83,
+      "dishName": "Bhel Puri",
+      "reason": "street-food hygiene, raw chutneys, salt"
+    },
+    {
+      "dishNumber": 20,
+      "dishName": "Vada Pav",
+      "reason": "street-food hygiene, deep-fried, refined flour, salt"
+    },
+    {
+      "dishNumber": 13,
+      "dishName": "Pav Bhaji",
+      "reason": "street-food hygiene, butter and salt, refined pav"
+    },
+    {
+      "dishNumber": 29,
+      "dishName": "Misal Pav",
+      "reason": "salt, fried farsan, raw toppings"
+    },
+    {
+      "dishNumber": 99,
+      "dishName": "Masala Chai",
+      "reason": "caffeine counts toward 200 mg/day; added sugar"
+    },
+    {
+      "dishNumber": 100,
+      "dishName": "Cold Coffee",
+      "reason": "caffeine and added sugar"
+    },
+    {
+      "dishNumber": 98,
+      "dishName": "Mango Lassi",
+      "reason": "added sugar; only from pasteurised curd; GDM"
+    },
+    {
+      "dishNumber": 97,
+      "dishName": "Gulab Jamun",
+      "reason": "added sugar and fried; GDM"
+    },
+    {
+      "dishNumber": 95,
+      "dishName": "Rice Kheer",
+      "reason": "added sugar; GDM"
+    },
+    {
+      "dishNumber": 96,
+      "dishName": "Gajar Halwa",
+      "reason": "added sugar and ghee; GDM"
+    },
+    {
+      "dishNumber": 2,
+      "dishName": "Chicken Biryani",
+      "reason": "large rice portion, ghee and salt; fully cooked chicken; GDM"
+    },
+    {
+      "dishNumber": 62,
+      "dishName": "Mutton Biryani",
+      "reason": "large rice portion, ghee and salt; fully cooked meat; GDM"
+    }
+  ],
+  "conflictsWith": [
+    {
+      "profileId": "fat-loss",
+      "rule": "Pregnancy overrides: no calorie deficit, no weight-loss goal; doctor-led"
+    },
+    {
+      "profileId": "muscle-gain",
+      "rule": "No stimulant pre-workout or high-protein supplement push; exercise only after the doctor clears it"
+    },
+    {
+      "profileId": "body-recomposition",
+      "rule": "Pregnancy overrides: no deficit and no body-composition goals; doctor-led"
+    },
+    {
+      "profileId": "endurance-running",
+      "rule": "Exercise only after the doctor clears it; no burn or weight-loss targets"
+    },
+    {
+      "profileId": "type-2-diabetes",
+      "rule": "Pregnancy overrides; glucose testing and GDM care belong to the obstetric team; no calorie deficit"
+    },
+    {
+      "profileId": "prediabetes-insulin-resistance",
+      "rule": "Pregnancy overrides; no calorie deficit; doctor-led glucose screening"
+    },
+    {
+      "profileId": "high-blood-pressure",
+      "rule": "Sodium 2,000 mg; pre-eclampsia red flags; no salt substitute; fluid and salt doctor-set"
+    },
+    {
+      "profileId": "hypothyroidism",
+      "rule": "Iodine (ICMR 220 ug, WHO 250 ug) and TSH goals are the doctor's; no kelp"
+    },
+    {
+      "profileId": "iron-deficiency-anaemia",
+      "rule": "Compatible; IFA dose is the doctor's; vitamin C pairing; Jain plus anaemia uses greens, dals, til"
+    },
+    {
+      "profileId": "vitamin-d-b12-deficiency",
+      "rule": "Pregnancy overrides; B12 2.6 ug and vitamin D 15 ug from food; doses doctor-set"
+    },
+    {
+      "profileId": "lactose-intolerance",
+      "rule": "Calcium and B12 gaps: ragi, til, greens, lactose-free milk; calcium tablets as prescribed"
+    },
+    {
+      "profileId": "chronic-kidney-disease",
+      "rule": "Protein, potassium and fluid doctor-set; no potassium suggestions"
+    },
+    {
+      "profileId": "heart-disease-after-cardiac-event",
+      "rule": "Pregnancy overrides; cardiology and obstetrics both doctor-led"
+    },
+    {
+      "profileId": "breastfeeding",
+      "rule": "Applies after delivery; IFA continues 180 days postpartum in the programme; iron lactation ICMR value Not found"
+    },
+    {
+      "profileId": "vegan-diet",
+      "rule": "B12, iron, DHA, iodine, calcium and protein gaps; algal DHA and B12 only on the doctor's advice"
+    }
+  ],
+  "requiresDoctorInput": true,
+  "requiresDoctorInputStated": true,
+  "fluidNote": null,
+  "warnings": [
+    "Not medical advice; never sets doses of IFA, calcium, vitamin D, folic acid, B6, iodine or omega-3",
+    "No calorie restriction or weight-loss target at any stage of pregnancy; weight-gain range only if the doctor enters it",
+    "Heavy bleeding, severe headache, blurred vision, severe belly pain, reduced baby movements or not keeping fluids down: call the doctor or go to hospital today (112 or 108)",
+    "Avoid alcohol, raw or semi-ripe papaya, unpasteurised dairy, raw or undercooked eggs and meat, raw fish, high-mercury fish, liver and retinol capsules",
+    "Caffeine under 200 mg/day",
+    "Fluid and salt with high BP, swelling, GDM, kidney or heart disease are doctor-set; no salt substitutes",
+    "GDM and pre-eclampsia care belong to the obstetric team; the app shows context only",
+    "ICMR-NIN 2020 values are secondary, unverified; iron, folate, protein and energy sources conflict, see sources"
+  ],
+  "lastResearched": "2026-11-30",
+  "versions": [
+    {
+      "date": "2026-11-30",
+      "file": "FitPlate_Nutrients_2026-11-30.md"
+    }
+  ],
+  "mergeMethod": {
+    "targets": "official (D3); max as safety limit",
+    "limits": "safety limit (lower on conflict)",
+    "lists": "union",
+    "requiresDoctorInput": "stated true in any version, else newest version (missing flag + limits → true)"
+  },
+  "mergeNotes": [],
+  "needsReview": []
+}

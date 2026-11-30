@@ -1,0 +1,470 @@
+{
+  "id": "riboflavin-b2",
+  "name": "Riboflavin (B2)",
+  "type": "vitamin",
+  "subtype": "water-soluble",
+  "unit": "mg",
+  "altUnits": [
+    {
+      "unit": "mcg",
+      "toMainUnitFactor": 0.001
+    },
+    {
+      "unit": "mg riboflavin-5'-phosphate sodium (dihydrate)",
+      "toMainUnitFactor": 0.79
+    }
+  ],
+  "unitConversions": [],
+  "targets": [
+    {
+      "group": "adult_male_sedentary",
+      "ear": 1.6,
+      "rda": 2,
+      "ai": null,
+      "source": "ICMR-NIN 2020 (secondary, unverified)"
+    },
+    {
+      "group": "adult_male_moderate",
+      "ear": 2.1,
+      "rda": 2.5,
+      "ai": null,
+      "source": "ICMR-NIN 2020 brief note (secondary, unverified)"
+    },
+    {
+      "group": "adult_male_heavy",
+      "ear": null,
+      "rda": 3.2,
+      "ai": null,
+      "source": "ICMR-NIN 2020 via FitPlate topic 42 (secondary, unverified; lower confidence)"
+    },
+    {
+      "group": "adult_female_sedentary",
+      "ear": 1.6,
+      "rda": 1.9,
+      "ai": null,
+      "source": "ICMR-NIN 2020 (secondary, unverified)"
+    },
+    {
+      "group": "adult_female_moderate",
+      "ear": null,
+      "rda": 2.4,
+      "ai": null,
+      "source": "ICMR-NIN 2020 via FitPlate topic 42 (secondary, unverified; lower confidence)"
+    },
+    {
+      "group": "adult_female_heavy",
+      "ear": null,
+      "rda": 3.1,
+      "ai": null,
+      "source": "ICMR-NIN 2020 via FitPlate topic 42 (secondary, unverified; lower confidence)"
+    },
+    {
+      "group": "pregnant",
+      "ear": null,
+      "rda": 2.7,
+      "ai": null,
+      "source": "ICMR-NIN 2020 via FitPlate topic 42 and a third-party summary (secondary, unverified; lower confidence; one conflicting snippet gives 2.0); EFSA 1.9, NASEM 1.4"
+    },
+    {
+      "group": "lactating",
+      "ear": null,
+      "rda": 3,
+      "ai": null,
+      "source": "ICMR-NIN 2020 via FitPlate topic 42 and a third-party summary (secondary, unverified; lower confidence; 0-6 months, 6-12 months Not found); EFSA 2.0, NASEM 1.6"
+    }
+  ],
+  "appDefaultTarget": {
+    "adult_male": 2,
+    "adult_female": 1.9,
+    "pregnant": 2.7,
+    "lactating": 3,
+    "age_60_plus": null
+  },
+  "upperLimit": {
+    "value": null,
+    "unit": "mg",
+    "appliesTo": "supplements_only",
+    "source": "No UL set: ICMR-NIN TUL Not found; NASEM 1998, EFSA and Nordic NNR 2023 set none; UK guidance level 40 mg/day of supplemental riboflavin (via Food Standards Scotland; not a formal UL) used for app notice only"
+  },
+  "topFoodSources": [
+    {
+      "food": "Bathua leaves",
+      "veg": true,
+      "per100g": 0.51,
+      "servingG": 100,
+      "servingLabel": "1 katori cooked, 100 g raw (est.)",
+      "perServing": 0.51
+    },
+    {
+      "food": "Goat liver",
+      "veg": false,
+      "per100g": 0.37,
+      "servingG": 75,
+      "servingLabel": "small katori, raw weight (est.)",
+      "perServing": 0.28
+    },
+    {
+      "food": "Milk, whole, buffalo (cow 0.11)",
+      "veg": true,
+      "per100g": 0.13,
+      "servingG": 206,
+      "servingLabel": "1 glass (200 ml)",
+      "perServing": 0.27
+    },
+    {
+      "food": "Amaranth leaves, red and green (chauli)",
+      "veg": true,
+      "per100g": 0.22,
+      "servingG": 100,
+      "servingLabel": "1 katori cooked, 100 g raw (est.)",
+      "perServing": 0.22
+    },
+    {
+      "food": "Egg, hen, whole",
+      "veg": false,
+      "per100g": 0.19,
+      "servingG": 100,
+      "servingLabel": "2 eggs",
+      "perServing": 0.19
+    },
+    {
+      "food": "Goat meat (mutton), shoulder",
+      "veg": false,
+      "per100g": 0.17,
+      "servingG": 100,
+      "servingLabel": "small portion, raw weight (est.)",
+      "perServing": 0.17
+    },
+    {
+      "food": "Chicken, leg, skinless",
+      "veg": false,
+      "per100g": 0.13,
+      "servingG": 100,
+      "servingLabel": "1 leg piece, raw weight (est.)",
+      "perServing": 0.13
+    },
+    {
+      "food": "Drumstick leaves (moringa)",
+      "veg": true,
+      "per100g": 0.45,
+      "servingG": 25,
+      "servingLabel": "about 1 cup loose leaves (est.)",
+      "perServing": 0.11
+    },
+    {
+      "food": "Fenugreek leaves (methi)",
+      "veg": true,
+      "per100g": 0.22,
+      "servingG": 50,
+      "servingLabel": "1 small bunch (est.)",
+      "perServing": 0.11
+    },
+    {
+      "food": "Curd (dahi), est. from IFCT cow milk",
+      "veg": true,
+      "per100g": 0.11,
+      "servingG": 100,
+      "servingLabel": "1 katori (est.)",
+      "perServing": 0.11
+    },
+    {
+      "food": "Green gram, whole (sabut moong)",
+      "veg": true,
+      "per100g": 0.27,
+      "servingG": 40,
+      "servingLabel": "40 g dry, about 1 cup sprouts (est.)",
+      "perServing": 0.11
+    },
+    {
+      "food": "Wheat flour, whole (atta)",
+      "veg": true,
+      "per100g": 0.15,
+      "servingG": 60,
+      "servingLabel": "2 medium rotis (est.)",
+      "perServing": 0.09
+    }
+  ],
+  "goodSourceDishes": [
+    {
+      "dishNumber": 23,
+      "dishName": "Mutton Rogan Josh"
+    },
+    {
+      "dishNumber": 82,
+      "dishName": "Methi Chicken"
+    },
+    {
+      "dishNumber": 14,
+      "dishName": "Egg Bhurji"
+    },
+    {
+      "dishNumber": 92,
+      "dishName": "Kothu Parotta"
+    },
+    {
+      "dishNumber": 93,
+      "dishName": "Mutton Keema"
+    },
+    {
+      "dishNumber": 77,
+      "dishName": "Keema Pav"
+    },
+    {
+      "dishNumber": 50,
+      "dishName": "Chicken Korma"
+    },
+    {
+      "dishNumber": 17,
+      "dishName": "Palak Paneer"
+    },
+    {
+      "dishNumber": 90,
+      "dishName": "Home-style Chicken Curry"
+    },
+    {
+      "dishNumber": 35,
+      "dishName": "Curd Rice"
+    },
+    {
+      "dishNumber": 31,
+      "dishName": "Indian-style Overnight Oats"
+    },
+    {
+      "dishNumber": 38,
+      "dishName": "Egg Curry"
+    },
+    {
+      "dishNumber": 98,
+      "dishName": "Mango Lassi"
+    },
+    {
+      "dishNumber": 46,
+      "dishName": "Methi Thepla"
+    }
+  ],
+  "deficiencyRiskIndia": "high",
+  "absorptionBoosters": [
+    "Daily milk, curd or buttermilk",
+    "Eggs and meat if eaten",
+    "Whole pulses instead of only split dals",
+    "Leafy greens such as bathua, amaranth, methi and drumstick leaves",
+    "Storing milk and curd in the dark (fridge, opaque or steel containers)",
+    "Pressure cooking pulses in measured water and using the cooking water"
+  ],
+  "absorptionBlockers": [
+    "Sunlight or bright light on milk and curd in clear bottles or bowls",
+    "Baking soda in cooking water",
+    "Boiling vegetables in excess water and discarding it",
+    "Cooking rice in excess water and draining it",
+    "Alcohol",
+    "Some medicines (phenothiazine antipsychotics, tricyclic antidepressants, barbiturates, probenecid)"
+  ],
+  "logPresets": [
+    {
+      "label": "B-complex capsule (label: riboflavin 10 mg)",
+      "amount": 10,
+      "unit": "mg",
+      "toMainFactor": 1,
+      "factorSource": "same-unit",
+      "mainAmount": 10,
+      "mainAmountRange": null,
+      "prescriptionDose": false
+    },
+    {
+      "label": "Nerve B-complex tablet (label: riboflavin 10 mg)",
+      "amount": 10,
+      "unit": "mg",
+      "toMainFactor": 1,
+      "factorSource": "same-unit",
+      "mainAmount": 10,
+      "mainAmountRange": null,
+      "prescriptionDose": false
+    },
+    {
+      "label": "Multivitamin (typical about 2 mg, est.; enter your label value)",
+      "amount": 2,
+      "unit": "mg",
+      "toMainFactor": 1,
+      "factorSource": "same-unit",
+      "mainAmount": 2,
+      "mainAmountRange": null,
+      "prescriptionDose": false
+    },
+    {
+      "label": "Active B2 tablet (label: riboflavin-5'-phosphate sodium 50 mg; 50 x 0.79)",
+      "amount": 39.5,
+      "unit": "mg",
+      "toMainFactor": 1,
+      "factorSource": "same-unit",
+      "mainAmount": 39.5,
+      "mainAmountRange": null,
+      "prescriptionDose": false
+    },
+    {
+      "label": "Riboflavin 100 mg tablet (prescription dose)",
+      "amount": 100,
+      "unit": "mg",
+      "toMainFactor": 1,
+      "factorSource": "same-unit",
+      "mainAmount": 100,
+      "mainAmountRange": null,
+      "prescriptionDose": false
+    },
+    {
+      "label": "Riboflavin 400 mg (doctor-advised, migraine) (prescription dose)",
+      "amount": 400,
+      "unit": "mg",
+      "toMainFactor": 1,
+      "factorSource": "same-unit",
+      "mainAmount": 400,
+      "mainAmountRange": null,
+      "prescriptionDose": false
+    }
+  ],
+  "warnings": [
+    "No tolerable upper limit exists for riboflavin; UK guidance is up to 40 mg/day of supplemental riboflavin unlikely to cause harm (not a UL)",
+    "Light destroys riboflavin: keep milk and curd out of sun and in opaque containers",
+    "Bright yellow urine after a supplement is harmless",
+    "Several B-complex products add up B6 and niacin; check labels for duplicates",
+    "Pregnancy, breastfeeding, dialysis, or regular medicines: supplements only if a doctor advises; requires_doctor_input",
+    "Pregnancy and lactation targets (2.7 and 3.0 mg) are lower confidence; sources conflict",
+    "Migraine use of 400 mg/day is doctor-led",
+    "General information, not medical advice"
+  ],
+  "conditionAdjustments": [
+    {
+      "profileId": "P22",
+      "change": "RDA 2.7 mg (lower confidence; one snippet gives 2.0); supplements only if doctor advises; requires_doctor_input",
+      "value": 2.7,
+      "unit": "mg",
+      "source": "ICMR-NIN 2020 via topic 42 (secondary, unverified); EFSA 1.9; NASEM 1.4"
+    },
+    {
+      "profileId": "P23",
+      "change": "RDA 3.0 mg for 0-6 months (6-12 months Not found); lower confidence; supplements only if doctor advises; requires_doctor_input",
+      "value": 3,
+      "unit": "mg",
+      "source": "ICMR-NIN 2020 via topic 42 (secondary, unverified); EFSA 2.0; NASEM 1.6"
+    },
+    {
+      "profileId": "P27",
+      "change": "No sports-specific value; use moderate (2.5 male, 2.4 female) or heavy (3.2, 3.1) activity target if selected; not per workout",
+      "value": 2.5,
+      "unit": "mg",
+      "source": "ICMR-NIN 2020 via topic 42 (secondary, unverified); NNR 2023 (via search)"
+    },
+    {
+      "profileId": "P28",
+      "change": "No sports-specific value; use the selected activity category target",
+      "value": null,
+      "unit": "mg",
+      "source": "ICMR-NIN 2020 via topic 42 (secondary, unverified)"
+    },
+    {
+      "profileId": "P29",
+      "change": "Use moderate or heavy activity target if selected; athletes may be at higher risk; not per workout",
+      "value": 2.5,
+      "unit": "mg",
+      "source": "ICMR-NIN 2020 via topic 42 (secondary, unverified); NNR 2023 (via search)"
+    },
+    {
+      "profileId": "P31",
+      "change": "No change found; sedentary adult RDA applied; older adults are an at-risk group so highlight dairy, eggs and greens",
+      "value": null,
+      "unit": "mg",
+      "source": "NASEM; EFSA; NNR 2023 (via search)"
+    },
+    {
+      "profileId": "P18",
+      "change": "No change in target; replace milk with curd or buttermilk, lactose-free milk, eggs, greens and whole pulses",
+      "value": null,
+      "unit": "mg",
+      "source": "IFCT 2017 reasoning; no specific source"
+    },
+    {
+      "profileId": "P33",
+      "change": "No change; milk, curd, greens and pulses are allowed; potato and onion are minor sources",
+      "value": null,
+      "unit": "mg",
+      "source": "No change found; IFCT 2017"
+    },
+    {
+      "profileId": "P34",
+      "change": "Target unchanged but intake risk higher without dairy and eggs; favour whole pulses, soya, leafy greens, almonds and fortified foods or discuss a B-complex with a doctor",
+      "value": null,
+      "unit": "mg",
+      "source": "NNR 2023; Harvard Nutrition Source (via search); IFCT 2017"
+    },
+    {
+      "profileId": "P11",
+      "change": "No change in target; correcting poor B2 status improved haemoglobin in UK women; iron treatment doctor-led",
+      "value": null,
+      "unit": "mg",
+      "source": "RIBOFEM trial, Powers 2011 AJCN (via search)"
+    },
+    {
+      "profileId": "P3",
+      "change": "No change; small trials in people with MTHFR 677TT lowered blood pressure with riboflavin; research only",
+      "value": null,
+      "unit": "mg",
+      "source": "Hypertension 2013 trial and later reviews (via search; dose not confirmed)"
+    },
+    {
+      "profileId": "P13",
+      "change": "No change found for early stages; dialysis removes water-soluble vitamins, renal vitamins are prescribed by the kidney team; requires_doctor_input",
+      "value": null,
+      "unit": "mg",
+      "source": "No change found (doctor decides)"
+    },
+    {
+      "profileId": "P25",
+      "change": "No change: keep the absolute target on lower calories",
+      "value": null,
+      "unit": "mg",
+      "source": "General reasoning; ICMR scales by activity, not diet calories"
+    },
+    {
+      "profileId": "P9",
+      "change": "No change found",
+      "value": null,
+      "unit": "mg",
+      "source": "No change found"
+    },
+    {
+      "profileId": "P1",
+      "change": "No change found",
+      "value": null,
+      "unit": "mg",
+      "source": "No change found"
+    },
+    {
+      "profileId": "P2",
+      "change": "No change found",
+      "value": null,
+      "unit": "mg",
+      "source": "No change found"
+    }
+  ],
+  "lastResearched": "2026-11-30",
+  "versions": [
+    {
+      "date": "2026-11-30",
+      "file": "FitPlate_Nutrients_2026-11-30.md"
+    }
+  ],
+  "mergeMethod": {
+    "targets": "official (D3)",
+    "upperLimit": "official safety limit (D3, lower on conflict)",
+    "topFoodSources": "union; per100g official (D3)",
+    "logPresets": "union by label (newest), converted with own file factors",
+    "appDefaultTarget": "newest, kept only where it equals the ICMR row",
+    "lists": "union",
+    "warnings": "union (never dropped)",
+    "text": "newest"
+  },
+  "mergeNotes": [],
+  "needsReview": [
+    "2026-11-30 riboflavin-b2: \"group\" has unexpected value \"age_60_plus_male\"; treated as not found",
+    "2026-11-30 riboflavin-b2: \"group\" has unexpected value \"age_60_plus_female\"; treated as not found"
+  ]
+}

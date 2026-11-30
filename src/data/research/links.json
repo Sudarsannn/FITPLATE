@@ -1,6 +1,6 @@
 {
   "schema": "fitplate.links.v1",
-  "generatedFor": "Day40",
+  "generatedFor": "Day41",
   "goodSourceDishes": {
     "biotin": [
       {
@@ -616,6 +616,11 @@
         "dishNumber": 14,
         "dishName": "Egg Bhurji",
         "dishId": "014-egg-bhurji"
+      },
+      {
+        "dishNumber": 93,
+        "dishName": "Mutton Keema",
+        "dishId": "093-mutton-keema"
       }
     ],
     "pantothenic-acid": [
@@ -869,6 +874,78 @@
         "dishNumber": 12,
         "dishName": "Rajma Chawal",
         "dishId": "012-rajma-chawal"
+      }
+    ],
+    "riboflavin-b2": [
+      {
+        "dishNumber": 23,
+        "dishName": "Mutton Rogan Josh",
+        "dishId": "023-mutton-rogan-josh"
+      },
+      {
+        "dishNumber": 82,
+        "dishName": "Methi Chicken",
+        "dishId": "082-methi-chicken"
+      },
+      {
+        "dishNumber": 14,
+        "dishName": "Egg Bhurji",
+        "dishId": "014-egg-bhurji"
+      },
+      {
+        "dishNumber": 92,
+        "dishName": "Kothu Parotta",
+        "dishId": "092-kothu-parotta"
+      },
+      {
+        "dishNumber": 93,
+        "dishName": "Mutton Keema",
+        "dishId": "093-mutton-keema"
+      },
+      {
+        "dishNumber": 77,
+        "dishName": "Keema Pav",
+        "dishId": "077-keema-pav"
+      },
+      {
+        "dishNumber": 50,
+        "dishName": "Chicken Korma",
+        "dishId": "050-chicken-korma"
+      },
+      {
+        "dishNumber": 17,
+        "dishName": "Palak Paneer",
+        "dishId": "017-palak-paneer"
+      },
+      {
+        "dishNumber": 90,
+        "dishName": "Home-style Chicken Curry",
+        "dishId": "090-home-style-chicken-curry"
+      },
+      {
+        "dishNumber": 35,
+        "dishName": "Curd Rice",
+        "dishId": "035-curd-rice"
+      },
+      {
+        "dishNumber": 31,
+        "dishName": "Indian-style Overnight Oats",
+        "dishId": "031-indian-style-overnight-oats"
+      },
+      {
+        "dishNumber": 38,
+        "dishName": "Egg Curry",
+        "dishId": "038-egg-curry"
+      },
+      {
+        "dishNumber": 98,
+        "dishName": "Mango Lassi",
+        "dishId": "098-mango-lassi"
+      },
+      {
+        "dishNumber": 46,
+        "dishName": "Methi Thepla",
+        "dishId": "046-methi-thepla"
       }
     ],
     "selenium": [
@@ -1585,6 +1662,7 @@
       "pantothenic-acid",
       "phosphorus",
       "riboflavin",
+      "riboflavin-b2",
       "selenium",
       "vitamin-a",
       "vitamin-b12",
@@ -1609,6 +1687,7 @@
       "magnesium",
       "phosphorus",
       "riboflavin",
+      "riboflavin-b2",
       "vitamin-a",
       "vitamin-c",
       "vitamin-e",
@@ -1635,6 +1714,7 @@
       "folate",
       "pantothenic-acid",
       "phosphorus",
+      "riboflavin-b2",
       "selenium",
       "vitamin-b12",
       "vitamin-d",
@@ -1697,6 +1777,7 @@
       "fluoride",
       "magnesium",
       "riboflavin",
+      "riboflavin-b2",
       "sodium",
       "vitamin-b12",
       "vitamin-d",
@@ -1711,6 +1792,7 @@
       "calcium",
       "iodine",
       "phosphorus",
+      "riboflavin-b2",
       "vitamin-b12"
     ],
     "071-ragi-dosa": [
@@ -1730,6 +1812,7 @@
       "magnesium",
       "manganese",
       "riboflavin",
+      "riboflavin-b2",
       "selenium",
       "thiamine-b1",
       "vitamin-a",
@@ -1868,6 +1951,7 @@
     ],
     "098-mango-lassi": [
       "iodine",
+      "riboflavin-b2",
       "vitamin-c"
     ],
     "099-masala-chai": [
@@ -1884,6 +1968,7 @@
     ],
     "077-keema-pav": [
       "iron",
+      "riboflavin-b2",
       "zinc"
     ],
     "062-mutton-biryani": [
@@ -1898,7 +1983,9 @@
     ],
     "093-mutton-keema": [
       "iron",
+      "niacin",
       "pantothenic-acid",
+      "riboflavin-b2",
       "vitamin-b6",
       "zinc"
     ],
@@ -1928,6 +2015,7 @@
     ],
     "023-mutton-rogan-josh": [
       "niacin",
+      "riboflavin-b2",
       "vitamin-b12",
       "vitamin-b6"
     ],
@@ -1947,6 +2035,7 @@
     ],
     "090-home-style-chicken-curry": [
       "pantothenic-acid",
+      "riboflavin-b2",
       "vitamin-b6"
     ],
     "024-medu-vada": [
@@ -1972,7 +2061,16 @@
     ],
     "082-methi-chicken": [
       "riboflavin",
+      "riboflavin-b2",
       "vitamin-k"
+    ],
+    "092-kothu-parotta": [
+      "riboflavin-b2"
+    ],
+    "050-chicken-korma": [
+      "riboflavin-b2",
+      "vitamin-b12",
+      "zinc"
     ],
     "084-egg-biryani": [
       "selenium",
@@ -2014,10 +2112,6 @@
     ],
     "059-chicken-kathi-roll": [
       "vitamin-b12"
-    ],
-    "050-chicken-korma": [
-      "vitamin-b12",
-      "zinc"
     ],
     "015-veg-hakka-noodles": [
       "vitamin-c",
@@ -3275,6 +3369,11 @@
   ],
   "met": [
     {
+      "exerciseId": "ab-wheel-rollout",
+      "name": "Ab wheel rollout (kneeling, wall-stop beginner version)",
+      "met": 3.8
+    },
+    {
       "exerciseId": "adho-mukha-svanasana",
       "name": "Adho Mukha Svanasana (Downward Dog)",
       "met": 2.3
@@ -3323,6 +3422,11 @@
       "exerciseId": "barbell-overhead-press",
       "name": "Barbell overhead press",
       "met": 3.5
+    },
+    {
+      "exerciseId": "bhramari",
+      "name": "Bhramari (humming bee breath)",
+      "met": 2
     },
     {
       "exerciseId": "bhujangasana-cobra-pose",
@@ -3495,6 +3599,11 @@
       "met": 4.8
     },
     {
+      "exerciseId": "kettlebell-swing",
+      "name": "Kettlebell swing (two-hand Russian swing)",
+      "met": 9.8
+    },
+    {
       "exerciseId": "lat-pulldown",
       "name": "Lat pulldown",
       "met": 3.5
@@ -3582,6 +3691,11 @@
     {
       "exerciseId": "rear-delt-machine",
       "name": "Rear-delt machine (reverse pec deck)",
+      "met": 3.5
+    },
+    {
+      "exerciseId": "resistance-band-row-and-pull-apart",
+      "name": "Resistance band row and pull-apart",
       "met": 3.5
     },
     {
@@ -4754,6 +4868,11 @@
         "unit": "mg",
         "source": "nutrient research (riboflavin food sources)"
       },
+      "riboflavin-b2": {
+        "per100": 0.13,
+        "unit": "mg",
+        "source": "nutrient research (riboflavin-b2 food sources)"
+      },
       "thiamine": {
         "per100": 0.17,
         "unit": "mg",
@@ -5487,6 +5606,11 @@
         "per100": 30,
         "unit": "µg",
         "source": "nutrient research (iodine food sources)"
+      },
+      "riboflavin-b2": {
+        "per100": 0.11,
+        "unit": "mg",
+        "source": "nutrient research (riboflavin-b2 food sources)"
       }
     },
     "curry-leaves": {
@@ -5667,6 +5791,11 @@
         "per100": 0,
         "unit": "µg",
         "source": "ingredient research (USDA FDC: USDA FDC 170483 'Drumstick pods, raw'; values seen only on secondary sites that mirror it; zero by composition: cholesterol_mg, vitamin_b12_ug)"
+      },
+      "riboflavin-b2": {
+        "per100": 0.45,
+        "unit": "mg",
+        "source": "nutrient research (riboflavin-b2 food sources)"
       },
       "vitamin-a": {
         "per100": 2924,
@@ -5946,6 +6075,11 @@
         "per100": 0.22,
         "unit": "mg",
         "source": "nutrient research (riboflavin food sources)"
+      },
+      "riboflavin-b2": {
+        "per100": 0.22,
+        "unit": "mg",
+        "source": "nutrient research (riboflavin-b2 food sources)"
       },
       "vitamin-b6": {
         "per100": 0.38,
@@ -7405,6 +7539,11 @@
         "per100": 0.17,
         "unit": "mg",
         "source": "nutrient research (riboflavin food sources)"
+      },
+      "riboflavin-b2": {
+        "per100": 0.17,
+        "unit": "mg",
+        "source": "nutrient research (riboflavin-b2 food sources)"
       },
       "vitamin-b6": {
         "per100": 0.31,
@@ -9665,6 +9804,11 @@
         "unit": "mg",
         "source": "nutrient research (pantothenic-acid food sources)"
       },
+      "riboflavin-b2": {
+        "per100": 0.27,
+        "unit": "mg",
+        "source": "nutrient research (riboflavin-b2 food sources)"
+      },
       "thiamine-b1": {
         "per100": 0.45,
         "unit": "mg",
@@ -9701,6 +9845,11 @@
         "per100": 0.15,
         "unit": "mg",
         "source": "nutrient research (riboflavin food sources)"
+      },
+      "riboflavin-b2": {
+        "per100": 0.15,
+        "unit": "mg",
+        "source": "nutrient research (riboflavin-b2 food sources)"
       },
       "thiamine": {
         "per100": 0.42,

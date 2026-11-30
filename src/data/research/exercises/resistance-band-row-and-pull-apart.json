@@ -1,0 +1,710 @@
+{
+  "id": "resistance-band-row-and-pull-apart",
+  "number": 23,
+  "name": "Resistance band row and pull-apart",
+  "otherNames": [
+    "Seated band row",
+    "Standing band row",
+    "Band pull-apart",
+    "Elastic band row",
+    "Towel row (no-band alternative)"
+  ],
+  "section": "home",
+  "type": "strength",
+  "equipment": [
+    "resistance band or tube (light)",
+    "door anchor or looped round the feet",
+    "non-slip exercise mat"
+  ],
+  "noEquipmentAlternative": "Towel row on a closed, locked solid door (bodyweight, feet near the door, lean back, pull chest toward the door); the more upright the body the easier it is.",
+  "musclesPrimary": [
+    "rhomboids",
+    "middle trapezius",
+    "latissimus dorsi",
+    "posterior deltoid"
+  ],
+  "musclesSecondary": [
+    "biceps brachii",
+    "brachialis",
+    "forearm grip muscles",
+    "infraspinatus",
+    "lower trapezius",
+    "upper trapezius",
+    "erector spinae"
+  ],
+  "level": "beginner",
+  "impact": "low",
+  "flatFriendly": true,
+  "met": 3.5,
+  "compendiumCode": "02054",
+  "metOptions": [
+    {
+      "code": "02054",
+      "met": 3.5,
+      "activity": "MET: 3.5, Compendium code 02054, \"resistance (weight) training, multiple exercises, 8-15 repetitions at varied resistance\" (2024 Adult Compendium of Physical Activities, conditioning-exercise table; v"
+    },
+    {
+      "code": "02052",
+      "met": 5,
+      "activity": "Extras (text only, not used in the JSON): 02052 = 5.0 METs (squats, deadlift, slow or explosive effort) and 02050 = 6.0 METs (vigorous resistance, power lifting or body building) are harder codes and "
+    },
+    {
+      "code": "02050",
+      "met": 6,
+      "activity": "Extras (text only, not used in the JSON): 02052 = 5.0 METs (squats, deadlift, slow or explosive effort) and 02050 = 6.0 METs (vigorous resistance, power lifting or body building) are harder codes and "
+    }
+  ],
+  "prescriptions": [
+    {
+      "level": "beginner",
+      "goal": "general_fitness",
+      "sets": 2,
+      "reps": "10-12 of row and 10-12 of pull-apart, light band, RPE 5-6 with 3-4 reps in reserve",
+      "timeSec": null,
+      "restSec": 50,
+      "tempo": "2 s pull, 1 s squeeze, 2 s return",
+      "perWeek": 2
+    },
+    {
+      "level": "beginner",
+      "goal": "fat_loss",
+      "sets": 2,
+      "reps": "10-12 each, RPE 5-6, paired with walking or a cardio block",
+      "timeSec": null,
+      "restSec": 45,
+      "tempo": "2 s pull, 1 s squeeze, 2 s return",
+      "perWeek": 2
+    },
+    {
+      "level": "beginner",
+      "goal": "muscle",
+      "sets": 3,
+      "reps": "10-12 each, 3 reps in reserve",
+      "timeSec": null,
+      "restSec": 60,
+      "tempo": "2 s pull, 1 s squeeze, 2 s return",
+      "perWeek": 2
+    },
+    {
+      "level": "beginner",
+      "goal": "strength",
+      "sets": 2,
+      "reps": "8-10 each with a firmer band, 3 reps in reserve",
+      "timeSec": null,
+      "restSec": 75,
+      "tempo": "2 s pull, 1 s squeeze, 2 s return",
+      "perWeek": 2
+    },
+    {
+      "level": "beginner",
+      "goal": "endurance",
+      "sets": 2,
+      "reps": "15 each, light band, 3-4 reps in reserve",
+      "timeSec": null,
+      "restSec": 40,
+      "tempo": "2 s pull, 2 s return",
+      "perWeek": 2
+    },
+    {
+      "level": "intermediate",
+      "goal": "muscle",
+      "sets": 3,
+      "reps": "10-15 each, medium band, 2-3 reps in reserve",
+      "timeSec": null,
+      "restSec": 60,
+      "tempo": "2 s pull, 3 s return",
+      "perWeek": 3
+    },
+    {
+      "level": "advanced",
+      "goal": "strength",
+      "sets": 4,
+      "reps": "6-8 each with a heavy or doubled band, 1-2 reps in reserve",
+      "timeSec": null,
+      "restSec": 105,
+      "tempo": "controlled",
+      "perWeek": 2
+    }
+  ],
+  "cardioSettings": null,
+  "repCounter": {
+    "mode": "reps",
+    "cameraView": "either",
+    "landmarks": [
+      "nose",
+      "left_shoulder",
+      "right_shoulder",
+      "left_elbow",
+      "right_elbow",
+      "left_wrist",
+      "right_wrist",
+      "left_hip",
+      "right_hip"
+    ],
+    "phases": [
+      {
+        "name": "row_start_elbow",
+        "joint": "elbow (shoulder-elbow-wrist), row",
+        "angleDeg": ">= 160",
+        "parsed": {
+          "op": ">=",
+          "value": 160,
+          "max": null
+        }
+      },
+      {
+        "name": "row_end_elbow",
+        "joint": "elbow (shoulder-elbow-wrist), row",
+        "angleDeg": "<= 90",
+        "parsed": {
+          "op": "<=",
+          "value": 90,
+          "max": null
+        }
+      },
+      {
+        "name": "row_torso_tilt",
+        "joint": "torso tilt from vertical (hip-shoulder line), row",
+        "angleDeg": "<= 20",
+        "parsed": {
+          "op": "<=",
+          "value": 20,
+          "max": null
+        }
+      },
+      {
+        "name": "pullapart_start_spread",
+        "joint": "arm spread at shoulder (opposite shoulder-shoulder-wrist)",
+        "angleDeg": "<= 100",
+        "parsed": {
+          "op": "<=",
+          "value": 100,
+          "max": null
+        }
+      },
+      {
+        "name": "pullapart_end_spread",
+        "joint": "arm spread at shoulder (opposite shoulder-shoulder-wrist)",
+        "angleDeg": ">= 160",
+        "parsed": {
+          "op": ">=",
+          "value": 160,
+          "max": null
+        }
+      },
+      {
+        "name": "pullapart_arm_straight",
+        "joint": "elbow (shoulder-elbow-wrist), pull-apart",
+        "angleDeg": ">= 150",
+        "parsed": {
+          "op": ">=",
+          "value": 150,
+          "max": null
+        }
+      }
+    ],
+    "minRepSec": 2
+  },
+  "formChecks": [
+    {
+      "joint": "elbow",
+      "rule": "row elbow angle < 160 degrees at the start (equals row_start_elbow phase threshold)",
+      "message": "Straighten your arms between reps"
+    },
+    {
+      "joint": "elbow",
+      "rule": "row elbow angle > 90 degrees at the end (equals row_end_elbow phase threshold)",
+      "message": "Pull your elbows further back"
+    },
+    {
+      "joint": "torso",
+      "rule": "torso tilt from vertical > 20 degrees at the end of the row (equals row_torso_tilt phase threshold)",
+      "message": "Stay tall: no leaning back"
+    },
+    {
+      "joint": "shoulder",
+      "rule": "pull-apart arm spread angle > 100 degrees at the start (equals pullapart_start_spread phase threshold)",
+      "message": "Bring your arms back in front"
+    },
+    {
+      "joint": "shoulder",
+      "rule": "pull-apart arm spread angle < 160 degrees at the end (equals pullapart_end_spread phase threshold)",
+      "message": "Spread the band wider"
+    },
+    {
+      "joint": "elbow",
+      "rule": "pull-apart elbow angle < 150 degrees during the pull (equals pullapart_arm_straight phase threshold)",
+      "message": "Keep your arms straight"
+    },
+    {
+      "joint": "shoulders",
+      "rule": "shrug flag: shoulder landmarks rise toward the ears during the pull by more than the set margin (position flag, not an angle)",
+      "message": "Shoulders down: away from your ears"
+    },
+    {
+      "joint": "elbow",
+      "rule": "rep shorter than 2.0 s (rushing)",
+      "message": "Slow down: 2 seconds to pull"
+    }
+  ],
+  "safetyFlags": [
+    "check_band_for_tears_before_every_use",
+    "lightest_band_first",
+    "never_release_band_under_tension",
+    "protect_eyes_from_snap_back",
+    "do_not_stretch_band_beyond_about_three_times_length",
+    "secure_anchor_closed_locked_solid_door_test_light_tension",
+    "latex_free_band_if_allergic",
+    "shoulders_down_no_shrugging",
+    "tall_spine_no_leaning_back",
+    "do_not_hold_breath_breathe_out_on_pull",
+    "shoulder_problems_modify_or_ask_doctor",
+    "lower_back_pain_stay_seated_tall",
+    "hypertension_no_breath_holding",
+    "heart_disease_ask_doctor_first",
+    "osteoporosis_no_forward_rounding",
+    "pregnancy_ask_obstetrician",
+    "postpartum_ask_physiotherapist_first",
+    "recent_surgery_get_approval",
+    "stop_with_sharp_shoulder_pain_dizziness_chest_pain_or_band_slipping"
+  ],
+  "progressions": [
+    "medium or heavy band, or two bands held together",
+    "2-3 s pause at the squeeze and a slower 3 s return",
+    "standing single-arm row on a door anchor or diagonal-up pull-apart; in a gym seated cable row (Gym 26), lat pulldown (Gym 25) or cable face pull (Gym 36)"
+  ],
+  "regressions": [
+    "towel row on a closed solid door with the body more upright",
+    "pull-apart with a very light band or a towel and a shorter range",
+    "single-arm seated row with the lightest band"
+  ],
+  "videoShots": [
+    {
+      "seconds": 6,
+      "angle": "side, hip height about 90 cm, 3 m",
+      "shows": "setup: sit tall, band round the feet, hands on the ends",
+      "textOverlay": "Band in the arch of the foot. Sit tall."
+    },
+    {
+      "seconds": 5,
+      "angle": "front, chest height, 2.5 m",
+      "shows": "starting position, arms straight, shoulders down",
+      "textOverlay": "Shoulders down. Arms long."
+    },
+    {
+      "seconds": 8,
+      "angle": "side, hip height, 3 m",
+      "shows": "one slow row: pull 2, squeeze 1, return 2, slow motion on the squeeze",
+      "textOverlay": "Pull 2. Squeeze 1. Return 2."
+    },
+    {
+      "seconds": 5,
+      "angle": "side close-up, elbow and shoulder",
+      "shows": "elbows travel back, shoulders stay down",
+      "textOverlay": "Lead with the elbows."
+    },
+    {
+      "seconds": 8,
+      "angle": "front, chest height, 2.5 m",
+      "shows": "band pull-apart: arms straight, band to chest",
+      "textOverlay": "Straight arms. Spread the band."
+    },
+    {
+      "seconds": 6,
+      "angle": "front, chest height, 2.5 m",
+      "shows": "mistake: shrugging, then corrected",
+      "textOverlay": "Shoulders away from ears."
+    },
+    {
+      "seconds": 6,
+      "angle": "side, hip height, 3 m",
+      "shows": "mistake: leaning back to yank, then corrected",
+      "textOverlay": "Stay tall. No yanking."
+    },
+    {
+      "seconds": 8,
+      "angle": "side, hip height, 3 m",
+      "shows": "no-band alternative: towel row on a door",
+      "textOverlay": "No band? Try a towel row."
+    }
+  ],
+  "lastResearched": "2026-11-30",
+  "setupSteps": [
+    "Check the band. Before every session pull the band along its whole length and look for nicks, thin spots or tears; throw away any damaged band. Tears often start near the handles or the anchor contact point (PT and manufacturer guidance, snippets).",
+    "Pick a light band. Choose one you can pull for 10-12 slow reps while keeping your shoulders down. Do not stretch it beyond about three times its resting length (TheraBand guidance, snippet).",
+    "Floor. Sit on a mat with a clear 1 m x 2 m. Keep sharp objects off the band's path.",
+    "Seated row setup (start here). Sit tall on the mat with the legs straight or the knees slightly bent. Loop the middle of a flat band (or the centre of a tube) round both feet, around the arch of the shoe or the foot with shoes on. Hold an end in each hand with the palms facing each other. Mayo Clinic style guidance keeps the knees slightly bent and the back neutral (snippet).",
+    "Standing row setup (next step). Fix a door anchor to the closed side of a solid door, at about chest height (about 120-140 cm for an adult, est.; one guide warns that too high turns the pull into a shrug and too low blends with a shrug). Close and lock the door so the force pulls the door shut. Face the door, step back until the band has light tension, feet hip-width apart.",
+    "Pull-apart setup. Stand tall with the feet hip-width apart. Hold the band in both hands in front of you at shoulder height with the arms straight but the elbows soft, about shoulder-width apart, palms down (palm-down raised rear-shoulder activity in the EMG study). The band should have a little tension at the start.",
+    "Test light tension first with a small pull before full effort, and keep your face out of line with the band's path in case it slips (door-anchor and PT guidance, snippets).",
+    "No-band towel row setup. Fold a bath towel, tie a knot in the middle, drape it over the top of a closed, locked solid door so the ends hang forward as a Y. Hold one end in each hand, stand facing the door with your feet near the door, and lean back with a straight body. The further the feet are from the door and the flatter the body, the harder it is (coaching pages, snippets).",
+    "Camera. Phone in portrait on a stool or shelf about 90-100 cm high (est.), about 2.5-3 m away: side-on for the row, face-on for the pull-apart, so shoulders, elbows, wrists and hips are in frame.",
+    "Warm up 3-5 minutes (est.): shoulder rolls, 10 arm circles each way, 10 pull-aparts with no band, 8 light band reps."
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "part": null,
+      "title": "Take the starting position (seated row)",
+      "action": "Sit tall, feet in the band, arms straight in front, a little tension in the band.",
+      "feel": "A gentle stretch across the upper back, hands about hip height.",
+      "breathing": "Breathe in.",
+      "tempo": null,
+      "visualCheck": "Side: back straight, chest up, arms nearly straight (elbow angle about 160 degrees or more, est.). Front: shoulders level."
+    },
+    {
+      "n": 2,
+      "part": null,
+      "title": "Brace",
+      "action": "Gently tighten the belly as if zipping up tight trousers.",
+      "feel": "A firm trunk, ribs over hips.",
+      "breathing": "Do not hold; only a brief breath.",
+      "tempo": null,
+      "visualCheck": "Side: no hard arch and no slump in the lower back."
+    },
+    {
+      "n": 3,
+      "part": null,
+      "title": "Set the shoulders",
+      "action": "Slide the shoulders down away from the ears before pulling.",
+      "feel": "Long neck, relaxed top of the shoulders.",
+      "breathing": "Normal.",
+      "tempo": null,
+      "visualCheck": "Front: shoulders not near the ears."
+    },
+    {
+      "n": 4,
+      "part": null,
+      "title": "Start the pull",
+      "action": "Lead with the elbows: draw them straight back, close to the body, as if rowing.",
+      "feel": "The middle of the back starting to work.",
+      "breathing": "Breathe out as you pull.",
+      "tempo": null,
+      "visualCheck": "Side: elbows travel back in line with the ribs, hands to the belly."
+    },
+    {
+      "n": 5,
+      "part": null,
+      "title": "Squeeze at the end",
+      "action": "Bring the shoulder blades gently toward each other, without lifting the shoulders.",
+      "feel": "A pinch between the shoulder blades and the back of the shoulders.",
+      "breathing": "End of the out-breath.",
+      "tempo": null,
+      "visualCheck": "Side: elbow angle about 90 degrees or less (est.), torso still upright, not leaning back. Front: elbows beside the ribs."
+    },
+    {
+      "n": 6,
+      "part": null,
+      "title": "Return slowly",
+      "action": "Let the arms straighten under control; do not let the band pull the hands forward.",
+      "feel": "The back muscles lengthening under tension.",
+      "breathing": "Breathe in.",
+      "tempo": null,
+      "visualCheck": "Side: shoulders do not round forward at the end."
+    },
+    {
+      "n": 7,
+      "part": null,
+      "title": "Repeat for the set",
+      "action": "Repeat from step 4 with the same range and speed.",
+      "feel": "Steady, even effort.",
+      "breathing": "One breath cycle per rep: out on the pull, in on the return.",
+      "tempo": null,
+      "visualCheck": "Same elbow range and upright torso on every rep."
+    },
+    {
+      "n": 8,
+      "part": null,
+      "title": "Rest and swap to the pull-apart",
+      "action": "Release the band slowly, shake out the arms, rest 45-60 s.",
+      "feel": "Calm, no sudden snap of the band.",
+      "breathing": "Breathe normally.",
+      "tempo": null,
+      "visualCheck": "Band held under control at all times."
+    },
+    {
+      "n": 9,
+      "part": null,
+      "title": "Start the pull-apart",
+      "action": "Stand tall; hold the band at shoulder height with straight arms, elbows soft, palms down.",
+      "feel": "Light tension in the band, shoulders down.",
+      "breathing": "Breathe in.",
+      "tempo": null,
+      "visualCheck": "Front: arms level with the shoulders, hands about shoulder-width apart."
+    },
+    {
+      "n": 10,
+      "part": null,
+      "title": "Spread the arms",
+      "action": "Pull the band apart sideways, leading with the hands, keeping the arms straight.",
+      "feel": "The back of the shoulders and between the shoulder blades working.",
+      "breathing": "Breathe out; exhaling helps stop the ribs flaring and the lower back arching (coaching snippet).",
+      "tempo": null,
+      "visualCheck": "Front: both arms move out evenly, no shrugging, ribs not poking forward."
+    },
+    {
+      "n": 11,
+      "part": null,
+      "title": "Squeeze and return",
+      "action": "Bring the band to touch the chest or as far as the arms reach in a T shape, squeeze the shoulder blades, hold 1 s, then slowly return.",
+      "feel": "A strong squeeze, then controlled lengthening.",
+      "breathing": "In on the return.",
+      "tempo": null,
+      "visualCheck": "Front: the arms form a T, no elbow bending, no shoulder shrug."
+    },
+    {
+      "n": 12,
+      "part": null,
+      "title": "Finish safely",
+      "action": "After the last rep, return the hands to the start and release tension slowly; never let go while the band is stretched.",
+      "feel": "Controlled, no sudden pull on the shoulders.",
+      "breathing": "Normal.",
+      "tempo": null,
+      "visualCheck": "Band returns slowly to rest."
+    }
+  ],
+  "commonMistakes": [
+    {
+      "title": "Shrugging the shoulders",
+      "text": "Shrugging the shoulders. Why: it shifts the work to the upper trapezius and neck and under-uses the middle back (snippets). Fix: slide the shoulders down first and lower the anchor or the pull."
+    },
+    {
+      "title": "Using momentum or yanking the band",
+      "text": "Using momentum or yanking the band. Why: swinging replaces muscle work and can load the lower back (snippets). Fix: slow 2 s pull, 2 s return, a lighter band."
+    },
+    {
+      "title": "Leaning far back or rounding the spine",
+      "text": "Leaning far back or rounding the spine. Why: shifts the load to the lower back and loses the row. Fix: sit tall, brace lightly, shorten the pull."
+    },
+    {
+      "title": "Letting the band snap back or releasing under tension",
+      "text": "Letting the band snap back or releasing under tension. Why: the band can hit the face or hands (TheraBand safety guidance, snippet). Fix: always control the return and never let go while stretched; protect the eyes."
+    },
+    {
+      "title": "Anchor too high, too low or unsafe",
+      "text": "Anchor too high, too low or unsafe. Why: a high anchor turns the row into a shrug; a flimsy door or anchor can slip (snippets). Fix: chest height, a solid door that is closed and locked, a purpose-made anchor, test light tension first."
+    },
+    {
+      "title": "Bending the elbows in the pull-apart",
+      "text": "Bending the elbows in the pull-apart. Why: it turns it into a half row and removes the rear-shoulder emphasis. Fix: keep the arms straight with soft elbows, lighter band."
+    },
+    {
+      "title": "Flaring the ribs and arching the back",
+      "text": "Flaring the ribs and arching the back. Why: pulls the lower back into an arch. Fix: exhale on the pull and keep the ribs down."
+    },
+    {
+      "title": "Overstretching the band or using damaged bands",
+      "text": "Overstretching the band or using damaged bands. Why: the band can tear or snap (about three times resting length is a warned maximum, snippet). Fix: check before use and pick a longer band or a lighter resistance."
+    },
+    {
+      "title": "Holding the breath",
+      "text": "Holding the breath. Why: raises blood pressure and brings dizziness (ACSM warns against the Valsalva manoeuvre in resistance exercise). Fix: out on the pull, in on the return."
+    }
+  ],
+  "safetyNotes": [
+    "Shoulder pain or injury: use a very light band, a small range and a pain-free angle; skip the pull-apart if it pinches; stop with sharp pain. Rows for shoulder problems specifically: Not found.",
+    "Neck pain or upper-back stiffness: keep the shoulders down, do not shrug, shorten the range.",
+    "Lower back problems: stay seated with a tall spine, no leaning back, light band; stop if pain increases.",
+    "High blood pressure and heart disease: breathe out on the pull, never hold the breath, keep to moderate effort; get clearance first with heart disease or uncontrolled blood pressure (ACSM, snippet).",
+    "Pregnancy and postpartum: the seated version is usually gentle, but ask your obstetrician or midwife; ACOG Committee Opinion 804 is the main guidance; its wording on this exercise: Not found.",
+    "Recent surgery: do not start without clearance.",
+    "Latex allergy: some bands contain latex; use a latex-free band (general product guidance, est.).",
+    "Band safety: check for tears before every session; protect the eyes; never release under tension; do not stretch beyond about three times the resting length; use a secure anchor and a closed, locked, solid door; stop if the anchor moves (TheraBand and PT guidance, snippets).",
+    "Mumbai flat: mat under you, door anchor on a solid door (check the door is not hollow or old), keep the band's path clear of children and pets, no jerky pulls."
+  ],
+  "sources": [
+    "2024 Adult Compendium of Physical Activities (Herrmann et al., J Sport Health Sci 2024): conditioning-exercise table, code 02054 (resistance training, multiple exercises, 8-15 repetitions, 3.5), 02052 (squats, deadlift, 5.0) and 02050 (vigorous resistance, 6.0). https://pacompendium.com/conditioning-exercise ; https://pacompendium.com/wp-content/uploads/2024/02/1_2024-adult-compendium_1_2024.pdf ; https://pubmed.ncbi.nlm.nih.gov/38242596/ (snippets)",
+    "Fukunaga et al. 2022, Band pull-apart exercise: effects of movement direction and hand position on shoulder muscle activity (Int J Sports Phys Ther). https://pubmed.ncbi.nlm.nih.gov/35391860/ ; https://pmc.ncbi.nlm.nih.gov/articles/PMC8975561 (snippets)",
+    "Row variations and scapular muscle recruitment (low, high and horizontal abduction rows). https://pmc.ncbi.nlm.nih.gov/articles/PMC7734360 ; https://pmc.ncbi.nlm.nih.gov/articles/PMC9661929 (snippets)",
+    "Band row technique: Mayo Clinic seated row; Healthline resistance band row; Tonal seated row; Liftosaur band seated row; Aerobis; Torokhtiy. https://www.mayoclinic.org/healthy-lifestyle/fitness/multimedia/seated-row/vid-20084669 ; https://www.healthline.com/health/resistance-band-row-exercise ; https://tonal.com/pages/resource-hub-exercises/seated-row-exercise ; https://www.liftosaur.com/exercises/band-seated-row ; https://aerobis.com/blogs/fitness/resistance-band-rows ; https://torokhtiy.com/blogs/guides/resistance-band-rows (snippets)",
+    "Band pull-apart technique and reps: MasterClass; Mirafit; Catalyst Athletics; Gym Reapers; Muscle and Strength; FitWill; Hinge Health. https://www.masterclass.com/articles/band-pull-apart-guide ; https://mirafit.co.uk/blog/get-better-form-on-band-pull-aparts/ ; https://www.catalystathletics.com/exercise/762/Band-Pull-Apart/ ; https://au.gymreapers.com/blogs/news/how-to-do-resistance-band-pull-aparts ; https://www.muscleandstrength.com/exercises/band-pull-apart ; https://fitwill.app/exercise/8106/band-pull-apart/ ; https://www.hingehealth.com/gb/en/resources/articles/band-pull-aparts/ (snippets)",
+    "Towel row (no-band alternative): Strengthlog; Fitness Volt; Exercise.com; Yahoo Lifestyle. https://www.strengthlog.com/towel-row/ ; https://fitnessvolt.com/24600/one-arm-towel-row/ ; https://www.exercise.com/exercises/towel-inverted-row/ ; https://www.yahoo.com/lifestyle/crush-back-abs-using-bodyweight-174100235.html (snippets)",
+    "Band safety and anchors: TheraBand care and safety; Performance Health Academy; Care Focus Daily anchor guides. https://www.theraband.com/care-and-safety ; https://www.performancehealthacademy.com/elastic-resistance-safety.html ; https://carefocusdaily.com/fitlife/door-anchor-for-resistance-bands-guide (snippets)",
+    "Health conditions: ACSM exercise for hypertension https://acsm.org/exercise-for-the-prevention-and-treatment-of-hypertension/ ; UCLA Health strength training guide https://www.uclahealth.org/sites/default/files/documents/49/vo-sydnie-12821-strength-training-aguideforthepcp.pdf ; ACOG Committee Opinion 804 https://pubmed.ncbi.nlm.nih.gov/33481513/ (snippets)",
+    "ExRx.net, ACE and NASM pages on this exercise (no usable text returned), any study of beginners learning band rows, a fixed anchor height in centimetres, a standard elbow angle for the row, a Compendium code specific to band work, exercise-specific sources for diabetes, high cholesterol, obesity, PCOS, thyroid, asthma, knee pain, shoulder problems and recent surgery, ACOG's own wording on band rows, a primary source on osteoporosis, an independent safety test of the towel row, and decibel data: Not found."
+  ],
+  "burnMinutes": {
+    "per100kcal": {
+      "60kg": 28.6,
+      "70kg": 24.5,
+      "80kg": 21.4
+    },
+    "per300kcal": {
+      "60kg": 85.7,
+      "70kg": 73.5,
+      "80kg": 64.3
+    }
+  },
+  "gymAccess": [
+    "none",
+    "home_equipment",
+    "basic_gym",
+    "full_gym"
+  ],
+  "suitsPreferences": [
+    "strength",
+    "muscle",
+    "general_fitness",
+    "posture",
+    "beginner",
+    "intermediate",
+    "advanced",
+    "short_sessions",
+    "no_gym",
+    "small_flat",
+    "neighbours_below",
+    "upper_back",
+    "desk_workers",
+    "circuit",
+    "warm_up"
+  ],
+  "swapsByAccess": {
+    "none": "Towel row on a closed solid door, or a bodyweight superman back raise (Home 9) with light effort",
+    "home_equipment": "One-arm dumbbell row (Home 17) or band row with a door anchor",
+    "basic_gym": "Seated cable row (Gym 26) or lat pulldown (Gym 25)",
+    "full_gym": "Seated cable row (Gym 26), lat pulldown (Gym 25) or cable face pull (Gym 36)"
+  },
+  "conditionCautions": [
+    {
+      "condition": "hypertension",
+      "status": "modify",
+      "change": "Breathe out on the pull, never hold the breath; moderate effort (RPE 5-6); ask a doctor if on medication or if blood pressure is poorly controlled",
+      "source": "ACSM hypertension guidance (snippet); exercise-specific advice Not found"
+    },
+    {
+      "condition": "type2_diabetes",
+      "status": "ask_doctor",
+      "change": "Check medication, blood sugar plan and foot care with your doctor before starting",
+      "source": "Not found for this exercise"
+    },
+    {
+      "condition": "heart_disease",
+      "status": "ask_doctor",
+      "change": "Get clearance before resistance exercise; avoid straining or breath-holding",
+      "source": "ACSM breath-holding warning (snippet); specific clearance rules Not found"
+    },
+    {
+      "condition": "high_cholesterol",
+      "status": "ok",
+      "change": "No exercise-specific change found; start light and build gradually",
+      "source": "Not found"
+    },
+    {
+      "condition": "obesity",
+      "status": "ok",
+      "change": "Seated version is easy on the knees; keep the band light and the spine tall",
+      "source": "Not found for this exercise"
+    },
+    {
+      "condition": "pcos",
+      "status": "ok",
+      "change": "No exercise-specific caution found; follow beginner volume",
+      "source": "Not found"
+    },
+    {
+      "condition": "thyroid",
+      "status": "ok",
+      "change": "No exercise-specific caution found; build gradually",
+      "source": "ACOG Committee Opinion 804 (pregnancy context only, snippet)"
+    },
+    {
+      "condition": "asthma",
+      "status": "ok",
+      "change": "Moderate effort, reliever nearby, rest between sets",
+      "source": "Not found"
+    },
+    {
+      "condition": "knee_pain",
+      "status": "ok",
+      "change": "Seated or standing band row loads the knees little; keep knees soft; avoid positions that cause knee pain",
+      "source": "Not found for this exercise"
+    },
+    {
+      "condition": "lower_back_pain",
+      "status": "modify",
+      "change": "Stay seated with a tall spine, no leaning back, light band; stop if pain increases",
+      "source": "Not found for this exercise (barbell and dumbbell row sources warn about rounding the lower back, snippets)"
+    },
+    {
+      "condition": "shoulder_problems",
+      "status": "modify",
+      "change": "Very light band, small range, pain-free angle; skip the pull-apart if it pinches; ask a physiotherapist if pain persists",
+      "source": "Older-adult guidance on special care for the shoulder complex (snippet); row-specific Not found"
+    },
+    {
+      "condition": "osteoporosis",
+      "status": "modify",
+      "change": "Weight-bearing and resistance exercise are advised; avoid forward rounding and jerky pulls; light band, upright posture",
+      "source": "UCLA Health clinician handout and secondary slide summary (snippets); primary source Not found"
+    },
+    {
+      "condition": "pregnancy",
+      "status": "ask_doctor",
+      "change": "Seated version is gentle, but balance and joint looseness change; ask your obstetrician or midwife; poorly controlled hypertension or pre-eclampsia rules out exercise",
+      "source": "ACOG Committee Opinion 804 (snippet)"
+    },
+    {
+      "condition": "postpartum",
+      "status": "ask_doctor",
+      "change": "Return gradually after medical clearance; start with a very light band",
+      "source": "ACOG Committee Opinion 804 (general, snippet); specifics Not found"
+    },
+    {
+      "condition": "recent_surgery",
+      "status": "ask_doctor",
+      "change": "Do not start until your surgeon or physiotherapist clears it",
+      "source": "General guidance Not found"
+    }
+  ],
+  "searchTags": {
+    "location": [
+      "home",
+      "office_desk"
+    ],
+    "bodyRegion": [
+      "upper"
+    ],
+    "goalTags": [
+      "general_fitness",
+      "muscle",
+      "strength",
+      "endurance"
+    ],
+    "intensity": "moderate",
+    "noise": "quiet",
+    "space": "mat_only",
+    "typicalMinutes": 10,
+    "kcalPer10min70kg": 40.8,
+    "difficulty1to5": 2,
+    "cameraTrackable": true
+  },
+  "tags": [
+    "Home",
+    "Office desk",
+    "Flat-friendly",
+    "Quiet",
+    "Beginner",
+    "Low impact",
+    "Strength",
+    "Back",
+    "Shoulders",
+    "Rep counter",
+    "10–20 min"
+  ],
+  "needsReview": [],
+  "versions": [
+    {
+      "date": "2026-11-30",
+      "file": "FitPlate_Fitness_2026-11-30.md"
+    }
+  ],
+  "mergeMethod": {
+    "met": "single",
+    "instructions": "single",
+    "repCounterThresholds": "single",
+    "lists": "union",
+    "safety": "union (never dropped)",
+    "description": "newest"
+  },
+  "mergeNotes": []
+}

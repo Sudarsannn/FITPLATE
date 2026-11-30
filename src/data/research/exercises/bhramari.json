@@ -1,0 +1,586 @@
+{
+  "id": "bhramari",
+  "number": 23,
+  "name": "Bhramari (humming bee breath)",
+  "otherNames": [
+    "Bhramari Pranayama",
+    "Bee breath",
+    "Humming bee breath"
+  ],
+  "section": "yoga_stretch",
+  "type": "pranayama",
+  "equipment": [],
+  "noEquipmentAlternative": "Sit on a folded blanket or a firm chair with the feet flat; no equipment needed",
+  "musclesPrimary": [
+    "diaphragm",
+    "intercostals"
+  ],
+  "musclesSecondary": [
+    "erector spinae",
+    "transversus abdominis",
+    "intrinsic laryngeal muscles",
+    "deltoids",
+    "biceps brachii"
+  ],
+  "level": "beginner",
+  "impact": "low",
+  "flatFriendly": true,
+  "met": 2,
+  "compendiumCode": "02170",
+  "metOptions": [
+    {
+      "code": "02170",
+      "met": 2,
+      "activity": "MET: 2.0, 2024 Adult Compendium of Physical Activities, code 02170, \"Yoga, Nadisodhana\" (the 2024 tracking guide and 2024 adult compendium PDF showed 02170 = 2.0, carried over from the 2011 edition; s"
+    },
+    {
+      "code": "02153",
+      "met": 1.3,
+      "activity": "MET: 2.0, 2024 Adult Compendium of Physical Activities, code 02170, \"Yoga, Nadisodhana\" (the 2024 tracking guide and 2024 adult compendium PDF showed 02170 = 2.0, carried over from the 2011 edition; s"
+    }
+  ],
+  "prescriptions": [
+    {
+      "level": "beginner",
+      "goal": "relaxation",
+      "sets": 1,
+      "reps": "5 rounds (inhale, then soft hum on the exhale); no breath holding",
+      "timeSec": 120,
+      "restSec": 0,
+      "tempo": "4 s in, 6 s soft hum",
+      "perWeek": 7
+    },
+    {
+      "level": "intermediate",
+      "goal": "relaxation",
+      "sets": 1,
+      "reps": "6-8 rounds; no breath holding",
+      "timeSec": 180,
+      "restSec": 0,
+      "tempo": "4 s in, 8 s soft hum",
+      "perWeek": 7
+    },
+    {
+      "level": "advanced",
+      "goal": "relaxation",
+      "sets": 1,
+      "reps": "10 rounds; Shanmukhi mudra only with a qualified teacher",
+      "timeSec": 300,
+      "restSec": 0,
+      "tempo": "4 s in, up to 10 s soft hum; app default stays comfortable",
+      "perWeek": 7
+    }
+  ],
+  "cardioSettings": null,
+  "repCounter": {
+    "mode": "hold_timer",
+    "cameraView": "side",
+    "landmarks": [
+      "nose",
+      "left_ear",
+      "right_ear",
+      "left_shoulder",
+      "right_shoulder",
+      "left_elbow",
+      "right_elbow",
+      "left_wrist",
+      "right_wrist",
+      "left_hip",
+      "right_hip",
+      "left_knee",
+      "right_knee"
+    ],
+    "phases": [
+      {
+        "name": "seated_upright",
+        "joint": "hip (shoulder-hip-knee)",
+        "angleDeg": ">= 85 and <= 140",
+        "parsed": null
+      },
+      {
+        "name": "neck_neutral",
+        "joint": "neck (ear-shoulder-hip)",
+        "angleDeg": ">= 150",
+        "parsed": {
+          "op": ">=",
+          "value": 150,
+          "max": null
+        }
+      },
+      {
+        "name": "hands_at_ears_optional",
+        "joint": "elbow (shoulder-elbow-wrist)",
+        "angleDeg": "<= 90",
+        "parsed": {
+          "op": "<=",
+          "value": 90,
+          "max": null
+        }
+      }
+    ],
+    "minRepSec": 8
+  },
+  "formChecks": [
+    {
+      "joint": "hip",
+      "rule": "hip angle < 85 deg (equals seated_upright lower threshold)",
+      "message": "Slouching: sit taller"
+    },
+    {
+      "joint": "hip",
+      "rule": "hip angle > 140 deg (equals seated_upright upper threshold)",
+      "message": "Leaning back: bring your back upright"
+    },
+    {
+      "joint": "neck",
+      "rule": "neck angle < 150 deg (equals neck_neutral phase threshold)",
+      "message": "Head forward: tuck the chin slightly and lift the crown"
+    },
+    {
+      "joint": "elbow",
+      "rule": "elbow angle > 90 deg in the hands-at-ears version (equals hands_at_ears_optional phase threshold)",
+      "message": "Bring the fingers to the ear flap, elbows low"
+    },
+    {
+      "joint": "shoulders",
+      "rule": "one shoulder clearly higher than the other (position flag, not an angle)",
+      "message": "Shoulders uneven: relax both down"
+    }
+  ],
+  "safetyFlags": [
+    "no_breath_holding",
+    "ear_infection_or_ear_pain_avoid",
+    "fingers_on_ear_cartilage_never_in_canal",
+    "no_pressure_on_eyes",
+    "epilepsy_ask_doctor",
+    "migraine_eyes_open_soft_hum",
+    "hypertension_no_holds_ask_doctor",
+    "heart_disease_ask_doctor",
+    "pregnancy_no_retention_doctor_first",
+    "soft_hum_flats_neighbours",
+    "stop_if_dizzy_ear_pain_headache_chest_pain",
+    "recent_surgery_ask_doctor",
+    "empty_or_light_stomach"
+  ],
+  "progressions": [
+    "Lengthen the hum to 8 s (4 s in, 8 s hum), keeping each hum about 9 s or less",
+    "Increase to 6-8 rounds, then about 5 minutes",
+    "Shanmukhi mudra only with a qualified teacher (not default)"
+  ],
+  "regressions": [
+    "Hands on knees, chair version",
+    "Shorter hum: 4 s in, 4 s soft hum, 3 rounds",
+    "Very soft hum or plain slow nose breathing (4 s in, 6 s out) when noise is a problem"
+  ],
+  "videoShots": [
+    {
+      "seconds": 6,
+      "angle": "front, chest height, 1.5 m",
+      "shows": "sitting tall, hands on knees, calm face",
+      "textOverlay": "Sit tall. Relax the shoulders."
+    },
+    {
+      "seconds": 6,
+      "angle": "front close-up on face, 0.5 m",
+      "shows": "lips closed, teeth slightly apart, soft jaw",
+      "textOverlay": "Lips closed, teeth slightly apart."
+    },
+    {
+      "seconds": 8,
+      "angle": "front close-up on ear, 0.5 m",
+      "shows": "index finger resting on the ear cartilage, not inside the canal",
+      "textOverlay": "Rest on the flap. Never inside the ear."
+    },
+    {
+      "seconds": 8,
+      "angle": "front, 1.5 m",
+      "shows": "inhale quietly through the nose for 4 counts",
+      "textOverlay": "In through the nose: 1-2-3-4."
+    },
+    {
+      "seconds": 10,
+      "angle": "front, 1.5 m",
+      "shows": "soft hum on a 6-count exhale",
+      "textOverlay": "Hum softly: 1-2-3-4-5-6."
+    },
+    {
+      "seconds": 10,
+      "angle": "front, 1.5 m",
+      "shows": "one full round, then the next starting",
+      "textOverlay": "In 4, hum 6. Easy and quiet."
+    },
+    {
+      "seconds": 8,
+      "angle": "side, hip height, 2 m",
+      "shows": "ear-shoulder-hip line, elbows level or lower",
+      "textOverlay": "Side check: ear, shoulder, hip in line."
+    },
+    {
+      "seconds": 6,
+      "angle": "front, 1.5 m",
+      "shows": "chair version: feet flat, back tall, hands on knees",
+      "textOverlay": "Chair works just as well."
+    }
+  ],
+  "lastResearched": "2026-11-30",
+  "setupSteps": [
+    "Light stomach. Practise on an empty or light stomach (about 3 to 4 hours after a heavy meal, a common teaching rule).",
+    "Place and noise. Quiet corner with fresh air, no fan blowing on you, phone on Do Not Disturb. If you live in a flat: pick a time when neighbours are awake (not late at night or very early morning, est.), sit away from a shared wall, and keep the hum soft. See section 7 for quieter options.",
+    "Clear the nose. Blow your nose gently first. If you have an ear or sinus infection, do not practise (see Safety).",
+    "Seat. (a) Cross-legged on a folded blanket so the hips sit higher than the knees; (b) on a firm chair, feet flat, back away from the backrest; or (c) on the heels (Vajrasana) if the knees are comfortable.",
+    "Hands (beginner default). Rest both hands on the knees, palms up or down. Optional next step: lift both hands and rest the index fingers lightly on the ear cartilage (the small flap in front of the ear canal), never inside the ear canal. Keep the elbows level with or just below the shoulders.",
+    "Face. Close the lips, keep the teeth slightly apart, relax the jaw and tongue, soften the eyes (closed or lowered gaze). Do not press on the eyes; skip Shanmukhi mudra until a teacher has shown you (sources describe it differently).",
+    "Spine and head. Lift the crown of the head, keep the back of the neck long, chin level.",
+    "Pace. Beginner count: inhale 4 seconds, hum 6 seconds. Use the app timer. No holds.",
+    "Camera. Phone at chest height seated, about 1.5 to 2 m to the side, so head, shoulders, hips and knees are in frame (see sections 11 and 12)."
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "part": null,
+      "title": "Settle",
+      "action": "sit tall, hands on the knees, lips closed, breathe normally through the nose.",
+      "feel": "seat bones pressing down, chest lifting slightly.",
+      "breathing": "3 natural breaths.",
+      "tempo": "about 10 seconds.",
+      "visualCheck": null
+    },
+    {
+      "n": 2,
+      "part": null,
+      "title": "Set the jaw and tongue",
+      "action": "keep the lips together, let the teeth part slightly, and let the tongue rest.",
+      "feel": "a loose jaw, no clenching.",
+      "breathing": "natural.",
+      "tempo": "3 seconds.",
+      "visualCheck": null
+    },
+    {
+      "n": 3,
+      "part": null,
+      "title": "Optional: raise the hands to the ears",
+      "action": "lift both hands and rest the index fingers on the ear cartilage. Skip this step to practise with the hands on the knees.",
+      "feel": "a light touch, shoulders relaxed.",
+      "breathing": "natural.",
+      "tempo": "4 seconds.",
+      "visualCheck": null
+    },
+    {
+      "n": 4,
+      "part": null,
+      "title": "Inhale through the nose",
+      "action": "breathe in slowly and quietly through both nostrils.",
+      "feel": "ribs widening, belly gently rising, no noise.",
+      "breathing": "inhale, count 1-2-3-4.",
+      "tempo": "4 seconds (beginner).",
+      "visualCheck": null
+    },
+    {
+      "n": 5,
+      "part": null,
+      "title": "Hum on the exhale",
+      "action": "breathe out slowly through the nose while making a soft, steady humming sound, like a bee.",
+      "feel": "a gentle buzz in the lips, face and head; belly drawing in softly. Keep it comfortable, not loud.",
+      "breathing": "exhale, count 1-2-3-4-5-6.",
+      "tempo": "6 seconds (beginner); up to about 8 seconds later. One 2023 EEG study found the immediate positive effects held when each hum was 9 seconds or shorter.",
+      "visualCheck": null
+    },
+    {
+      "n": 6,
+      "part": null,
+      "title": "Pause and let the buzz fade",
+      "action": "stay still for one natural beat after the hum ends. This is not a breath hold; do not hold your breath.",
+      "feel": "quiet, a ringing calm in the head.",
+      "breathing": "natural breath arrives by itself.",
+      "tempo": "about 1 second.",
+      "visualCheck": "face stays relaxed."
+    },
+    {
+      "n": 7,
+      "part": null,
+      "title": "Repeat",
+      "action": "repeat steps 4 to 6 for the planned rounds (beginner 5 rounds).",
+      "feel": "the hum getting smoother and more even, the breath quieter.",
+      "breathing": "inhale about 4 s, hum about 6 s.",
+      "tempo": "about 10 to 11 seconds per round (est.).",
+      "visualCheck": "nothing moves except the chest and belly."
+    },
+    {
+      "n": 8,
+      "part": null,
+      "title": "Finish",
+      "action": "lower the hands to the knees, open the eyes slowly.",
+      "feel": "a calmer head, lighter chest.",
+      "breathing": "5 to 6 natural breaths.",
+      "tempo": "about 30 seconds.",
+      "visualCheck": "relaxed jaw, hands resting on the knees."
+    }
+  ],
+  "commonMistakes": [
+    {
+      "title": "Humming too loudly or too high-pitched",
+      "text": "Humming too loudly or too high-pitched. It strains the throat, can leave the ears buzzing and travels through flat walls. Fix: hum at a volume only you and the person beside you could hear; lower the pitch."
+    },
+    {
+      "title": "Pushing fingers into the ear canal, or pressing hard on the ear cartilage, nose or eyes",
+      "text": "Pushing fingers into the ear canal, or pressing hard on the ear cartilage, nose or eyes. It can hurt the ear and cause dizziness. Fix: rest the fingertip on the cartilage flap only; skip the hands; keep the eyes free."
+    },
+    {
+      "title": "Exhaling too long and running out of air",
+      "text": "Exhaling too long and running out of air. It leaves you gasping and tense. Fix: keep the hum about 6 seconds as a beginner; stop before air hunger."
+    },
+    {
+      "title": "Holding the breath after the inhale",
+      "text": "Holding the breath after the inhale. Breath retention can raise blood pressure and heart rate during the hold (review table PMC10989416). Fix: no holds; a natural pause only."
+    },
+    {
+      "title": "Slouching or tipping the head down",
+      "text": "Slouching or tipping the head down. It squashes the diaphragm so the breath is short and the hum shaky. Fix: sit on a cushion or chair; stack ears over shoulders over hips."
+    },
+    {
+      "title": "Raising the elbows high and shrugging",
+      "text": "Raising the elbows high and shrugging. It tires the neck and shoulders. Fix: lower the elbows, or practise with the hands on the knees."
+    },
+    {
+      "title": "Tight jaw, teeth clamped, face scrunched",
+      "text": "Tight jaw, teeth clamped, face scrunched. The buzz goes harsh and the face aches. Fix: part the teeth slightly, soften the tongue and eyes."
+    },
+    {
+      "title": "Practising when you have an ear or sinus infection, when ill, or on a full stomach",
+      "text": "Practising when you have an ear or sinus infection, when ill, or on a full stomach. The pressure and vibration feel painful and uncomfortable. Fix: wait until recovered; use plain slow breathing."
+    }
+  ],
+  "safetyNotes": [
+    "Soft and comfortable, never strained. The breath should feel easy; air hunger, dizziness or ear pressure means you are pushing too hard.",
+    "Ears: keep fingers on the ear cartilage only, never inside the ear canal, and press lightly or not at all. Sources say people with ear or nose infections should not practise until the infection clears (wellness and course texts; snippets); one course text lists \"severe ear infection, ear ache\" as a contraindication.",
+    "Eyes and face: do not press on the eyeballs; skip eye-covering versions unless a teacher guides you. One source suggests migraine sufferers keep the eyes open, because covering the eyes may cause dizziness.",
+    "Breath retention (kumbhaka): a review table on yoga for hypertension (PMC10989416) says retention raises blood pressure and heart rate. The app does not use retention.",
+    "Epilepsy: sources (commercial wellness pages; snippets) list epilepsy as a contraindication because humming and vibration might trigger a seizure; the evidence is not clinical. A small EEG report found extra gamma waves in eight practitioners, judged probably non-epileptic. Speak to a neurologist before trying.",
+    "Migraine: advice differs. Some sources say avoid it in an active migraine; others say practise gently with the eyes open. No Bhramari-specific migraine trial was found: Not found. Skip during an attack or aura; stop if the hum or pressure brings on a headache.",
+    "Pregnancy: the Government of India WCD \"Yoga for Pregnant Ladies\" guide lists Bhramari in the first-trimester protocol (5 rounds), with no breath retention advised for pranayama; some commercial pages say avoid it in late pregnancy, and others say practise gently. Check with the doctor or midwife; no retention, no abdominal pressure; skip with placenta previa or threatened preterm labour (one source's caution). A pregnancy trial of Bhramari: Not found.",
+    "High blood pressure and heart disease: no breath holding; soft hum only; ask a doctor first, especially with heart disease; keep taking medicine. Evidence on pressure is mixed (section 2).",
+    "Dizziness, vertigo, panic attacks: stop if lightheaded. Menstruation: some wellness pages advise avoiding the practice if it causes cramps; no clinical source found.",
+    "Neighbours and flats: keep the hum soft; practise at reasonable hours; if a neighbour complains, switch to the quiet slow-breathing swap.",
+    "Stop immediately if you feel: dizziness, ear pain or a rising ringing in the ears, a sudden headache, tingling in the hands or lips, chest pain or tightness, unusual shortness of breath, or a faint feeling. Return to natural breathing; if it continues, seek medical help.",
+    "Spotter: not needed. Gym etiquette: not relevant; if practising in a gym studio, keep the hum very soft or choose the quiet swap."
+  ],
+  "sources": [
+    "Ministry of AYUSH Bhramari description (AYUSH-sourced Vikaspedia page; Common Yoga Protocol booklet table of contents lists Bhramari; technique text not confirmed; search summaries): https://en.vikaspedia.in/health/ayush/yoga-1/pranayama ; https://www.scribd.com/document/466350919/english-CYP-full-pdf (MDNIY technique pages: Not found)",
+    "Government of India WCD, Yoga for Pregnant Ladies (Bhramari in the first-trimester protocol, 5 rounds; snippet): https://wcd.nic.in/poshan/NNM-Web-Contents/LEFT-MENU/Guidelines/Yoga_for_Pregnant_Ladies_English.pdf",
+    "Ghati et al., Explore 2021 (immediate effect of bee-humming breathing on blood pressure and HRV in essential hypertension; results not seen): PMID 32620379, doi 10.1016/j.explore.2020.03.009 ; JAIM 2023 trial, Nadi Shodhana versus Bhramari in 100 hypertensive patients (snippet): https://pmc.ncbi.nlm.nih.gov/articles/PMC10388195 ; https://doaj.org/article/7b821e40b5c544f89c621e6622769681",
+    "Humming and heart-rate variability: Holter pilot study of 23 people: https://pubmed.ncbi.nlm.nih.gov/37193427/ ; https://pmc.ncbi.nlm.nih.gov/articles/PMC10182780/ ; healthy adolescents, heart rate after Bhramari (JCDR 2016, snippet): https://dx.doi.org/10.7860/jcdr/2016/19202.7894 ; HRV during and after practice (Int J Yoga 2017, snippet): https://doaj.org/article/428ff9d5c27040f0ad7c25abd1ac4a10 ; humming breath length 12 to 14 s (Int J Yoga 2023, snippet): https://doaj.org/article/62fb07ff170647cf8ff0ab82c18af84f ; 6-month adolescent HRV study (snippet): https://pmc.ncbi.nlm.nih.gov/articles/PMC4948385",
+    "Nasal nitric oxide during humming: https://pubmed.ncbi.nlm.nih.gov/12119224/ ; methods evaluation: https://pubmed.ncbi.nlm.nih.gov/17696966/",
+    "EEG and hum length (Annals of the Indian Academy of Neurology 2023, snippet): https://doaj.org/article/3c010f7e183f4eb786a3c77030a559be ; Bhramari systematic review (very low quality, no RCTs): https://pubmed.ncbi.nlm.nih.gov/29321984/ ; tinnitus trial 2010 (snippet): https://informahealthcare.com/doi/abs/10.3109/1651386X.2010.489694",
+    "Anxiety and stress: IJPP 2024 literature review: https://ijpp.com/content/114/2024/68/1/pdf/IJPP-68-071.pdf ; COVID home-isolation pre-post study CTRI/2021/04/032845 (snippet); University of Pittsburgh thesis (snippet): https://d-scholarship.pitt.edu/43615/",
+    "Breathing-exercise meta-analysis (blood pressure, heart rate; not Bhramari-specific): https://pmc.ncbi.nlm.nih.gov/articles/PMC10765252/ ; yoga for hypertension, precautions (retention): https://pmc.ncbi.nlm.nih.gov/articles/PMC10989416/table/T3",
+    "Technique and caution pages (snippets): Art of Living https://www.artofliving.org/us-en/yoga/breathing-techniques/bhramari-pranayama ; PharmEasy https://pharmeasy.in/blog/health-fitness-benefits-of-bhramari-pranayama-and-how-to-do-it/ ; MyYogaTeacher https://myyogateacher.com/articles/humming-bee-breath ; Apollo 247 https://www.apollo247.com/health-topics/general-medical-consultation/bhramari-pranayama-steps-benefits-and-how-it-helps-mind-calm ; Greater Good Berkeley https://greatergood.berkeley.edu/podcasts/item/happiness_break_a_humming_technique_to_calm_your_nerves_bhramari_pranayama_humming_bee_breath ; Cymbiotika https://cymbiotika.com/blogs/health-hub/understanding-who-should-not-do-bhramari-pranayama",
+    "NIOS course text (contraindications: severe ear infection, ear ache): https://digital.nios.ac.in/content/373en/Book-2-373/files/basic-html/page112.html",
+    "Migraine: Complementary Therapies in Medicine 2025 RCT of a broader pranayama programme (snippet): https://doaj.org/article/a9a1d47f3b024441bb48856040f7dbe4",
+    "2024 Adult Compendium of Physical Activities (02170 Yoga, Nadisodhana 2.0; 02150 Hatha 2.3; 02153 8.0; snippets): https://pacompendium.com/wp-content/uploads/2025/02/4_2024_adult-compendium-tracking-guide-1-2024.pdf ; https://pacompendium.com/wp-content/uploads/2024/01/2024-adult-compendium_1_2024.pdf ; https://pacompendium.com/conditioning-exercise ; https://pubmed.ncbi.nlm.nih.gov/38242596/ ; 2011 edition: https://fitmum.ku.dk/2011_Compendium_of_Physical_Activities.pdf ; yoga energy cost study seen in results: https://bmccomplementmedtherapies.biomedcentral.com/track/pdf/10.1186/1472-6882-7-40",
+    "Hum length and rounds: 6-8 s (Berkeley) versus 8-10 s (Beyogi) versus up to 15 s (Art of Living) versus 9 s or less (2023 EEG study); 3 to 21 rounds. We chose 4 s in, 6 s hum, 5 rounds, soft.",
+    "Hands: Shanmukhi mudra (versions differ), fingers on the ear cartilage, or no hands. We chose hands on knees or fingers on the cartilage, with no pressure on the eyes.",
+    "Loudness: louder and higher-pitched \"for better results\" versus soft and comfortable. We chose soft and low-pitched (also for flats).",
+    "Blood pressure and heart rate: hypertension and adolescent studies report calming effects; a healthy-volunteer study reported a rise in diastolic pressure and heart rate during the practice. We describe it as possible, small and uncertain.",
+    "Pregnancy: the WCD guide lists Bhramari; some commercial pages say avoid it in late pregnancy. We chose gentle, no holds, doctor first.",
+    "MET: no Bhramari or humming code found; we chose 02170 Yoga, Nadisodhana = 2.0 as the closest breathing-practice code (Hatha 02150 = 2.3 is the upper-bound alternative), and flagged it as likely an overestimate.",
+    "Not found: the AYUSH/MDNIY technique text and its round count; Ghati 2021 results; a 2024 Compendium code for humming, Bhramari or pranayama-specific practice; official joint angles for seated posture; decibel level of the hum; Bhramari-specific trials for pregnancy, asthma, epilepsy and migraine; sources for high cholesterol, obesity, PCOS, thyroid, diabetes, knee pain, lower back pain, shoulder problems, osteoporosis, postpartum, recent surgery. Our thresholds are estimates.",
+    "Most pages were seen only as search snippets or summaries; direct page fetches were not possible, so effect sizes are as reported in abstracts."
+  ],
+  "burnMinutes": {
+    "per100kcal": {
+      "60kg": 50,
+      "70kg": 42.9,
+      "80kg": 37.5
+    },
+    "per300kcal": {
+      "60kg": 150,
+      "70kg": 128.6,
+      "80kg": 112.5
+    }
+  },
+  "gymAccess": [
+    "none",
+    "home_equipment",
+    "basic_gym",
+    "full_gym"
+  ],
+  "suitsPreferences": [
+    "yoga",
+    "mobility",
+    "relaxation",
+    "stress_relief",
+    "beginner",
+    "small_flat",
+    "soft_hum_audible",
+    "2_8_min",
+    "evening",
+    "morning"
+  ],
+  "swapsByAccess": {
+    "none": "Slow nose breathing (in 4, out 6) or Anulom Vilom",
+    "home_equipment": "Same as none; no equipment needed",
+    "basic_gym": "Seated slow breathing on a bench, or Shavasana on a mat",
+    "full_gym": "Seated slow breathing or Shavasana in a quiet stretching corner"
+  },
+  "conditionCautions": [
+    {
+      "condition": "hypertension",
+      "status": "modify",
+      "change": "Soft hum, no breath holding, no pressing on ears or eyes; ask a doctor",
+      "source": "JAIM 2023 trial; Ghati 2021 Explore (results Not found); PMC10989416"
+    },
+    {
+      "condition": "type2_diabetes",
+      "status": "ok",
+      "change": "Seated, low effort; do not skip medicine",
+      "source": "Not found"
+    },
+    {
+      "condition": "heart_disease",
+      "status": "ask_doctor",
+      "change": "Ask a cardiologist; no breath holding; stop for chest discomfort",
+      "source": "PMC10989416; Not found (Bhramari-specific)"
+    },
+    {
+      "condition": "high_cholesterol",
+      "status": "ok",
+      "change": "No change expected",
+      "source": "Not found"
+    },
+    {
+      "condition": "obesity",
+      "status": "ok",
+      "change": "Chair if the floor is hard; no breath holding",
+      "source": "Not found"
+    },
+    {
+      "condition": "pcos",
+      "status": "ok",
+      "change": "Seated and gentle; no Bhramari-specific evidence",
+      "source": "Not found"
+    },
+    {
+      "condition": "thyroid",
+      "status": "ok",
+      "change": "Seated and gentle; evidence limited",
+      "source": "Not found"
+    },
+    {
+      "condition": "asthma",
+      "status": "modify",
+      "change": "Ask a doctor; soft hum at a gentle pace, no forced breathing, inhaler nearby; skip during an attack or cold",
+      "source": "Not found (Bhramari-specific)"
+    },
+    {
+      "condition": "knee_pain",
+      "status": "modify",
+      "change": "Sit on a chair or cushion; do not force cross-legged",
+      "source": "Not found"
+    },
+    {
+      "condition": "lower_back_pain",
+      "status": "modify",
+      "change": "Chair with a small cushion behind the low back",
+      "source": "Not found"
+    },
+    {
+      "condition": "shoulder_problems",
+      "status": "modify",
+      "change": "Keep the hands on the knees instead of the ears",
+      "source": "Not found"
+    },
+    {
+      "condition": "osteoporosis",
+      "status": "ok",
+      "change": "Seated, low effort; sit tall without forcing the spine",
+      "source": "Not found"
+    },
+    {
+      "condition": "pregnancy",
+      "status": "modify",
+      "change": "Gentle only, soft hum, no breath holding, supported sitting, check with the doctor or midwife",
+      "source": "Government of India WCD, Yoga for Pregnant Ladies; commercial pages conflict"
+    },
+    {
+      "condition": "postpartum",
+      "status": "ask_doctor",
+      "change": "Get clearance after a caesarean or complications; no holds",
+      "source": "Not found"
+    },
+    {
+      "condition": "recent_surgery",
+      "status": "ask_doctor",
+      "change": "Ask the surgeon; avoid deep chest or abdominal breathing if it pulls on stitches",
+      "source": "Not found"
+    },
+    {
+      "condition": "other",
+      "status": "avoid",
+      "change": "Ear infection or ear pain: do not practise until it clears; keep fingers off the ears; use plain slow breathing",
+      "source": "NIOS course text; PharmEasy and Cymbiotika (snippets); not clinical"
+    },
+    {
+      "condition": "other",
+      "status": "ask_doctor",
+      "change": "Epilepsy: skip unless your neurologist agrees; humming and vibration named as a possible trigger",
+      "source": "Wellness pages (snippets); Not found (clinical)"
+    },
+    {
+      "condition": "other",
+      "status": "modify",
+      "change": "Migraine: skip during an attack; eyes open, very soft hum, no pressure on the face; stop if a headache starts",
+      "source": "Sources conflict (snippets); Not found (Bhramari-specific trial)"
+    }
+  ],
+  "searchTags": {
+    "location": [
+      "home",
+      "office_desk"
+    ],
+    "bodyRegion": [
+      "core"
+    ],
+    "goalTags": [
+      "relaxation",
+      "general_fitness"
+    ],
+    "intensity": "light",
+    "noise": "moderate",
+    "space": "mat_only",
+    "typicalMinutes": 4,
+    "kcalPer10min70kg": 23,
+    "difficulty1to5": 1,
+    "cameraTrackable": true
+  },
+  "tags": [
+    "Yoga & stretch",
+    "Home",
+    "Office desk",
+    "No equipment",
+    "Flat-friendly",
+    "Beginner",
+    "Low impact",
+    "Pranayama",
+    "Hold timer",
+    "Under 10 min"
+  ],
+  "needsReview": [
+    "condition caution \"other\" has conflicting statuses across versions: avoid, ask_doctor, modify",
+    "rep_counter phase \"seated_upright\" (hip (shoulder-hip-knee)): angle \">= 85 and <= 140\" is not a parseable angle"
+  ],
+  "versions": [
+    {
+      "date": "2026-11-30",
+      "file": "FitPlate_Fitness_2026-11-30.md"
+    }
+  ],
+  "mergeMethod": {
+    "met": "single",
+    "instructions": "single",
+    "repCounterThresholds": "single",
+    "lists": "union",
+    "safety": "union (never dropped)",
+    "description": "newest"
+  },
+  "mergeNotes": []
+}
