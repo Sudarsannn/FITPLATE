@@ -1,3 +1,4 @@
+import { idToken } from '../ai/client';
 import { FITPLATE_API_KEY, FITPLATE_API_URL } from './config';
 import * as N from './normalize';
 import { VendorError, type InstamartApi, type SwiggyFoodApi, type VendorErrorCode } from './types';
@@ -14,7 +15,12 @@ function hostedLoginMsg(): string {
   return FITPLATE_API_KEY ? 'Can’t reach the FitPlate server. Check your internet connection.' : 'Can’t reach the FitPlate server on this computer. Is `npm run server` running?';
 }
 
-const keyHeader = (): Record<string, string> => (FITPLATE_API_KEY ? { 'X-FitPlate-Key': FITPLATE_API_KEY } : {});
+/** Headers for the hosted server: the shared app key plus the signed-in user's Firebase ID token, so each user gets their own Swiggy login. */
+const keyHeader = async (): Promise<Record<string, string>> => {
+  if (!FITPLATE_API_KEY) return {};
+  const token = await idToken();
+  return { 'X-FitPlate-Key': FITPLATE_API_KEY, ...(token ? { Authorization: `Bearer ${token}` } : {}) };
+};
 
 /** True when the server is hosted off this computer, so login is by pasting the return address. */
 export const hostedLogin = (): boolean => Boolean(FITPLATE_API_KEY);
@@ -43,7 +49,7 @@ async function callOnce(server: Server, tool: string, args: Record<string, unkno
   try {
     res = await fetcher(`${base}/api/swiggy/${server}/call`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', ...keyHeader() },
+      headers: { 'Content-Type': 'application/json', ...(await keyHeader()) },
       body: JSON.stringify({ tool, args }),
     });
   } catch {
@@ -98,7 +104,7 @@ export async function callSwiggy(server: Server, tool: string, args: Record<stri
 async function status(server: Server, base = FITPLATE_API_URL): Promise<{ connected: boolean }> {
   if (!base) return { connected: false };
   try {
-    const r = await fetch(`${base}/api/swiggy/${server}/status`, { headers: keyHeader() });
+    const r = await fetch(`${base}/api/swiggy/${server}/status`, { headers: await keyHeader() });
     const j = await r.json();
     return { connected: Boolean(j.connected) };
   } catch {
@@ -113,7 +119,7 @@ export async function hostedAuthUrl(server: Server, base = FITPLATE_API_URL, fet
   if (!base) throw new VendorError('OFFLINE', 'The FitPlate server is not set up on this device.');
   let res: Response;
   try {
-    res = await fetcher(`${base}/api/swiggy/${server}/auth-url`, { headers: keyHeader() });
+    res = await fetcher(`${base}/api/swiggy/${server}/auth-url`, { headers: await keyHeader() });
   } catch {
     throw new VendorError('OFFLINE', 'Can’t reach the FitPlate server.');
   }
@@ -127,7 +133,7 @@ export async function hostedFinish(server: Server, text: string, base = FITPLATE
   if (!base) throw new VendorError('OFFLINE', 'The FitPlate server is not set up on this device.');
   let res: Response;
   try {
-    res = await fetcher(`${base}/api/swiggy/${server}/finish`, { method: 'POST', headers: { 'Content-Type': 'application/json', ...keyHeader() }, body: JSON.stringify({ text }) });
+    res = await fetcher(`${base}/api/swiggy/${server}/finish`, { method: 'POST', headers: { 'Content-Type': 'application/json', ...(await keyHeader()) }, body: JSON.stringify({ text }) });
   } catch {
     throw new VendorError('OFFLINE', 'Can’t reach the FitPlate server.');
   }
@@ -161,7 +167,7 @@ export function createLiveInstamart(): InstamartApi {
     connectUrl: (returnTo) => connectUrl('im', returnTo),
     disconnect: async () => {
       clearSwiggyCache();
-      if (FITPLATE_API_URL) await fetch(`${FITPLATE_API_URL}/api/swiggy/im/logout`, { method: 'POST', headers: keyHeader() }).catch(() => {});
+      if (FITPLATE_API_URL) await fetch(`${FITPLATE_API_URL}/api/swiggy/im/logout`, { method: 'POST', headers: await keyHeader() }).catch(() => {});
     },
     getAddresses: async () => N.toAddresses(await call('get_addresses')),
     createAddress: async (text) => {
@@ -258,4 +264,12 @@ export function isLoginReturn(url: string): boolean {
   } catch {
     return false;
   }
+}
+
+/** Forget this user's Swiggy login on the server (both services). Best effort: used by Delete my data and Delete my account. */
+export async function swiggyLogoutAll(base: string | null = FITPLATE_API_URL, fetcher: typeof fetch = fetch): Promise<void> {
+  if (!base) return;
+  const headers = await keyHeader();
+  await Promise.all((['im', 'food'] as const).map((id) => fetcher(`${base}/api/swiggy/${id}/logout`, { method: 'POST', headers }).catch(() => {})));
+  clearSwiggyCache();
 }

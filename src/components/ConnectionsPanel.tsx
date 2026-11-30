@@ -20,7 +20,8 @@ const input = { color: colors.text, borderWidth: 1, borderColor: colors.border, 
  * (phone and OTP on Swiggy's own page, caught by the app); Blinkit is phone and OTP right here; Zepto has no way in.
  */
 export function ConnectionsPanel({ showZepto = true }: { showZepto?: boolean }) {
-  const { settings, updateSettings } = useStore();
+  const { settings, updateSettings, user } = useStore();
+  const guest = !user || user.guest;
   const { mode, im, liveAvailable } = useVendors();
   const [imOn, setImOn] = useState<boolean | null>(null);
   const [tick, setTick] = useState(0);
@@ -69,6 +70,8 @@ export function ConnectionsPanel({ showZepto = true }: { showZepto?: boolean }) 
           </>
         ) : mode === 'sample' ? (
           <Text style={k.muted}>{liveAvailable ? 'Swiggy is switched off. Turn it back on here.' : 'Live Swiggy needs the FitPlate server, which is not set up on this device yet. You are seeing sample data.'}</Text>
+        ) : hostedLogin() && guest ? (
+          <Text style={k.muted}>Sign in with Google to connect Swiggy. Each person gets their own Swiggy login, so guests can’t connect.</Text>
         ) : imOn ? (
           <>
             <Text style={k.body}>Connected. FitPlate can fill your Instamart basket and read your past orders. It never pays for you.</Text>

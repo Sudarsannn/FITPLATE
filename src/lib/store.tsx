@@ -1,4 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { blinkitSignOut } from '../services/vendors/blinkit';
+import { swiggyLogoutAll } from '../services/vendors/liveSwiggy';
 import { deleteUser as fbDeleteUser, onAuthStateChanged, signOut as fbSignOut } from 'firebase/auth';
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { AppState } from 'react-native';
@@ -363,6 +365,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       },
       continueAsGuest: () => setUser({ name: '', guest: true }),
       signOut: async () => {
+        await blinkitSignOut(); // the Blinkit login is on this phone: gone when the person signs out
         if (active && active.owner !== GUEST_OWNER) {
           await active.session.idle();
           await signOutDevice(active.data);
@@ -372,9 +375,10 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       exportMyData: async () => {
         if (!active) return '{}';
         await active.session.idle();
-        return JSON.stringify({ exportedAt: new Date(clock.now()).toISOString(), app: 'FitPlate', workoutClipsOnThisPhone: countClips(), clipsNote: 'Workout clips are video files kept on the phone. They are not inside this export; save them from the phone before deleting your data.', data: await active.data.exportAll() }, null, 2);
+        return JSON.stringify({ exportedAt: new Date(clock.now()).toISOString(), app: 'FitPlate', workoutClipsOnThisPhone: countClips(), connectionsNote: 'Store connections (Swiggy, Blinkit) are not included in this file.', clipsNote: 'Workout clips are video files kept on the phone. They are not inside this export; save them from the phone before deleting your data.', data: await active.data.exportAll() }, null, 2);
       },
       deleteMyAccount: async () => {
+        await Promise.all([blinkitSignOut(), swiggyLogoutAll()]);
         if (!ready || !active || active.owner === GUEST_OWNER || !active.data.cloud || !active.remote) return false;
         await Promise.race([active.firstSync.catch(() => {}), new Promise((r) => setTimeout(r, FIRST_SYNC_WAIT_MS))]);
         await active.session.idle();
@@ -395,6 +399,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         return removed;
       },
       deleteMyData: async () => {
+        await Promise.all([blinkitSignOut(), swiggyLogoutAll()]);
         if (!ready || !active || active.owner === GUEST_OWNER || !active.data.cloud || !active.remote) return;
         // Let the start-up merge finish first, so it can't push documents back after the delete.
         // (Offline it may never finish; the delete below then fails on its own.)

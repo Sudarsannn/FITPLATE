@@ -49,7 +49,7 @@ Real orders stay off. To allow them later: add a text variable
 
 ## Limits
 
-- One Swiggy login for everyone holding the key, so keep the key private (it is
+- One Swiggy login per signed-in user (Firebase token required, FIREBASE_PROJECT_ID must be set), so keep the key private (it is
   only inside your APK).
 - The Cloudflare free plan gives each request 10 ms of processing time. Normal
   requests are well under that; if a very large menu ever fails with a

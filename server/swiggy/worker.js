@@ -25,6 +25,7 @@ import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js';
 import { CfWorkerJsonSchemaValidator } from '@modelcontextprotocol/sdk/validation/cfworker';
 
+import { hashId, verifyFirebaseToken } from '../ai/guard.js';
 import tools from '../lib/tools.cjs';
 
 const { ALLOWED, ORDER_TOOLS, adaptArgs, errorCode, parsePastedLogin, parseToolResult } = tools;
@@ -49,8 +50,8 @@ export function sameKey(provided, expected) {
 const randomHex = (n = 16) => [...crypto.getRandomValues(new Uint8Array(n))].map((x) => x.toString(16).padStart(2, '0')).join('');
 
 /** The Swiggy login for one server, read from and written back to KV. */
-export async function loadConnection(kv, id, redirectUri, extra = {}, base = SERVERS[id]) {
-  const key = `swiggy:${id}:auth`;
+export async function loadConnection(kv, sid, redirectUri, extra = {}, base = SERVERS[id]) {
+  const key = `swiggy:${sid}:auth`;
   const saved = (await kv.get(key, 'json')) || {};
   const auth = { clientInformation: saved.clientInformation, tokens: saved.tokens, codeVerifier: extra.codeVerifier, authUrl: undefined };
   const writes = [];
@@ -111,8 +112,8 @@ export async function loadConnection(kv, id, redirectUri, extra = {}, base = SER
   return { auth, provider, transport, open, flush: () => Promise.all(writes) };
 }
 
-async function toolSchemas(kv, id, client) {
-  const key = `swiggy:${id}:tools`;
+async function toolSchemas(kv, sid, client) {
+  const key = `swiggy:${sid}:tools`;
   const cached = await kv.get(key, 'json');
   if (cached) return new Map(Object.entries(cached));
   const listed = await client.listTools();
@@ -130,7 +131,7 @@ const close = async (c) => {
 };
 
 /** Handles /api/health and /api/swiggy/*. Returns null for any other path. */
-export async function handleSwiggy(request, env) {
+export async function handleSwiggy(request, env, fetchImpl = fetch) {
   const url = new URL(request.url);
   const kv = env.SWIGGY;
   const accessKey = env.FITPLATE_ACCESS_KEY || '';
@@ -154,15 +155,24 @@ export async function handleSwiggy(request, env) {
     return json({ ok: false, code: 'AUTH', message: 'Wrong or missing FitPlate access key.' }, 401);
   }
 
+  // Each signed-in user gets their own Swiggy login: everything is stored under a hash of their Firebase uid.
+  if (!env.FIREBASE_PROJECT_ID) {
+    return json({ ok: false, code: 'SERVER', message: 'The Swiggy server needs FIREBASE_PROJECT_ID set, so each person gets their own login.' }, 503);
+  }
+  const bearer = /^Bearer (.+)$/i.exec(request.headers.get('authorization') ?? '')?.[1];
+  const uid = await verifyFirebaseToken(bearer, env.FIREBASE_PROJECT_ID, fetchImpl);
+  if (!uid) return json({ ok: false, code: 'AUTH', message: 'Sign in to FitPlate with Google to connect Swiggy.' }, 401);
+  const sid = `${await hashId(uid)}:${id}`; // storage scope for this user and this Swiggy service
+
   try {
     if (action === 'status') {
-      const saved = await kv.get(`swiggy:${id}:auth`, 'json');
+      const saved = await kv.get(`swiggy:${sid}:auth`, 'json');
       return json({ connected: Boolean(saved && saved.tokens) });
     }
 
     if (action === 'auth-url') {
       const state = randomHex();
-      const conn = await loadConnection(kv, id, redirectUri, { state }, base(id));
+      const conn = await loadConnection(kv, sid, redirectUri, { state }, base(id));
       let client = null;
       try {
         client = await conn.open();
@@ -178,11 +188,11 @@ export async function handleSwiggy(request, env) {
         await conn.flush();
         return json({ ok: true, connected: true, authUrl: null });
       }
-      const pending = JSON.stringify({ codeVerifier: conn.auth.codeVerifier, at: Date.now() });
+      const pending = JSON.stringify({ codeVerifier: conn.auth.codeVerifier, at: Date.now(), sid });
       await Promise.all([
         conn.flush(),
         kv.put(`swiggy:pending:${state}`, pending, { expirationTtl: PENDING_TTL }),
-        kv.put(`swiggy:${id}:lastPending`, JSON.stringify({ state }), { expirationTtl: PENDING_TTL }),
+        kv.put(`swiggy:${sid}:lastPending`, JSON.stringify({ state }), { expirationTtl: PENDING_TTL }),
       ]);
       return json({ ok: true, connected: false, authUrl: conn.auth.authUrl });
     }
@@ -190,13 +200,13 @@ export async function handleSwiggy(request, env) {
     if (action === 'finish' && request.method === 'POST') {
       const body = await request.json().catch(() => ({}));
       const parsed = parsePastedLogin(body && body.text);
-      const state = parsed && (parsed.state || ((await kv.get(`swiggy:${id}:lastPending`, 'json')) || {}).state);
+      const state = parsed && (parsed.state || ((await kv.get(`swiggy:${sid}:lastPending`, 'json')) || {}).state);
       const pending = state ? await kv.get(`swiggy:pending:${state}`, 'json') : null;
-      if (!parsed || !pending) {
+      if (!parsed || !pending || (pending.sid && pending.sid !== sid)) {
         return json({ ok: false, code: 'OTHER', message: 'That doesn’t look like the Swiggy return address. Tap Connect again and paste the whole address.' }, 400);
       }
       await kv.delete(`swiggy:pending:${state}`);
-      const conn = await loadConnection(kv, id, redirectUri, { state, codeVerifier: pending.codeVerifier }, base(id));
+      const conn = await loadConnection(kv, sid, redirectUri, { state, codeVerifier: pending.codeVerifier }, base(id));
       try {
         await conn.transport().finishAuth(parsed.code);
       } catch (e) {
@@ -210,7 +220,7 @@ export async function handleSwiggy(request, env) {
     }
 
     if (action === 'logout' && request.method === 'POST') {
-      await Promise.all([kv.delete(`swiggy:${id}:auth`), kv.delete(`swiggy:${id}:tools`)]);
+      await Promise.all([kv.delete(`swiggy:${sid}:auth`), kv.delete(`swiggy:${sid}:tools`)]);
       return json({ ok: true });
     }
 
@@ -226,13 +236,13 @@ export async function handleSwiggy(request, env) {
           return json({ ok: false, code: 'NOT_LIVE', message: 'Real orders are switched off. Set CHECKOUT_LIVE=true on the Worker to place one.' }, 403);
         }
       }
-      const conn = await loadConnection(kv, id, redirectUri, {}, base(id));
+      const conn = await loadConnection(kv, sid, redirectUri, {}, base(id));
       if (!conn.auth.tokens) return json({ ok: false, code: 'AUTH', message: 'Connect Swiggy first.' }, 401);
       let client = null;
       const started = Date.now();
       try {
         client = await conn.open();
-        const schemas = await toolSchemas(kv, id, client);
+        const schemas = await toolSchemas(kv, sid, client);
         if (action === 'tools') return json({ ok: true, tools: Object.fromEntries(schemas) });
         const schema = schemas.get(tool);
         if (!schema) return json({ ok: false, code: 'UNSUPPORTED', message: `Swiggy's ${id} server has no tool called ${tool}.` }, 400);
@@ -246,7 +256,7 @@ export async function handleSwiggy(request, env) {
       } catch (e) {
         const code = errorCode(e);
         console.log(`[swiggy] ${id}.${tool ?? 'tools'} ${code} ${Date.now() - started}ms`);
-        if (code === 'AUTH') await kv.delete(`swiggy:${id}:auth`);
+        if (code === 'AUTH') await kv.delete(`swiggy:${sid}:auth`);
         const status = code === 'AUTH' ? 401 : code === 'RATE_LIMIT' ? 429 : code === 'SERVER' ? 502 : 400;
         return json({ ok: false, code, message: code === 'AUTH' ? 'Swiggy signed you out. Connect again.' : String(e.message || 'Swiggy request failed').slice(0, 200) }, status);
       } finally {

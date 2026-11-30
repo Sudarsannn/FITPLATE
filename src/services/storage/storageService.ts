@@ -59,6 +59,7 @@ export function createStorageService(kv: KeyValueStore) {
   async function exportAll(): Promise<Record<string, unknown>> {
     const out: Record<string, unknown> = {};
     for (const k of await appKeys()) {
+      if (k.startsWith(`${KEY_PREFIX}blinkit.`)) continue; // store logins are secrets, never part of an export
       const raw = await kv.getItem(k);
       if (raw !== null) out[k] = parse(raw) ?? raw;
     }
