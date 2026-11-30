@@ -13,7 +13,8 @@
  *   GET  /api/ai/status    is the key configured (no secrets returned)
  *
  * Secrets (Cloudflare dashboard, Settings, Variables and Secrets):
- *   GEMINI_API_KEY   required, free from https://aistudio.google.com/apikey
+ *   GROQ_API_KEY     recommended: fast hosted Llama (free key at https://console.groq.com/keys). Used first when set; optional GROQ_MODEL.
+ *   GEMINI_API_KEY   fallback (and Google Search grounding), free from https://aistudio.google.com/apikey. At least one of the two keys is required.
  *   GITHUB_TOKEN     optional, fine-grained token with Contents write on the repo
  *   TAVILY_API_KEY   optional, free web search (https://tavily.com); without it the AI falls back to Google Search grounding, then to its own knowledge
  * Required variable: FIREBASE_PROJECT_ID (the Firebase project id, public). Without it every POST route answers 503 and the AI feature stays off,
@@ -145,6 +146,84 @@ export async function callGemini({ env, fetchImpl, system, prompt, schema, searc
   }
   // The first failure is the real one: later models only fail because the first did.
   throw (first ?? last) ?? new AiError(502, 'upstream', 'The AI service is unavailable.');
+}
+
+// ------------------------------------------------------------------- Groq
+export const GROQ_URL = 'https://api.groq.com/openai/v1/chat/completions';
+export const GROQ_MODELS = 'llama-3.3-70b-versatile,llama-3.1-8b-instant';
+
+/** One Groq (hosted Llama) call: fast, free tier. JSON mode when a schema is given. Throws AiError. */
+export async function callGroq({ env, fetchImpl, system, prompt, schema, temperature = 0.4 }) {
+  const key = env.GROQ_API_KEY;
+  if (!key) throw new AiError(503, 'not-configured', 'The Groq key is not set up on the server yet.');
+  const models = [...new Set(String(env.GROQ_MODEL || GROQ_MODELS).split(',').map((m) => m.trim()).filter(Boolean))];
+  let first = null;
+  for (const model of models) {
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const messages = [
+        { role: 'system', content: system },
+        { role: 'user', content: schema ? `${prompt}\n\nReply with one JSON object only, matching this JSON schema:\n${JSON.stringify(schema)}` : prompt },
+      ];
+      const body = { model, messages, temperature, max_tokens: 8000, ...(schema ? { response_format: { type: 'json_object' } } : {}) };
+      let res;
+      try {
+        res = await fetchImpl(GROQ_URL, { method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${key}` }, body: JSON.stringify(body) });
+      } catch {
+        first = first ?? new AiError(502, 'network', 'Could not reach the AI service.');
+        continue;
+      }
+      if (res.status === 429) {
+        first = first ?? new AiError(429, 'quota', `The free AI allowance is used up for now (${model}). Try again later.`);
+        break; // next model has its own allowance
+      }
+      if (res.status >= 500) {
+        first = first ?? new AiError(503, 'overloaded', 'The AI service is busy. Try again in a minute.');
+        continue;
+      }
+      if (!res.ok) {
+        let why = '';
+        try {
+          why = String((await res.json())?.error?.message ?? '').replace(/\s+/g, ' ').slice(0, 200);
+        } catch {
+          /* no body */
+        }
+        first = first ?? new AiError(502, 'upstream', `The AI service answered ${res.status} for ${model}${why ? `: ${why}` : '.'}`);
+        break;
+      }
+      const data = await res.json();
+      const text = String(data?.choices?.[0]?.message?.content ?? '').trim();
+      if (!text) {
+        first = first ?? new AiError(502, 'empty', 'The AI returned nothing. Try again.');
+        continue;
+      }
+      return { text, sources: [], queries: [], model: `groq:${model}` };
+    }
+  }
+  throw first ?? new AiError(502, 'upstream', 'The AI service is unavailable.');
+}
+
+/**
+ * The AI call every route uses. Groq (fast hosted Llama) first when GROQ_API_KEY is set, Gemini as the fallback.
+ * Google Search grounding is Gemini-only, so a call that asks for it goes to Gemini first when that key exists.
+ */
+export async function callAi(args) {
+  const { env } = args;
+  const groq = Boolean(env.GROQ_API_KEY);
+  const gemini = Boolean(env.GEMINI_API_KEY);
+  if (!groq) return callGemini(args);
+  if (args.search && gemini) {
+    try {
+      return await callGemini(args);
+    } catch {
+      /* fall through to Groq without search */
+    }
+  }
+  try {
+    return await callGroq(args);
+  } catch (e) {
+    if (!gemini) throw e;
+    return callGemini({ ...args, search: false });
+  }
 }
 
 export class AiError extends Error {
@@ -346,7 +425,7 @@ function parseModelJson(text) {
 export async function plan(body, ctx) {
   const description = needText(body.description, 'The description');
   const catalog = (Array.isArray(body.catalog) ? body.catalog : []).slice(0, 300).map((d) => ({ id: clip(String(d.id), 80), name: clip(String(d.name), 80), cuisine: d.cuisine ? clip(String(d.cuisine), 60) : null, dietType: d.dietType ?? null, family: d.family ? clip(String(d.family), 40) : null }));
-  const r = await callGemini({ ...ctx, system: SYSTEM_BASE, prompt: planPrompt({ description, name: clip(body.name ?? '', 80), catalog, diet: clip(body.diet ?? '', 80) }), schema: PLAN_SCHEMA, temperature: 0.2 });
+  const r = await callAi({ ...ctx, system: SYSTEM_BASE, prompt: planPrompt({ description, name: clip(body.name ?? '', 80), catalog, diet: clip(body.diet ?? '', 80) }), schema: PLAN_SCHEMA, temperature: 0.2 });
   const out = parseModelJson(r.text);
   if (out.mode !== 'new' && out.baseDishId && !catalog.some((d) => d.id === out.baseDishId)) {
     out.baseDishId = null;
@@ -399,17 +478,17 @@ export async function research(body, ctx) {
   const queries = (Array.isArray(body.searchQueries) ? body.searchQueries : []).map((q) => clip(String(q), 120)).filter(Boolean);
   const web = await webSearch(ctx.env, ctx.fetchImpl, queries.length ? queries : [`${canonicalName} recipe`, `${canonicalName} nutrition per serving`]);
   if (web.length >= 2) {
-    const r = await callGemini({ ...ctx, system: SYSTEM_BASE, prompt: researchPrompt(args) + webBlock(web), search: false, temperature: 0.3 });
+    const r = await callAi({ ...ctx, system: SYSTEM_BASE, prompt: researchPrompt(args) + webBlock(web), search: false, temperature: 0.3 });
     return { notes: r.text, sources: web.map((w) => ({ title: w.title, url: w.url })), queries, model: r.model, grounded: true, via: 'web-search' };
   }
   try {
-    const r = await callGemini({ ...ctx, system: SYSTEM_BASE, prompt: researchPrompt(args), search: true, temperature: 0.3 });
+    const r = await callAi({ ...ctx, system: SYSTEM_BASE, prompt: researchPrompt(args), search: true, temperature: 0.3 });
     return { notes: r.text, sources: r.sources.slice(0, 20), queries: r.queries.slice(0, 8), model: r.model, grounded: true };
   } catch (e) {
     // Google Search grounding is not part of the free allowance for every key or model. The dish is still
     // written from the model's own knowledge, and marked as not yet checked online so research verifies it.
     if (!(e instanceof AiError) || !['quota', 'upstream', 'model'].includes(e.code)) throw e;
-    const r = await callGemini({ ...ctx, system: SYSTEM_BASE, prompt: `${researchPrompt(args)}\n\nYou cannot browse the web right now. Write the notes from what you reliably know, say clearly where you are unsure, and do not cite sources you cannot be certain exist.`, search: false, temperature: 0.3 });
+    const r = await callAi({ ...ctx, system: SYSTEM_BASE, prompt: `${researchPrompt(args)}\n\nYou cannot browse the web right now. Write the notes from what you reliably know, say clearly where you are unsure, and do not cite sources you cannot be certain exist.`, search: false, temperature: 0.3 });
     return { notes: r.text, sources: [], queries: [], model: r.model, grounded: false };
   }
 }
@@ -455,7 +534,7 @@ export async function compose(body, ctx) {
   let out = null;
   let model = '';
   for (let attempt = 0; attempt < 2; attempt++) {
-    const r = await callGemini({ ...ctx, system: SYSTEM_BASE, prompt: composePrompt({ canonicalName, description, notes, base, changes }) + extra, schema: COMPOSE_SCHEMA, temperature: attempt ? 0.5 : 0.2 });
+    const r = await callAi({ ...ctx, system: SYSTEM_BASE, prompt: composePrompt({ canonicalName, description, notes, base, changes }) + extra, schema: COMPOSE_SCHEMA, temperature: attempt ? 0.5 : 0.2 });
     model = r.model;
     out = tidyComposed(parseModelJson(r.text));
     const nSteps = Array.isArray(out?.steps) ? out.steps.length : 0;
@@ -610,7 +689,7 @@ export async function handleAi(request, env, fetchImpl = fetch) {
   const route = url.pathname.replace(/\/+$/, '');
   try {
     if (route === '/api/ai/status' && request.method === 'GET') {
-      const out = { ok: true, configured: Boolean(env.GEMINI_API_KEY), queue: Boolean(env.GITHUB_TOKEN), web: Boolean(env.TAVILY_API_KEY), model: env.GEMINI_MODEL || 'auto' };
+      const out = { ok: true, configured: Boolean(env.GEMINI_API_KEY || env.GROQ_API_KEY), provider: env.GROQ_API_KEY ? 'groq' : env.GEMINI_API_KEY ? 'gemini' : 'none', fallback: Boolean(env.GROQ_API_KEY && env.GEMINI_API_KEY), queue: Boolean(env.GITHUB_TOKEN), web: Boolean(env.TAVILY_API_KEY), model: env.GEMINI_MODEL || 'auto' };
       // ?check=1 asks Google which free models this key can use right now.
       if (url.searchParams.get('check') && env.GEMINI_API_KEY) out.available = env.GEMINI_MODEL ? [env.GEMINI_MODEL] : await discoverModels(env, fetchImpl);
       if (url.searchParams.get('test') && env.GEMINI_API_KEY) out.probe = await probe(env, fetchImpl);

@@ -1,6 +1,6 @@
-import { beforeAll, describe, expect, it } from '@jest/globals';
+import { beforeAll, jest, describe, expect, it } from '@jest/globals';
 
-import { callGemini, handleAi, slugify } from '../../../server/ai/handler';
+import { callAi, callGemini, handleAi, slugify } from '../../../server/ai/handler';
 import { __setKeysForTest } from '../../../server/ai/guard';
 
 // A signed-in caller: tests mint a Firebase-style ID token with a throwaway RSA key.
@@ -250,5 +250,25 @@ describe('AI server handler', () => {
       const pre = await handleAi(new Request('https://x.test/api/ai/compose', { method: 'OPTIONS', headers: { origin: 'https://evil.test' } }), { GEMINI_API_KEY: 'k' });
       expect(pre.status).toBe(403);
     });
+  });
+});
+
+describe('Groq first, Gemini fallback', () => {
+  const groqOk = () => ({ ok: true, status: 200, json: async () => ({ choices: [{ message: { content: '{"a":1}' } }] }) });
+  it('uses Groq when its key is set', async () => {
+    const fetchImpl = jest.fn(async () => groqOk() as any);
+    const r = await callAi({ env: { GROQ_API_KEY: 'g', GEMINI_API_KEY: 'k' }, fetchImpl, system: 's', prompt: 'p', schema: { type: 'object' }, search: false });
+    expect(r.text).toBe('{"a":1}');
+    expect(r.model).toMatch(/^groq:/);
+    expect((fetchImpl.mock.calls[0] as any[])[0]).toContain('api.groq.com');
+  });
+  it('falls back to Gemini when Groq fails', async () => {
+    const fetchImpl = jest.fn(async (url: string) => (url.includes('groq') ? ({ ok: false, status: 401, json: async () => ({}) } as any) : ({ ok: true, status: 200, json: async () => ({ candidates: [{ content: { parts: [{ text: 'gem' }] } }] }) } as any)));
+    const r = await callAi({ env: { GROQ_API_KEY: 'g', GEMINI_API_KEY: 'k', GEMINI_MODEL: 'm' }, fetchImpl: fetchImpl as any, system: 's', prompt: 'p', search: false });
+    expect(r.text).toBe('gem');
+  });
+  it('reports the Groq error when there is no Gemini key', async () => {
+    const fetchImpl = jest.fn(async () => ({ ok: false, status: 429, json: async () => ({}) } as any));
+    await expect(callAi({ env: { GROQ_API_KEY: 'g' }, fetchImpl: fetchImpl as any, system: 's', prompt: 'p', search: false })).rejects.toMatchObject({ code: 'quota' });
   });
 });

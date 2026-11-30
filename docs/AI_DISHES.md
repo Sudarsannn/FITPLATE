@@ -56,3 +56,15 @@ Only signed-in users: every request carries the Firebase ID token and the server
 - The wait screen has a Minimise button: the screen shrinks to a floating bar above the tab bar showing the dish, time so far and a rough time left. Tap it to expand, or to open the dish when it is ready. State lives in `src/services/ai/job.ts`, the bar is `src/components/AiJobBar.tsx`.
 - "Notify me when it's done" sends a local notification (or a browser one on the web) only if the app is in the background when the dish finishes. The request itself runs while the app is open or briefly backgrounded; a phone may pause it if the app is closed.
 - Vitamins and minerals for AI dishes are now worked out from the researched per-100 g data of matched ingredients (partial coverage is shown). Ingredients with no researched match are listed in the queue entry as `unmatchedIngredients`; ingredient research PATCH_05 adds up to 5 a run.
+
+
+## Groq first, Gemini as fallback (30 Nov 2026)
+
+The Worker now tries **Groq** (hosted Llama 3.3 70B, then 3.1 8B) first when `GROQ_API_KEY` is set, and falls back to Gemini if Groq errors or runs out. Web research that needs Google Search goes to Gemini first when its key exists. The Firebase token check, origin allowlist and daily caps are unchanged. `/api/ai/status` shows `provider` and `fallback`.
+
+Hand steps:
+1. Go to https://console.groq.com, sign in (Google works), open API Keys, Create API Key, copy it (starts `gsk_`). Free, no card.
+2. Cloudflare dashboard, Workers & Pages, `fitplate`, Settings, Variables and Secrets, Add: type **Secret**, name `GROQ_API_KEY`, paste the key. Keep `GEMINI_API_KEY` as the fallback.
+3. Redeploy the Worker (the same deploy you use for the other Worker changes, so the new handler code is live).
+4. Open `https://<your-address>/api/ai/status`: it should say `"provider":"groq","fallback":true`.
+Optional variable `GROQ_MODEL` (comma list) to pick other Groq models. No app rebuild: the app is unchanged.

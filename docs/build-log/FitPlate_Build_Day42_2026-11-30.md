@@ -33,3 +33,6 @@ Where it runs now: server/ai/handler.js calls Gemini flash models through the Cl
 3. Rebuild the APK/iOS once: new native modules (react-native-webview, expo-splash-screen, expo-camera, expo-image-picker) and the inline-requires setting.
 4. Decide the AI engine (section 3) and whether to supply real login footage.
 5. Check that the Swiggy second authorisation does not ask for a second OTP.
+
+## Addendum: Groq switch (30 Nov)
+AI now Groq first (GROQ_API_KEY), Gemini fallback; steps in docs/AI_DISHES.md. Worker redeploy only, no rebuild.
