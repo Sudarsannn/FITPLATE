@@ -15,7 +15,8 @@ export type VendorMode = 'sample' | 'live';
 export const liveAvailable = () => Boolean(FITPLATE_API_URL);
 
 /** The user's chosen mode, falling back to sample wherever live isn't possible. */
-export const vendorMode = (wantsLive: boolean | undefined): VendorMode => (wantsLive && liveAvailable() ? 'live' : 'sample');
+/** Live whenever the FitPlate server is set up, unless the person switched it off in Shopping & vendors. */
+export const vendorMode = (wantsLive: boolean | undefined): VendorMode => (wantsLive !== false && liveAvailable() ? 'live' : 'sample');
 
 
 /** Researched price per 100 g for a product query, so sample prices look like real ones. */

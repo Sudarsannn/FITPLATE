@@ -1,4 +1,4 @@
-import { Stack, usePathname, useRouter } from 'expo-router';
+import { Stack, useRouter, useSegments } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import Animated, { FadeIn } from 'react-native-reanimated';
@@ -18,11 +18,11 @@ import { colors } from '../theme';
 /** Signed out and not a guest: always show the login page. */
 function AuthGuard() {
   const { user, ready } = useStore();
-  const pathname = usePathname();
+  const segments = useSegments();
   const router = useRouter();
-  const back = shouldReturnToLogin(user, ready, pathname);
+  const back = shouldReturnToLogin(user, ready, segments);
   useEffect(() => {
-    if (back) router.replace('/');
+    if (back) router.replace('/welcome');
   }, [back, router]);
   return null;
 }
@@ -55,6 +55,7 @@ export default function RootLayout() {
           }}
         >
           <Stack.Screen name="index" options={{ animation: 'fade' }} />
+          <Stack.Screen name="welcome" options={{ animation: 'fade', gestureEnabled: false }} />
           <Stack.Screen name="onboarding" options={{ animation: 'fade' }} />
           <Stack.Screen name="survey" options={{ animation: 'ios_from_right' }} />
           <Stack.Screen name="(tabs)" options={{ animation: 'fade' }} />
@@ -94,5 +95,5 @@ export default function RootLayout() {
 
 /** expo-router shows this when any screen throws, instead of a blank page. */
 export function ErrorBoundary({ retry }: { error: Error; retry: () => Promise<void> }) {
-  return <ErrorScreen title="Something went wrong" body="This screen hit a problem. Your saved data is not affected. Try again, or go back to Today." retry={() => void retry()} />;
+  return <ErrorScreen title="Something went wrong" body="This screen hit a problem. Your saved data is not affected. Try again, or go back to Home." retry={() => void retry()} />;
 }

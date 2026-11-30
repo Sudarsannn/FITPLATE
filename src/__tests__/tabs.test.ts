@@ -4,14 +4,14 @@ import { ALL_TAB_ROUTES, dishLibraryHref, LEGACY_TABS, profileHref, SHELL_TABS, 
 
 describe('tab shell', () => {
   it('shows the five Day 2 tabs in order when the new shell is on', () => {
-    expect(visibleTabs(true).map((t) => t.label)).toEqual(['Today', 'Cook', 'Track', 'Move', 'Profile']);
+    expect(visibleTabs(true).map((t) => t.label)).toEqual(['Home', 'Cook', 'Track', 'Move', 'Profile']);
   });
 
   it('keeps the demo four tabs when the new shell is off', () => {
     expect(visibleTabs(false).map((t) => t.name)).toEqual(['index', 'discover', 'plan', 'progress']);
   });
 
-  it('keeps Today as the first tab in both shells, so the calorie ring stays the home screen', () => {
+  it('keeps Home as the first tab in both shells, so the calorie ring stays the home screen', () => {
     expect(SHELL_TABS[0].name).toBe('index');
     expect(LEGACY_TABS[0].name).toBe('index');
   });

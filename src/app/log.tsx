@@ -49,7 +49,7 @@ export default function Log() {
   const done = () => {
     success();
     if (router.canGoBack()) router.back();
-    else router.replace('/');
+    else router.replace('/(tabs)');
   };
 
   return (

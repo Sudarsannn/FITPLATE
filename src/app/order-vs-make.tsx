@@ -477,7 +477,7 @@ function Compare({ item, dishes, onBack, mode, ordersLive }: { item: MenuDish; d
           <Section title="Order placed">
             <Text style={k.body}>Enjoy your meal. Next time, {dish.name} at home would cost about ₹{cost?.inr ?? '—'}.</Text>
             {mode === 'live' ? <LeftoverButton dish={dish} source="ordered" /> : null}
-            <GradientButton title="Back to Today" onPress={() => router.replace('/(tabs)')} style={{ marginTop: 10 }} />
+            <GradientButton title="Back to Home" onPress={() => router.replace('/(tabs)')} style={{ marginTop: 10 }} />
           </Section>
         ) : null}
       </ScrollView>

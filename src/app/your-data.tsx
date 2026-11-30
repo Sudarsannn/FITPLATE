@@ -51,7 +51,7 @@ export default function YourData() {
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: colors.bg }}>
       <View style={styles.top}>
-        <PressableScale onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))} style={styles.back} accessibilityLabel="Back">
+        <PressableScale onPress={() => (router.canGoBack() ? router.back() : router.replace('/welcome'))} style={styles.back} accessibilityLabel="Back">
           <Ionicons name="chevron-back" size={22} color={colors.text} />
         </PressableScale>
         <Text style={[type.h2, { color: colors.text }]} accessibilityRole="header">

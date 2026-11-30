@@ -15,7 +15,7 @@ export type TabDef = {
 // The demo's four tabs. They stay as files so old links keep working even
 // after the new shell takes over the tab bar.
 export const LEGACY_TABS: readonly TabDef[] = [
-  { name: 'index', label: 'Today', icon: 'flame', iconOutline: 'flame-outline' },
+  { name: 'index', label: 'Home', icon: 'home', iconOutline: 'home-outline' },
   { name: 'discover', label: 'Discover', icon: 'compass', iconOutline: 'compass-outline' },
   { name: 'plan', label: 'Plan', icon: 'calendar', iconOutline: 'calendar-outline' },
   { name: 'progress', label: 'Progress', icon: 'stats-chart', iconOutline: 'stats-chart-outline' },
@@ -24,7 +24,7 @@ export const LEGACY_TABS: readonly TabDef[] = [
 // Day 2 shell. The Profile tab's file is `me` because `/profile` is already
 // the stack screen opened from the Today avatar, and two routes cannot share a URL.
 export const SHELL_TABS: readonly TabDef[] = [
-  { name: 'index', label: 'Today', icon: 'flame', iconOutline: 'flame-outline' },
+  { name: 'index', label: 'Home', icon: 'home', iconOutline: 'home-outline' },
   { name: 'cook', label: 'Cook', icon: 'restaurant', iconOutline: 'restaurant-outline' },
   { name: 'track', label: 'Track', icon: 'stats-chart', iconOutline: 'stats-chart-outline' },
   { name: 'move', label: 'Move', icon: 'barbell', iconOutline: 'barbell-outline' },

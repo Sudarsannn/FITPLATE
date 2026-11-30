@@ -118,7 +118,7 @@ function errorCode(err) {
   const msg = String((err && err.message) || err || '');
   const status = err && (err.code || err.status);
   if (status === 401 || /401|unauthori[sz]ed|invalid[_ ]token/i.test(msg)) return 'AUTH';
-  if (status === 429 || /429|rate.?limit|too many/i.test(msg)) return 'RATE_LIMIT';
+  if (status === 429 || /429|rate.?limit|too many|slow down|throttl|try again (later|in)/i.test(msg)) return 'RATE_LIMIT';
   if ((typeof status === 'number' && status >= 500) || /\b5\d\d\b/.test(msg)) return 'SERVER';
   return 'OTHER';
 }

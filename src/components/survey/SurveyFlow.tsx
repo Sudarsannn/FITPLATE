@@ -237,7 +237,7 @@ export function SurveyFlow({ mode, start = 'name' }: { mode: 'onboarding' | 'edi
       <View>
         <Text style={styles.q}>Connect your grocery apps</Text>
         <Text style={styles.hint}>Optional. Connect once and FitPlate can read your past orders to know what is in your kitchen, and fill a basket for you. Pick how often it syncs.</Text>
-        <ConnectionsPanel />
+        <ConnectionsPanel showZepto={false} />
       </View>
     ),
     name: (

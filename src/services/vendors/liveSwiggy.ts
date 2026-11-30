@@ -19,7 +19,25 @@ const keyHeader = (): Record<string, string> => (FITPLATE_API_KEY ? { 'X-FitPlat
 /** True when the server is hosted off this computer, so login is by pasting the return address. */
 export const hostedLogin = (): boolean => Boolean(FITPLATE_API_KEY);
 
-export async function callSwiggy(server: Server, tool: string, args: Record<string, unknown> = {}, base = FITPLATE_API_URL, fetcher: typeof fetch = fetch): Promise<unknown> {
+const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+
+/** Swiggy limits how fast one login may call it. Calls go one at a time, at least this far apart. */
+const MIN_GAP_MS = 400;
+/** After "slow down", wait and try again this many times before telling the person. */
+const RETRY_WAITS_MS = [1500, 3500, 7000];
+/** Read-only answers that rarely change are reused for a short while instead of asking Swiggy again. */
+const CACHE_MS: Record<string, number> = { get_addresses: 60_000, get_payment_options: 20_000 };
+const cache = new Map<string, { at: number; data: unknown }>();
+const inflight = new Map<string, Promise<unknown>>();
+let lastCallAt = 0;
+let queue: Promise<unknown> = Promise.resolve();
+
+/** Forget remembered answers (after a login change or a new address). */
+export function clearSwiggyCache(): void {
+  cache.clear();
+}
+
+async function callOnce(server: Server, tool: string, args: Record<string, unknown>, base: string | null, fetcher: typeof fetch): Promise<unknown> {
   if (!base) throw new VendorError('OFFLINE', 'The FitPlate server is not set up on this device.');
   let res: Response;
   try {
@@ -40,6 +58,41 @@ export async function callSwiggy(server: Server, tool: string, args: Record<stri
   if (res.ok && body.ok) return body.data;
   const code: VendorErrorCode = body.code ?? (res.status === 401 ? 'AUTH' : res.status === 429 ? 'RATE_LIMIT' : res.status >= 500 ? 'SERVER' : 'OTHER');
   throw new VendorError(code, body.message ?? `Swiggy ${tool} failed (${res.status}).`);
+}
+
+export async function callSwiggy(server: Server, tool: string, args: Record<string, unknown> = {}, base = FITPLATE_API_URL, fetcher: typeof fetch = fetch): Promise<unknown> {
+  const key = `${server}:${tool}:${JSON.stringify(args)}`;
+  const ttl = CACHE_MS[tool];
+  const hit = ttl ? cache.get(key) : undefined;
+  if (hit && Date.now() - hit.at < ttl) return hit.data;
+  const running = inflight.get(key);
+  if (running) return running; // the same call already on its way: share it
+
+  const job = queue.then(async () => {
+    for (let attempt = 0; ; attempt++) {
+      const wait = lastCallAt + MIN_GAP_MS - Date.now();
+      if (wait > 0) await sleep(wait);
+      lastCallAt = Date.now();
+      try {
+        const data = await callOnce(server, tool, args, base, fetcher);
+        if (ttl) cache.set(key, { at: Date.now(), data });
+        return data;
+      } catch (e) {
+        if (e instanceof VendorError && e.code === 'RATE_LIMIT' && attempt < RETRY_WAITS_MS.length) {
+          await sleep(RETRY_WAITS_MS[attempt]);
+          continue;
+        }
+        throw e;
+      }
+    }
+  });
+  queue = job.catch(() => undefined);
+  inflight.set(key, job);
+  try {
+    return await job;
+  } finally {
+    inflight.delete(key);
+  }
 }
 
 async function status(server: Server, base = FITPLATE_API_URL): Promise<{ connected: boolean }> {
@@ -107,10 +160,12 @@ export function createLiveInstamart(): InstamartApi {
     status: () => status('im'),
     connectUrl: (returnTo) => connectUrl('im', returnTo),
     disconnect: async () => {
+      clearSwiggyCache();
       if (FITPLATE_API_URL) await fetch(`${FITPLATE_API_URL}/api/swiggy/im/logout`, { method: 'POST', headers: keyHeader() }).catch(() => {});
     },
     getAddresses: async () => N.toAddresses(await call('get_addresses')),
     createAddress: async (text) => {
+      clearSwiggyCache();
       const a = N.toAddress((await call('create_address', { address: text })) as unknown) ?? N.toAddresses(await call('get_addresses')).slice(-1)[0];
       if (!a) throw new VendorError('OTHER', 'Swiggy didn’t accept that address.');
       return a;

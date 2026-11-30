@@ -1,4 +1,4 @@
-import { describe, expect, it } from '@jest/globals';
+import { describe, expect, it, jest } from '@jest/globals';
 
 // eslint-disable-next-line @typescript-eslint/no-require-imports
 const tools = require('../../../server/lib/tools.cjs');
@@ -80,5 +80,25 @@ describe('Swiggy sign-in return address', () => {
     expect(isLoginReturn('http://localhost:8787/callback?error=access_denied')).toBe(true);
     expect(isLoginReturn('https://www.swiggy.com/login')).toBe(false);
     expect(isLoginReturn('http://localhost:8787/other')).toBe(false);
+  });
+});
+
+describe('callSwiggy slows down and retries when Swiggy says slow down', () => {
+  it('retries after a rate limit and then succeeds', async () => {
+    jest.useFakeTimers();
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const { callSwiggy } = require('../../services/vendors/liveSwiggy');
+    let calls = 0;
+    const fetcher = (async () => {
+      calls++;
+      return calls === 1
+        ? { ok: false, status: 429, json: async () => ({ ok: false, code: 'RATE_LIMIT', message: 'slow down' }) }
+        : { ok: true, status: 200, json: async () => ({ ok: true, data: { done: true } }) };
+    }) as unknown as typeof fetch;
+    const p = callSwiggy('im', 'get_cart', { n: 1 }, 'http://x', fetcher);
+    await jest.advanceTimersByTimeAsync(10_000);
+    await expect(p).resolves.toEqual({ done: true });
+    expect(calls).toBe(2);
+    jest.useRealTimers();
   });
 });

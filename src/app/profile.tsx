@@ -8,6 +8,7 @@ import { ConfirmDeleteData } from '../components/ConfirmDeleteData';
 import { PAGE_TITLE, SURVEY_PAGES } from '../components/survey/SurveyFlow';
 import { surveySummary } from '../components/survey/surveySummary';
 import { FadeIn, Glass, GradientButton, PressableScale, TopGlow } from '../components/ui';
+import { setFlash } from '../lib/flash';
 import { useStore } from '../lib/store';
 import { useTargets } from '../lib/useTargets';
 import { syncStatusLine } from '../services/userSession';
@@ -178,7 +179,7 @@ export function ProfileScreen({ asTab = false }: { asTab?: boolean }) {
             variant="glass"
             onPress={async () => {
               await signOut();
-              router.replace('/');
+              router.replace('/welcome');
             }}
           />
           {canDelete ? (
@@ -216,7 +217,8 @@ export function ProfileScreen({ asTab = false }: { asTab?: boolean }) {
         onCancel={() => setConfirmDelete(false)}
         onDone={() => {
           setConfirmDelete(false);
-          router.replace('/');
+          setFlash('Your data is deleted');
+          router.replace('/welcome');
         }}
       />
       <ConfirmDeleteData
@@ -228,7 +230,8 @@ export function ProfileScreen({ asTab = false }: { asTab?: boolean }) {
         onCancel={() => setConfirmAccount(false)}
         onDone={() => {
           setConfirmAccount(false);
-          router.replace('/');
+          setFlash('Your account is deleted successfully');
+          router.replace('/welcome');
         }}
       />
     </SafeAreaView>

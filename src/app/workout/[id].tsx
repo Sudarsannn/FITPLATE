@@ -177,7 +177,7 @@ function Player({ e, target, routine }: { e: Exercise; target: number | null; ro
             )
           ) : null}
           <View style={styles.links}>
-            <LinkPill icon="home" label="Today" onPress={() => router.replace('/(tabs)')} />
+            <LinkPill icon="home" label="Home" onPress={() => router.replace('/(tabs)')} />
             <LinkPill icon="barbell" label="More workouts" onPress={() => router.replace('/move')} />
             <LinkPill icon="restaurant" label="Cook something" onPress={() => router.replace('/cook')} />
           </View>

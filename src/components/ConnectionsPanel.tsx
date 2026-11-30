@@ -19,7 +19,7 @@ const input = { color: colors.text, borderWidth: 1, borderColor: colors.border, 
  * Store connections and past-order sync, one panel for setup and Profile. Swiggy Instamart signs in inside the app
  * (phone and OTP on Swiggy's own page, caught by the app); Blinkit is phone and OTP right here; Zepto has no way in.
  */
-export function ConnectionsPanel() {
+export function ConnectionsPanel({ showZepto = true }: { showZepto?: boolean }) {
   const { settings, updateSettings } = useStore();
   const { mode, im, liveAvailable } = useVendors();
   const [imOn, setImOn] = useState<boolean | null>(null);
@@ -62,8 +62,13 @@ export function ConnectionsPanel() {
       {swiggy.error ? <Notice tone="warn">{swiggy.error}</Notice> : null}
 
       <Section title="Swiggy (Instamart and Food)">
-        {mode === 'sample' ? (
-          <Text style={k.muted}>{liveAvailable ? 'Turn on “Use real Swiggy” under Profile, Shopping and vendors first.' : 'Live Swiggy needs the FitPlate server, which is not set up on this device yet. You are seeing sample data.'}</Text>
+        {mode === 'sample' && liveAvailable ? (
+          <>
+            <Text style={k.muted}>Swiggy is switched off in the app.</Text>
+            <GradientButton title="Turn on and connect" onPress={() => updateSettings({ featureToggles: { ...settings.featureToggles, swiggyLive: true } })} style={{ marginTop: 10 }} />
+          </>
+        ) : mode === 'sample' ? (
+          <Text style={k.muted}>{liveAvailable ? 'Swiggy is switched off. Turn it back on here.' : 'Live Swiggy needs the FitPlate server, which is not set up on this device yet. You are seeing sample data.'}</Text>
         ) : imOn ? (
           <>
             <Text style={k.body}>Connected. FitPlate can fill your Instamart basket and read your past orders. It never pays for you.</Text>
@@ -98,6 +103,7 @@ export function ConnectionsPanel() {
         )}
       </Section>
 
+      {showZepto ? (
       <Section title="Zepto">
         <Text style={k.muted}>Zepto has no way for an app to connect, so FitPlate cannot read your Zepto orders. Item links to Zepto still work from your shopping list. Tell us if you would like it later and we will add it when Zepto allows.</Text>
         <GradientButton
@@ -111,6 +117,7 @@ export function ConnectionsPanel() {
           style={{ marginTop: 10 }}
         />
       </Section>
+      ) : null}
 
       <Section title="Sync past orders into your ingredients">
         <Text style={k.muted}>Reads your Instamart and Blinkit orders and adds what you bought to what you have.</Text>

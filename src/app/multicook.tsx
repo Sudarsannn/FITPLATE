@@ -91,7 +91,7 @@ export default function MultiCook() {
           </View>
           <Text style={[type.h1, { color: colors.text, textAlign: 'center', marginTop: 8 }]}>{dishes.length} dishes, one go!</Text>
           <Text style={[k.muted, { textAlign: 'center', marginTop: 6 }]}>{dishes.map((x) => x.name).join(' · ')} are in My Meals now.</Text>
-          <GradientButton title="Back to Today" onPress={() => router.replace('/(tabs)')} style={{ marginTop: 22 }} />
+          <GradientButton title="Back to Home" onPress={() => router.replace('/(tabs)')} style={{ marginTop: 22 }} />
           <GradientButton title="See My Meals" variant="glass" onPress={() => router.replace({ pathname: '/track', params: { view: 'meals' } })} style={{ marginTop: 10 }} />
         </ScrollView>
       </SafeAreaView>

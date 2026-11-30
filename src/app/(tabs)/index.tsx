@@ -112,7 +112,6 @@ export default function Today() {
                 <Text style={[type.h1, { color: colors.text }]}>{profile.name || 'there'}</Text>
               </View>
               <View style={{ flexDirection: 'row', gap: 10, alignItems: 'center' }}>
-                <SyncButton busy={orderSync.syncing} onPress={() => void orderSync.sync()} />
                 <StreakButton />
                 <PressableScale onPress={() => router.push(profileHref())} style={styles.avatar} accessibilityLabel="Open your profile">
                   {user?.photo ? (
@@ -125,7 +124,6 @@ export default function Today() {
             </View>
           </FadeIn>
 
-          {orderSync.message ? <Text style={[type.small, { color: colors.muted, marginTop: 8 }]}>{orderSync.message}</Text> : null}
           <FadeIn i={1}>
             <Glass style={{ marginTop: 18 }}>
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 18 }}>
@@ -156,7 +154,42 @@ export default function Today() {
                   <Ionicons name="chevron-forward" size={15} color={colors.muted} />
                 </PressableScale>
               ) : null}
-              <View style={styles.divider} />
+            </Glass>
+            <Glass style={{ marginTop: 12 }}>
+              <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+                <PressableScale onPress={() => router.push('/water')} accessibilityLabel="Open the water tracker" scaleTo={0.98}>
+                  <Text style={[type.h2, { color: colors.text }]}>Water</Text>
+                  <Text style={[type.small, { color: colors.muted }]}>
+                    {today.water} {health.waterCaution && water.source === 'general' ? 'glasses' : `of ${water.glasses} glasses`} · tap for history
+                  </Text>
+                </PressableScale>
+                <View style={{ flexDirection: 'row', gap: 8 }}>
+                  <PressableScale onPress={() => s.addWater(-1)} style={styles.round} accessibilityLabel="Remove a glass of water">
+                    <Ionicons name="remove" size={18} color={colors.text} />
+                  </PressableScale>
+                  <PressableScale onPress={() => s.addWater(1)} style={[styles.round, { backgroundColor: colors.blue }]} accessibilityLabel="Add a glass of water">
+                    <Ionicons name="add" size={18} color="#04202b" />
+                  </PressableScale>
+                </View>
+              </View>
+              <View style={styles.glasses}>
+                {Array.from({ length: water.glasses }).map((_, i) => (
+                  <PressableScale
+                    key={i}
+                    accessibilityLabel={`Set water to ${i + 1} glasses`}
+                    haptic={false}
+                    onPress={() => {
+                      select();
+                      s.addWater(i + 1 - today.water);
+                    }}
+                    scaleTo={0.85}
+                  >
+                    <Ionicons name={i < today.water ? 'water' : 'water-outline'} size={26} color={i < today.water ? colors.blue : colors.faint} />
+                  </PressableScale>
+                ))}
+              </View>
+            </Glass>
+            <Glass style={{ marginTop: 12 }}>
               <MicroSummary today={today} sex={sex} profile={profile} />
             </Glass>
           </FadeIn>
@@ -180,6 +213,16 @@ export default function Today() {
                 <Ionicons name="chevron-forward" size={18} color={colors.muted} />
               </PressableScale>
             </View>
+          </FadeIn>
+
+          <FadeIn i={2}>
+            <LeftoversCard />
+            <GroceriesCard />
+            <ProfileGapsCard />
+            <ReminderSync />
+            <DeskBreakCard />
+            <LateNightCard />
+            <TodayStatusCard />
           </FadeIn>
 
           <FadeIn i={2}>
@@ -219,48 +262,7 @@ export default function Today() {
           </FadeIn>
 
           <FadeIn i={4}>
-            <LeftoversCard />
-            <GroceriesCard />
             <RecommendCard />
-            <TodayStatusCard />
-            <ProfileGapsCard />
-            <ReminderSync />
-            <DeskBreakCard />
-            <LateNightCard />
-            <Glass style={{ marginTop: 14 }}>
-              <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
-                <PressableScale onPress={() => router.push('/water')} accessibilityLabel="Open the water tracker" scaleTo={0.98}>
-                  <Text style={[type.h2, { color: colors.text }]}>Water</Text>
-                  <Text style={[type.small, { color: colors.muted }]}>
-                    {today.water} {health.waterCaution && water.source === 'general' ? 'glasses' : `of ${water.glasses} glasses`} · tap for history
-                  </Text>
-                </PressableScale>
-                <View style={{ flexDirection: 'row', gap: 8 }}>
-                  <PressableScale onPress={() => s.addWater(-1)} style={styles.round} accessibilityLabel="Remove a glass of water">
-                    <Ionicons name="remove" size={18} color={colors.text} />
-                  </PressableScale>
-                  <PressableScale onPress={() => s.addWater(1)} style={[styles.round, { backgroundColor: colors.blue }]} accessibilityLabel="Add a glass of water">
-                    <Ionicons name="add" size={18} color="#04202b" />
-                  </PressableScale>
-                </View>
-              </View>
-              <View style={styles.glasses}>
-                {Array.from({ length: water.glasses }).map((_, i) => (
-                  <PressableScale
-                    key={i}
-                    accessibilityLabel={`Set water to ${i + 1} glasses`}
-                    haptic={false}
-                    onPress={() => {
-                      select();
-                      s.addWater(i + 1 - today.water);
-                    }}
-                    scaleTo={0.85}
-                  >
-                    <Ionicons name={i < today.water ? 'water' : 'water-outline'} size={26} color={i < today.water ? colors.blue : colors.faint} />
-                  </PressableScale>
-                ))}
-              </View>
-            </Glass>
           </FadeIn>
 
           <FadeIn i={5}>
@@ -302,6 +304,16 @@ export default function Today() {
                 ))}
               </Glass>
             )}
+          </FadeIn>
+
+          <FadeIn i={8}>
+            <Glass style={{ marginTop: 14, flexDirection: 'row', alignItems: 'center', gap: 14 }}>
+              <SyncButton busy={orderSync.syncing} onPress={() => void orderSync.sync()} label="Refresh your inventory" />
+              <View style={{ flex: 1 }}>
+                <Text style={{ color: colors.text, fontWeight: '800' }}>Refresh your inventory</Text>
+                <Text style={[type.small, { color: colors.muted }]}>{orderSync.message ?? 'Reads your latest Swiggy and Blinkit orders and adds what you bought.'}</Text>
+              </View>
+            </Glass>
           </FadeIn>
         </Animated.ScrollView>
       </SafeAreaView>

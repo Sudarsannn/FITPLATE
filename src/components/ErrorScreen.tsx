@@ -15,7 +15,7 @@ export function ErrorScreen({ title, body, retry }: { title: string; body: strin
         <Text style={[type.body, { color: colors.muted }]}>{body}</Text>
         <View style={{ gap: 10, marginTop: 12 }}>
           {retry ? <GradientButton title="Try again" onPress={retry} /> : null}
-          <GradientButton title="Go to Today" variant={retry ? 'glass' : 'primary'} onPress={() => router.replace('/')} />
+          <GradientButton title="Go to Home" variant={retry ? 'glass' : 'primary'} onPress={() => router.replace('/(tabs)')} />
         </View>
       </View>
     </SafeAreaView>
