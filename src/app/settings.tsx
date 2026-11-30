@@ -36,6 +36,11 @@ export default function Settings() {
     <SafeAreaView style={{ flex: 1, backgroundColor: colors.bg }}>
       <ScreenTop title="Settings" fallback="/profile" />
       <ScrollView contentContainerStyle={{ padding: 18, paddingBottom: 60, gap: 14 }} showsVerticalScrollIndicator={false}>
+        <Block title="Store connections" i={0}>
+          <Text style={body}>Connect Swiggy (Instamart and Food) or Blinkit once, switch order sync on or off, and disconnect. You can also do this the first time in setup.</Text>
+          <Link title="Open store connections" sub="Swiggy, Blinkit and syncing past orders" onPress={() => router.push('/connections')} />
+        </Block>
+
         <Block title="Units" i={0}>
           <Text style={body}>Metric: kilograms, centimetres, millilitres, kilocalories and rupees.</Text>
           <Text style={small}>Other units may come later. Nothing to set for now.</Text>

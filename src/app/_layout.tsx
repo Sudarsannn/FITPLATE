@@ -10,6 +10,7 @@ import { useServerResearch } from '../lib/researchLoader';
 import { loadAiDishes } from '../services/ai/store';
 import { syncSharedDishes } from '../services/ai/shared';
 import { AiJobBar } from '../components/AiJobBar';
+import { OrderEtaBar } from '../components/OrderEtaBar';
 import { ErrorScreen } from '../components/ErrorScreen';
 import { StoreProvider, useStore } from '../lib/store';
 import { shouldReturnToLogin } from '../services/authGuard';
@@ -80,14 +81,18 @@ export default function RootLayout() {
           <Stack.Screen name="multicook" options={{ animation: 'ios_from_right' }} />
           <Stack.Screen name="create-dish" options={{ animation: 'slide_from_bottom' }} />
           <Stack.Screen name="analyse" options={{ animation: 'ios_from_right' }} />
+          <Stack.Screen name="profile-edit" options={{ animation: 'ios_from_right' }} />
+          <Stack.Screen name="account" options={{ animation: 'ios_from_right' }} />
           <Stack.Screen name="profile-section" options={{ animation: 'ios_from_right' }} />
           <Stack.Screen name="connections" options={{ animation: 'ios_from_right' }} />
+          <Stack.Screen name="cook-summary" options={{ animation: 'ios_from_right' }} />
           <Stack.Screen name="cart-flow" options={{ animation: 'ios_from_right' }} />
           <Stack.Screen name="vendors" options={{ animation: 'ios_from_right' }} />
           <Stack.Screen name="photo-credits" options={{ animation: 'ios_from_right' }} />
           <Stack.Screen name="log" options={{ presentation: 'formSheet', sheetAllowedDetents: [0.75, 1], sheetGrabberVisible: true, sheetCornerRadius: 28, contentStyle: { backgroundColor: colors.bgElevated } }} />
         </Stack>
         <AiJobBar />
+        <OrderEtaBar />
       </StoreProvider>
     </GestureHandlerRootView>
   );

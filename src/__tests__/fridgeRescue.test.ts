@@ -1,7 +1,8 @@
 import { describe, expect, it } from '@jest/globals';
 
-import { fridgeRescue } from '../services/fridgeRescue';
+import { fridgeRescue , reuseDishes } from '../services/fridgeRescue';
 import type { Dish } from '../models/research';
+
 
 const ing = (id: string, name = id) => ({ ingredientId: id, name, quantity: 1, unit: 'g', householdMeasure: null });
 const dish = (id: string, names: string[], o: Partial<Dish> = {}): Dish => ({ id, name: id, ingredients: names.map((n) => ing(n)), ...o }) as unknown as Dish;
@@ -59,8 +60,6 @@ describe('fridge rescue missing cost (idea 15a)', () => {
     expect(fridgeRescue([a], have('onion', 'tomato'), { category })[0].missingCost).toBeNull();
   });
 });
-
-import { reuseDishes } from '../services/fridgeRescue';
 describe('reuseDishes (idea 16k)', () => {
   it('ranks dishes by shared main ingredients and skips the leftover itself', () => {
     const left = dish('dal', ['dal', 'onion', 'tomato', 'salt']);

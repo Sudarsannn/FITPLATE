@@ -1,6 +1,7 @@
 import { describe, expect, it } from '@jest/globals';
 
-import { GLASS_ML, glassesToMl, inQuietHours, litres, PRESETS, waterHistory, waterReminderTimes, waterStreak, WORKDAYS } from '../services/water';
+import { GLASS_ML, glassesToMl, inQuietHours, litres, PRESETS, waterHistory, waterReminderTimes, waterStreak, WORKDAYS , overhydration, recordWater } from '../services/water';
+
 
 const days = (o: Record<string, number>) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, { water: v }]));
 
@@ -47,8 +48,6 @@ describe('reminders', () => {
     expect(WORKDAYS).toEqual([2, 3, 4, 5, 6]);
   });
 });
-
-import { overhydration, recordWater } from '../services/water';
 describe('overhydration guard (Topic 35)', () => {
   const now = 10_000_000;
   it('warns softly above 750 ml in an hour, strongly at 1000 ml', () => {

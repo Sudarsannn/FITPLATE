@@ -1,6 +1,7 @@
 import { describe, expect, it } from '@jest/globals';
 
-import { moveFit, userConcerns } from '../services/moveSafety';
+import { moveFit, userConcerns , userConcerns as concernsOf } from '../services/moveSafety';
+
 
 const e = (cc: { condition: string; status: 'ok' | 'modify' | 'avoid' | 'ask_doctor'; change?: string }[]) => ({ conditionCautions: cc.map((c) => ({ change: 'x', source: 's', ...c })) });
 
@@ -21,8 +22,6 @@ describe('moveSafety', () => {
     expect(moveFit(e([]), []).fit).toBe('ok');
   });
 });
-
-import { userConcerns as concernsOf } from '../services/moveSafety';
 describe('more condition profiles reach the move checks', () => {
   it('maps heart, thyroid, PCOS and bone density to the fitness research conditions', () => {
     const r = concernsOf({ limits: [], healthIssues: ['heart-disease-after-cardiac-event', 'hypothyroidism', 'osteoporosis-low-bone-density', 'pcos'] } as never);

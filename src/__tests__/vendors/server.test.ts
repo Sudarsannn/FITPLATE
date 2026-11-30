@@ -1,5 +1,7 @@
 import { describe, expect, it, jest } from '@jest/globals';
 
+import { isLoginReturn } from '../../services/vendors/liveSwiggy';
+
 // eslint-disable-next-line @typescript-eslint/no-require-imports
 const tools = require('../../../server/lib/tools.cjs');
 
@@ -72,8 +74,6 @@ describe('adaptArgs for real Swiggy schemas (1.1)', () => {
     expect(adaptArgs({ addressId: 42 as never, items: [] }, schema).args.selectedAddressId).toBe('42');
   });
 });
-
-import { isLoginReturn } from '../../services/vendors/liveSwiggy';
 describe('Swiggy sign-in return address', () => {
   it('is caught when it is the localhost callback with a code', () => {
     expect(isLoginReturn('http://localhost:8787/callback?code=abc&state=x')).toBe(true);

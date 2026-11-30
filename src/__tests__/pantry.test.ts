@@ -1,7 +1,8 @@
 import { describe, expect, it } from '@jest/globals';
 
 import type { ShoppingItem } from '../models/prefs';
-import { addBought, coverage, onlyMissing, setAmount } from '../services/pantry';
+import { addBought, coverage, onlyMissing, setAmount , deductForCook } from '../services/pantry';
+
 
 const item = (key: string, quantity: number | null, unit: string | null): ShoppingItem => ({ key, ingredientId: key, name: key, quantity, unit, dishIds: [], included: true, checked: false, variant: null });
 
@@ -32,8 +33,6 @@ describe('pantry', () => {
     expect(out[2].included).toBe(true);
   });
 });
-
-import { deductForCook } from '../services/pantry';
 describe('deductForCook (idea 16l)', () => {
   const line = (id: string, q: number | null, unit: string | null) => ({ ingredientId: id, name: id, quantity: q, unit });
   const have = { onion: { name: 'onion', ingredientId: 'onion', quantity: 500, unit: 'g', updatedAt: 0 }, milk: { name: 'milk', ingredientId: 'milk', quantity: 100, unit: 'ml', updatedAt: 0 } };

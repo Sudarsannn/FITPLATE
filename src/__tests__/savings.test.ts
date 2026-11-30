@@ -1,7 +1,8 @@
 import { describe, expect, it } from '@jest/globals';
 
-import { mealSaving, savingsSummary } from '../services/savings';
+import { mealSaving, savingsSummary , goalProgress } from '../services/savings';
 import type { DayLog, MealLog } from '../lib/store';
+
 
 const meal = (o: Partial<MealLog>): MealLog => ({ name: 'x', emoji: '', kcal: 400, protein: 10, fibre: 3, cooked: true, at: 0, how: 'cooked', ...o });
 const day = (...meals: MealLog[]): DayLog => ({ meals, exercise: [], water: 0 });
@@ -47,8 +48,6 @@ describe('savings', () => {
     expect(mealSaving(meal({ how: undefined, cooked: true, costInr: 10, orderInr: 60 }), undefined).moneyInr).toBe(50);
   });
 });
-
-import { goalProgress } from '../services/savings';
 describe('goalProgress (idea 16m)', () => {
   it('works out the fraction and what is left', () => {
     expect(goalProgress(250, 1000)).toEqual({ fraction: 0.25, leftInr: 750 });

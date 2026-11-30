@@ -1,5 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
-import type { ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import Animated, { FadeInRight, FadeOutLeft } from 'react-native-reanimated';
 
@@ -10,10 +10,14 @@ import { PressableScale } from './ui';
  * One step of a guided flow, on its own screen. Remount it with a new `key` per step and it slides in from
  * the right while the old one fades out to the left. Dots show how far along you are.
  */
-export function FlowStep({ index, total, title, subtitle, onBack, children }: { index: number; total: number; title: string; subtitle?: string; onBack?: () => void; children: ReactNode }) {
+export function FlowStep({ index, total, title, subtitle, onBack, scrollKey, children }: { index: number; total: number; title: string; subtitle?: string; onBack?: () => void; /** Change this to jump back to the top (for example when the card inside changes). */ scrollKey?: string | number; children: ReactNode }) {
+  const ref = useRef<ScrollView>(null);
+  useEffect(() => {
+    ref.current?.scrollTo({ y: 0, animated: false });
+  }, [scrollKey]);
   return (
     <Animated.View entering={FadeInRight.duration(320)} exiting={FadeOutLeft.duration(200)} style={{ flex: 1 }}>
-      <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 60 }} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
+      <ScrollView ref={ref} contentContainerStyle={{ padding: 20, paddingBottom: 60 }} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 14 }}>
           {onBack ? (
             <Pressable onPress={onBack} hitSlop={10} accessibilityRole="button" accessibilityLabel="Back">

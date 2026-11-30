@@ -25,6 +25,7 @@ import { SyncButton } from '../../components/SyncButton';
 import { TodayStatusCard } from '../../components/TodayStatusCard';
 import { useOrderSync } from '../../lib/useOrderSync';
 import { StreakButton } from '../../components/StreakButton';
+import { useAccountPhoto } from '../../lib/accountPhoto';
 import { addDays, dayKey, dayTotals, FIBRE_TARGET, recommend, useStore } from '../../lib/store';
 import { useTargets } from '../../lib/useTargets';
 import { isEnabled } from '../../config/featureFlags';
@@ -81,6 +82,7 @@ function MiniStat({ icon, color, label, value }: { icon: keyof typeof Ionicons.g
 
 export default function Today() {
   const s = useStore();
+  const accountPhoto = useAccountPhoto();
   const { profile, today, moneySaved, user, sex } = s;
   const { goal, water, health } = useTargets();
   const orderSync = useOrderSync();
@@ -114,8 +116,8 @@ export default function Today() {
               <View style={{ flexDirection: 'row', gap: 10, alignItems: 'center' }}>
                 <StreakButton />
                 <PressableScale onPress={() => router.push(profileHref())} style={styles.avatar} accessibilityLabel="Open your profile">
-                  {user?.photo ? (
-                    <Image source={{ uri: user.photo }} referrerPolicy="no-referrer" style={styles.avatarImg} />
+                  {(accountPhoto ?? user?.photo) ? (
+                    <Image source={{ uri: (accountPhoto ?? user?.photo) as string }} referrerPolicy="no-referrer" style={styles.avatarImg} />
                   ) : (
                     <Text style={styles.avatarText}>{(profile.name || 'F')[0].toUpperCase()}</Text>
                   )}
@@ -204,10 +206,10 @@ export default function Today() {
                 </View>
                 <Ionicons name="chevron-forward" size={18} color={colors.muted} />
               </PressableScale>
-              <PressableScale onPress={() => router.push('/cart-flow')} scaleTo={0.98} style={[styles.panel, { backgroundColor: 'rgba(255,138,61,0.10)', borderColor: 'rgba(255,138,61,0.30)' }]} accessibilityLabel="Make your Swiggy cart at home">
+              <PressableScale onPress={() => router.push('/analyse')} scaleTo={0.98} style={[styles.panel, { backgroundColor: 'rgba(255,138,61,0.10)', borderColor: 'rgba(255,138,61,0.30)' }]} accessibilityLabel="Analyse my Swiggy Checkout">
                 <IconBadge name="cart-outline" color={colors.warm} size={44} />
                 <View style={{ flex: 1 }}>
-                  <Text style={styles.panelTitle}>Make your Swiggy cart at home</Text>
+                  <Text style={styles.panelTitle}>Analyse my Swiggy Checkout</Text>
                   <Text style={styles.panelSub}>See what you can cook instead of order, and what it saves.</Text>
                 </View>
                 <Ionicons name="chevron-forward" size={18} color={colors.muted} />

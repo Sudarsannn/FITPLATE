@@ -25,14 +25,13 @@ import { researchConditions } from '../../data/research';
 import { IconBadge, type IconName } from '../Icon';
 import { select, success } from '../../lib/haptics';
 import { GOALS, useStore, type Goal, type Level } from '../../lib/store';
-import type { Survey } from '../../models/survey';
+import type { Survey , MainGoal } from '../../models/survey';
 import type { ActivityLevel, DietType, Sex } from '../../models/user';
 import { QUICK_PAGES } from '../../services/onboardingFlow';
 import { showBeginnerTips } from '../../services/kitchen';
 import { answerCustomGoal, primaryGoal } from '../../services/goals';
 import { ConnectionsPanel } from '../ConnectionsPanel';
 import { Personalising } from './Personalising';
-import type { MainGoal } from '../../models/survey';
 import { colors, radius, type } from '../../theme';
 import { Bar, GradientButton, PressableScale, VideoBackground } from '../ui';
 

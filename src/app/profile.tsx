@@ -5,12 +5,10 @@ import { Alert, Image, Pressable, ScrollView, StyleSheet, Text, View } from 'rea
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { ConfirmDeleteData } from '../components/ConfirmDeleteData';
-import { PAGE_TITLE, SURVEY_PAGES } from '../components/survey/SurveyFlow';
-import { surveySummary } from '../components/survey/surveySummary';
 import { FadeIn, Glass, GradientButton, PressableScale, TopGlow } from '../components/ui';
+import { useAccountPhoto } from '../lib/accountPhoto';
 import { setFlash } from '../lib/flash';
 import { useStore } from '../lib/store';
-import { useTargets } from '../lib/useTargets';
 import { syncStatusLine } from '../services/userSession';
 import { IconBadge } from '../components/Icon';
 import { colors, type } from '../theme';
@@ -18,11 +16,12 @@ import { colors, type } from '../theme';
 // `asTab` is set by the Profile tab of the new shell: no back button, and room
 // at the bottom for the floating tab bar.
 export function ProfileScreen({ asTab = false }: { asTab?: boolean }) {
-  const { profile, sex, body, equipmentOwned, signOut, deleteMyData, deleteMyAccount, resetDemo, user, favourites, cloud, syncError } = useStore();
+  const { profile, signOut, deleteMyData, deleteMyAccount, resetDemo, user, favourites, cloud, syncError } = useStore();
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [confirmAccount, setConfirmAccount] = useState(false);
-  const { goal: targets } = useTargets();
   const canDelete = Boolean(user && !user.guest && cloud);
+  const photo = useAccountPhoto();
+  const shownPhoto = photo ?? user?.photo ?? null;
   return (
     <SafeAreaView edges={asTab ? ['top'] : undefined} style={{ flex: 1, backgroundColor: colors.bg }}>
       <TopGlow color={colors.violet} />
@@ -40,13 +39,18 @@ export function ProfileScreen({ asTab = false }: { asTab?: boolean }) {
       <ScrollView contentContainerStyle={{ padding: 18, paddingBottom: asTab ? 150 : 60 }}>
         <FadeIn i={0}>
           <View style={{ alignItems: 'center', marginBottom: 18 }}>
-            <View style={styles.avatar}>
-              {user?.photo ? (
-                <Image source={{ uri: user.photo }} referrerPolicy="no-referrer" style={{ width: 78, height: 78, borderRadius: 39 }} />
-              ) : (
-                <Text style={{ color: colors.text, fontSize: 34, fontWeight: '900' }}>{(profile.name || 'F')[0].toUpperCase()}</Text>
-              )}
-            </View>
+            <PressableScale onPress={() => router.push('/account')} accessibilityLabel="Edit your name, photo and contact details">
+              <View style={styles.avatar}>
+                {shownPhoto ? (
+                  <Image source={{ uri: shownPhoto }} referrerPolicy="no-referrer" style={{ width: 78, height: 78, borderRadius: 39 }} />
+                ) : (
+                  <Text style={{ color: colors.text, fontSize: 34, fontWeight: '900' }}>{(profile.name || 'F')[0].toUpperCase()}</Text>
+                )}
+              </View>
+              <View style={{ position: 'absolute', right: -2, bottom: -2, width: 28, height: 28, borderRadius: 14, backgroundColor: colors.accent, alignItems: 'center', justifyContent: 'center' }}>
+                <Ionicons name="pencil" size={14} color="#06210F" />
+              </View>
+            </PressableScale>
             <Text style={[type.h1, { color: colors.text, marginTop: 10 }]}>{profile.name || 'Guest'}</Text>
             <Text style={{ color: colors.muted }}>
               {user?.guest ? 'Demo mode · not signed in' : user?.email ? `Signed in with Google · ${user.email}` : 'Signed in with Google'}
@@ -58,54 +62,17 @@ export function ProfileScreen({ asTab = false }: { asTab?: boolean }) {
         </FadeIn>
 
         <FadeIn i={1}>
-          <Glass>
-            <Text style={styles.label}>Edit your profile</Text>
-            <Text style={[type.small, { color: colors.muted, marginBottom: 6 }]}>
-              Target {targets.kcal} kcal and {targets.protein} g protein a day. Tap any line to change it.
-            </Text>
-            {SURVEY_PAGES.filter((pg) => pg !== 'name').map((pg) => (
-              <PressableScale key={pg} onPress={() => router.push({ pathname: '/survey', params: { page: pg } })} style={styles.answer} scaleTo={0.98} accessibilityLabel={`Edit ${PAGE_TITLE[pg]}`}>
-                <View style={{ flex: 1, minWidth: 0 }}>
-                  <Text style={styles.answerTitle}>{PAGE_TITLE[pg]}</Text>
-                  <Text style={styles.answerSub} numberOfLines={1}>
-                    {surveySummary(pg, profile, { ...body, sex }, equipmentOwned)}
-                  </Text>
-                </View>
-                <Ionicons name="chevron-forward" size={18} color={colors.muted} />
-              </PressableScale>
-            ))}
-          </Glass>
-        </FadeIn>
-
-        <FadeIn i={2}>
-          <Glass style={{ marginTop: 14 }}>
-            <Text style={styles.label}>More to edit</Text>
-            {(
-              [
-                ['targets', 'Targets and health limits', `${targets.kcal} kcal · ${targets.protein} g protein`, 'speedometer-outline'],
-                ['cooking', 'Cooking and reminders', 'Tips, desk breaks, prep nudges', 'flame-outline'],
-              ] as const
-            ).map(([sec, title, sub, icon]) => (
-              <PressableScale key={sec} onPress={() => router.push({ pathname: '/profile-section', params: { section: sec } })} style={styles.answer} scaleTo={0.98} accessibilityLabel={`Edit ${title}`}>
-                <IconBadge name={icon} color={colors.accent} size={36} />
-                <View style={{ flex: 1, minWidth: 0 }}>
-                  <Text style={styles.answerTitle}>{title}</Text>
-                  <Text style={styles.answerSub} numberOfLines={1}>{sub}</Text>
-                </View>
-                <Ionicons name="chevron-forward" size={18} color={colors.muted} />
-              </PressableScale>
-            ))}
-            <PressableScale onPress={() => router.push('/connections')} style={styles.answer} scaleTo={0.98} accessibilityLabel="Store connections">
-              <IconBadge name="link-outline" color={colors.warm} size={36} />
-              <View style={{ flex: 1, minWidth: 0 }}>
-                <Text style={styles.answerTitle}>Store connections</Text>
-                <Text style={styles.answerSub} numberOfLines={1}>Swiggy Instamart, Blinkit, Zepto and order sync</Text>
+          <PressableScale onPress={() => router.push('/profile-edit')} accessibilityLabel="Profile: edit your goals, diet, body, health and targets" scaleTo={0.98}>
+            <Glass style={styles.linkRow}>
+              <IconBadge name="person-outline" color={colors.accent} size={42} />
+              <View style={{ flex: 1 }}>
+                <Text style={{ color: colors.text, fontWeight: '800' }}>Profile</Text>
+                <Text style={[type.small, { color: colors.muted }]}>Goals, diet, body, health, targets and cooking</Text>
               </View>
               <Ionicons name="chevron-forward" size={18} color={colors.muted} />
-            </PressableScale>
-          </Glass>
+            </Glass>
+          </PressableScale>
         </FadeIn>
-
 
         <FadeIn i={3}>
           <Glass style={{ marginTop: 14 }}>
@@ -124,16 +91,6 @@ export function ProfileScreen({ asTab = false }: { asTab?: boolean }) {
               <View style={{ flex: 1 }}>
                 <Text style={{ color: colors.text, fontWeight: '800' }}>Shopping lists</Text>
                 <Text style={[type.small, { color: colors.muted }]}>Pick brands and packs, buy online or at the shop</Text>
-              </View>
-              <Ionicons name="chevron-forward" size={18} color={colors.muted} />
-            </Glass>
-          </PressableScale>
-          <PressableScale onPress={() => router.push('/vendors')} accessibilityLabel="Shopping and vendors: Swiggy connection" style={{ marginTop: 14 }}>
-            <Glass style={styles.linkRow}>
-              <IconBadge name="storefront-outline" color={colors.warm} size={42} />
-              <View style={{ flex: 1 }}>
-                <Text style={{ color: colors.text, fontWeight: '800' }}>Shopping &amp; vendors</Text>
-                <Text style={[type.small, { color: colors.muted }]}>Swiggy Instamart and Food, sample or live</Text>
               </View>
               <Ionicons name="chevron-forward" size={18} color={colors.muted} />
             </Glass>

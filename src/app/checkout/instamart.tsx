@@ -7,6 +7,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { BillRows, k, Loading, Notice, Radio, SampleBanner, ScreenTop, Section } from '../../components/vendors/kit';
 import { GradientButton, PressableScale } from '../../components/ui';
 import { success } from '../../lib/haptics';
+import { addActiveOrder } from '../../lib/activeOrders';
 import { useStore } from '../../lib/store';
 import { useVendors } from '../../lib/useVendors';
 import { pickProduct } from '../../services/vendors/basket';
@@ -39,7 +40,7 @@ const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
  * UPI or cash → back in FitPlate: payment check, confirm, tracking.
  */
 export default function InstamartCheckout() {
-  const { list: listId } = useLocalSearchParams<{ list: string }>();
+  const { list: listId, cook: cookFlow, dishes: cookDishes, servings: cookServings } = useLocalSearchParams<{ list: string; cook?: string; dishes?: string; servings?: string }>();
   const store = useStore();
   const { mode, im, ordersLive, server } = useVendors();
   const list = store.shoppingLists.find((l) => l.id === listId);
@@ -153,8 +154,11 @@ export default function InstamartCheckout() {
 
   const finish = (orderId: string) => {
     success();
+    addActiveOrder({ id: `im-${orderId}`, vendor: 'Swiggy Instamart', label: 'Your ingredients', placedAt: Date.now(), etaMin: null, live: false, orderId, service: 'im' });
     if (list) store.saveShoppingList({ ...list, status: 'ordered', boughtVia: 'instamart', orderedAt: Date.now(), items: list.items.map((i) => ({ ...i, checked: i.included })) }, list.id);
-    router.replace({ pathname: '/checkout/track', params: { order: orderId, list: listId ?? '', mode } });
+    // From the checkout analysis the person goes straight on to the cooking plan; the order keeps its ETA chip.
+    if (cookFlow === '1' && cookDishes) router.replace({ pathname: '/cook-summary', params: { dishes: cookDishes, servings: cookServings ?? '', missing: '', via: 'instamart' } });
+    else router.replace({ pathname: '/checkout/track', params: { order: orderId, list: listId ?? '', mode } });
   };
 
   // After the UPI app: check the payment a few times (never in a tight loop), then confirm.
