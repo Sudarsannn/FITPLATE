@@ -29,6 +29,7 @@ import { BALANCE_LABEL } from '../../services/dishDetail';
 import { headlineOrderPrice } from '../../services/dishLibrary';
 import { dishCost } from '../../services/vendors';
 import { colors, radius, type } from '../../theme';
+import { useScrollTop } from '../../lib/useScrollTop';
 
 /**
  * Guided micro-steps for a research dish, reached from "Continue" after
@@ -43,6 +44,7 @@ export default function StepsScreen() {
   const { logResearchCook, profile, settings, updateSettings } = useStore();
   const tips = showBeginnerTips(profile.level, settings.featureToggles);
   const [i, setI] = useState(-1); // -1 = ingredients overview
+  const scrollRef = useScrollTop(i);
   const [done, setDone] = useState(false);
   const [have, setHave] = useState<Record<string, boolean>>({});
   const [track, setTrack] = useState<'yes' | 'unsure' | null>(null);
@@ -125,7 +127,7 @@ export default function StepsScreen() {
           <Text style={{ color: readAloud ? colors.accent : colors.muted, fontWeight: '800', fontSize: 13 }}>{readAloud ? 'Reading aloud' : 'Read aloud'}</Text>
         </Pressable>
       ) : null}
-      <ScrollView contentContainerStyle={{ padding: 18, paddingBottom: 140 }}>
+      <ScrollView ref={scrollRef} contentContainerStyle={{ padding: 18, paddingBottom: 140 }}>
         {i === -1 ? (
           <>
             <View style={s.overview}>

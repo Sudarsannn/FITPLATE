@@ -17,6 +17,7 @@ import { openExternal } from '../../services/vendors/openApp';
 import { useSwiggyConnect } from '../../lib/useSwiggyConnect';
 import { VendorError, type Address, type Cart, type Coupon, type InstamartApi, type PaymentMethod, type VendorProduct } from '../../services/vendors/types';
 import { colors, radius, type } from '../../theme';
+import { useScrollTop } from '../../lib/useScrollTop';
 
 type Phase = 'checking' | 'connect' | 'address' | 'building' | 'confirm' | 'placing' | 'paying' | 'error';
 
@@ -60,6 +61,7 @@ export default function InstamartCheckout() {
   const [order, setOrder] = useState<{ orderId: string; paymentUrl: string | null; toPay: number | null } | null>(null);
   const [fakeUpi, setFakeUpi] = useState(false);
   const busy = useRef(false);
+  const scrollRef = useScrollTop(phase);
 
   const fail = (e: unknown) => {
     setError(describe(e));
@@ -250,7 +252,7 @@ export default function InstamartCheckout() {
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: colors.bg }}>
       <ScreenTop title="Swiggy Instamart" subtitle={list.title} fallback="/cook" />
-      <ScrollView contentContainerStyle={{ padding: 18, paddingBottom: 160 }}>
+      <ScrollView ref={scrollRef} contentContainerStyle={{ padding: 18, paddingBottom: 160 }}>
         {mode === 'sample' ? <SampleBanner /> : null}
         {error ? <Notice tone="bad">{error}</Notice> : null}
 

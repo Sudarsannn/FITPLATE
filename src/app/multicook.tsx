@@ -20,6 +20,7 @@ import { dishCost } from '../services/vendors';
 import { openExternal } from '../services/vendors/openApp';
 import { colors, radius, type } from '../theme';
 import { StepTimer, TimersBar } from './steps/[id]';
+import { useScrollTop } from '../lib/useScrollTop';
 
 const PALETTE = [colors.accent, colors.warm, colors.blue, colors.violet, colors.warn, '#F472B6'];
 const KIND_LABEL: Record<Plan['kind'], string> = { hands: 'Your hands', 'burner-hands': 'Burner + you', 'burner-passive': 'Burner, then free', wait: 'Just wait' };
@@ -195,6 +196,7 @@ export default function MultiCook() {
 const clock = (sec: number) => `${Math.floor(sec / 60)}:${String(Math.round(sec % 60)).padStart(2, '0')}`;
 
 function CookStage({ plan, i, setI, colorOf, tips, dishes, finish, readAloud, setReadAloud }: { plan: Plan[]; i: number; setI: (n: number) => void; colorOf: (id: string) => string; tips: boolean; dishes: Dish[]; finish: () => void; readAloud: boolean; setReadAloud: (v: boolean) => void }) {
+  const scrollRef = useScrollTop(i);
   useKeepAwake();
   const p = plan[i];
   const full = dishes.find((x) => x.id === p.dishId)?.steps[p.stepIndex];
@@ -208,7 +210,7 @@ function CookStage({ plan, i, setI, colorOf, tips, dishes, finish, readAloud, se
       <View style={{ paddingHorizontal: 18 }}>
         <Bar progress={(i + 1) / plan.length} />
       </View>
-      <ScrollView contentContainerStyle={{ padding: 18, paddingBottom: 150 }}>
+      <ScrollView ref={scrollRef} contentContainerStyle={{ padding: 18, paddingBottom: 150 }}>
         <View style={[s.chip, { borderColor: colorOf(p.dishId) }]}>
           <View style={[s.dot, { backgroundColor: colorOf(p.dishId) }]} />
           <Text style={{ color: colors.text, fontWeight: '900' }}>{p.dishName}</Text>

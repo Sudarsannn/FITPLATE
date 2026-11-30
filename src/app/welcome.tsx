@@ -17,7 +17,8 @@ import GoogleSignInButton from '../components/GoogleSignInButton';
 import { GuestCopyPrompt } from '../components/GuestCopyPrompt';
 import { Toast } from '../components/Toast';
 import { setFlash, useFlash } from '../lib/flash';
-import { GradientButton, VideoBackground } from '../components/ui';
+import { LoginBackdrop } from '../components/LoginBackdrop';
+import { GradientButton } from '../components/ui';
 import { googleClientIdsFromEnv, googleSignInAvailable } from '../config/googleAuth';
 import { firebaseConfigured } from '../lib/firebase';
 import { useStore } from '../lib/store';
@@ -66,8 +67,7 @@ export default function Welcome() {
 
   return (
     <View style={styles.root}>
-      {/* Swap assets/videos/login.mp4 for real cooking footage; keep it short, muted and loopable. */}
-      <VideoBackground source={require('../../assets/videos/login.mp4')} dim={0.15} />
+      <LoginBackdrop />
       <SafeAreaView style={styles.content}>
         <Animated.View entering={FadeIn.duration(900)}>
           <View style={styles.badge}>

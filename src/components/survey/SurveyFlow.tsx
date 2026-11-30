@@ -34,6 +34,7 @@ import { ConnectionsPanel } from '../ConnectionsPanel';
 import { Personalising } from './Personalising';
 import { colors, radius, type } from '../../theme';
 import { Bar, GradientButton, PressableScale, VideoBackground } from '../ui';
+import { useScrollTop } from '../../lib/useScrollTop';
 
 export const SURVEY_PAGES = ['name', 'goals', 'health', 'body', 'diet', 'food', 'kitchen', 'training'] as const;
 export type SurveyPage = (typeof SURVEY_PAGES)[number] | 'welcome' | 'special' | 'connect';
@@ -185,6 +186,7 @@ export function SurveyFlow({ mode, start = 'name' }: { mode: 'onboarding' | 'edi
   const set = (patch: Partial<Draft>) => setD((x) => ({ ...x, ...patch }));
   const setS = (patch: Partial<Survey>) => setD((x) => ({ ...x, survey: { ...x.survey, ...patch } }));
   const page = pages[step];
+  const scrollRef = useScrollTop(step);
   const last = step === pages.length - 1;
 
   const save = (finish: boolean) => {
@@ -472,7 +474,7 @@ export function SurveyFlow({ mode, start = 'name' }: { mode: 'onboarding' | 'edi
             <Bar progress={(step + 1) / pages.length} color={colors.accent} height={6} />
           </View>
         </View>
-        <ScrollView contentContainerStyle={{ padding: 22, paddingTop: 8, paddingBottom: 40 }} keyboardShouldPersistTaps="handled">
+        <ScrollView ref={scrollRef} contentContainerStyle={{ padding: 22, paddingTop: 8, paddingBottom: 40 }} keyboardShouldPersistTaps="handled">
           <Animated.View key={page} entering={FadeInRight.duration(340)} exiting={FadeOutLeft.duration(200)}>
             {screens[page]}
           </Animated.View>
