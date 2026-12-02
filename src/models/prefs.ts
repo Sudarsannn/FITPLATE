@@ -45,6 +45,8 @@ export type UserSettings = {
   /** A hot or humid day the person marked on the Water screen. Only counts on that date (hydration Topic 31). */
   /** Recent water adds (last 2 hours only), for the overhydration guard (Topic 35). */
   waterRecent?: { t: number; ml: number }[];
+  /** "Not now" on the Finish your profile card: hidden until this day (YYYY-MM-DD, local). */
+  profileGapsSnoozeUntil?: string;
   heatDay?: { date: string; band: 'warm' | 'hot' | 'very' };
   /** Past grocery orders read from Blinkit (28 Nov 2026), newest first, last 90 days. Items and prices only, no address or payment. */
   groceryOrders?: GroceryOrder[];

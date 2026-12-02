@@ -1,7 +1,9 @@
 import { router } from 'expo-router';
+import { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { useStore } from '../lib/store';
+import { snoozeKey } from '../services/snooze';
 import { profileGaps } from '../services/onboardingFlow';
 import { colors, radius, type } from '../theme';
 import { IconBadge } from './Icon';
@@ -9,8 +11,10 @@ import { Glass, PressableScale } from './ui';
 
 /** Today: what is still unanswered in the profile, each a tap away. Disappears once everything is answered or chosen "none". */
 export function ProfileGapsCard() {
-  const { profile, body, equipmentOwned } = useStore();
+  const { profile, body, equipmentOwned, settings, updateSettings } = useStore();
+  const [today] = useState(() => snoozeKey(0));
   if (!profile.onboarded) return null;
+  if (settings.profileGapsSnoozeUntil && settings.profileGapsSnoozeUntil > today) return null;
   const gaps = profileGaps({ survey: profile.survey, body, equipmentOwned });
   if (gaps.length === 0) return null;
   return (
@@ -31,6 +35,9 @@ export function ProfileGapsCard() {
           <Text style={{ color: colors.accent, fontWeight: '800' }}>Add</Text>
         </PressableScale>
       ))}
+      <PressableScale onPress={() => updateSettings({ profileGapsSnoozeUntil: snoozeKey(7) })} accessibilityLabel="Hide this for a week" style={{ alignSelf: 'flex-start', marginTop: 10, paddingVertical: 6 }} scaleTo={0.97}>
+        <Text style={{ color: colors.muted, fontWeight: '700', fontSize: 13 }}>Not now (hide for a week)</Text>
+      </PressableScale>
     </Glass>
   );
 }
