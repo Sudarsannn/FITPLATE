@@ -473,7 +473,12 @@
     "Swiggy, unnamed outlet menu 345934 (Veg Kuruma ₹195; not used): https://www.swiggy.com/menu/345934",
     "Zomato, Veg Kurma in Mumbai (cost-for-two only): https://www.zomato.com/mumbai/restaurants/dish-veg-kurma",
     "Context outside Mumbai: Swiggy Swayamprava, Balasore https://www.swiggy.com/city/balasore/swayamprava-hotel-and-restaurant-balasore-rest495793 ; Sri Laxmi Nivas, Kalaburagi https://www.swiggy.com/city/kalaburagi/sri-laxmi-nivas-restuarant-kusnoor-road-mominpura-rest366945 ; PS4 Veg Restaurant, Chennai https://www.swiggy.com/city/chennai/ps4-veg-restaurant-perambur-sri-srinivasa--porur-rest183687 ; Thulam Foods https://www.thulamfoods.com/products/parotta-veg-kurma-2-pcs/956287000019859002",
-    "Free Press Journal, delivery-app price complaints in Mumbai: https://www.freepressjournal.in/mumbai/mumbai-consumers-raise-alarm-over-price-exploitation-by-food-delivery-apps-zomato-and-swiggy"
+    "Free Press Journal, delivery-app price complaints in Mumbai: https://www.freepressjournal.in/mumbai/mumbai-consumers-raise-alarm-over-price-exploitation-by-food-delivery-apps-zomato-and-swiggy",
+    "Swiggy, Govindas Veg Treat, Borivali West (Veg Kurma ₹260; Navaratan Kurma ₹280; Mix Veg ₹250): https://www.swiggy.com/city/mumbai/govindas-veg-treat-maxus-mall-borivali-west-rest368333",
+    "Swiggy, Sri Krishna, Grant Road (Vegetable Kurma South Style ₹365): https://www.swiggy.com/city/mumbai/sri-krishna-grant-road-rest106788 ; https://www.swiggy.com/menu/106788",
+    "Swiggy, Navaratna Veg Restaurant, Vashi (Veg Kurma / Navaratna Kurma ₹385, Shahi Kurma ₹434; premium, excluded): https://www.swiggy.com/restaurants/navaratna-veg-restaurant-vashi-mumbai-286146 ; https://www.swiggy.com/menu/286146",
+    "Swiggy, Radha Krishna, Andheri West (Navratna Kurma (sweet) ₹310; different dish, not used): https://swiggy.com/restaurants/radha-krishna-near-station-andheri-west-mumbai-313634",
+    "Context outside Mumbai (dated, 2026-10-25): Swiggy Swayamprava, Balasore https://www.swiggy.com/city/balasore/swayamprava-hotel-and-restaurant-balasore-rest495793 ; Sri Laxmi Nivas, Kalaburagi https://www.swiggy.com/city/kalaburagi/sri-laxmi-nivas-restuarant-kusnoor-road-mominpura-rest366945 ; PS4 Veg Restaurant, Chennai https://www.swiggy.com/city/chennai/ps4-veg-restaurant-perambur-sri-srinivasa--porur-rest183687"
   ],
   "allergens": [
     "peanut",
@@ -589,10 +594,14 @@
     {
       "date": "2026-10-25",
       "file": "FitPlate_Dishes_2026-10-25.md"
+    },
+    {
+      "date": "2026-12-03",
+      "file": "FitPlate_Dishes_2026-12-03.md"
     }
   ],
   "mergeMethod": {
-    "nutritionPerServing": "stable (single)",
+    "nutritionPerServing": "stable (mean-2)",
     "ingredients": "newest",
     "steps": "newest",
     "healthiness": "newest",
@@ -601,6 +610,7 @@
     "tags": "tag engine (tags.ts) on the merged dish"
   },
   "mergeNotes": [
-    "2026-10-25: research declares peanut not detected from ingredient names; added"
+    "2026-10-25: research declares peanut not detected from ingredient names; added",
+    "2026-12-03: research declares peanut not detected from ingredient names; added"
   ]
 }

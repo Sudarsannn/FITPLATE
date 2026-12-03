@@ -487,7 +487,29 @@
     "Swiggy, New Kathiyawadi Dhaba, Mira Road (Paneer tawa pulao ₹280; variant, not used): https://www.swiggy.com/city/mumbai/new-kathiyawadi-dhaba-mira-road-rest1050595",
     "Swiggy, Swad Veg Treats (unconfirmed ₹280; not used): https://www.swiggy.com/city/mumbai/swad-veg-treats-1-rest48193",
     "Zomato, Veg. Tawa Pulao in Mumbai (cost-for-one only; not used): https://www.zomato.com/mumbai/restaurants/dish-veg-tawa-pulao?category=13&dish_id=2379877&no-bar=1",
-    "Context outside Mumbai: Swiggy, Mumbai Pav Co, Bengaluru https://www.swiggy.com/city/bangalore/mumbai-pav-co-central-bangalore-rest1253273 ; Swiggy, Falahaar, Pune https://www.swiggy.com/city/pune/falahaar-thergaon-rest298077"
+    "Context outside Mumbai: Swiggy, Mumbai Pav Co, Bengaluru https://www.swiggy.com/city/bangalore/mumbai-pav-co-central-bangalore-rest1253273 ; Swiggy, Falahaar, Pune https://www.swiggy.com/city/pune/falahaar-thergaon-rest298077",
+    "Swiggy, Maharashtra Pav Bhaji, Andheri West (Tawa Pulao ₹80): https://www.swiggy.com/restaurants/maharashtra-pav-bhaji-barfiwala-road-andheri-west-mumbai-541846",
+    "Swiggy, Sadguru Pure Veg, Goregaon West (Tawa Pulao ₹320, serves 2): https://www.swiggy.com/restaurants/sadguru-pure-veg-jog-gor-west-goregaon-west-mumbai-149861",
+    "Swiggy, 1881: The Heritage Bistro, Borivali West (₹215): https://www.swiggy.com/restaurants/1881-the-heritage-bistro-borivali-kandivali-west-mumbai-371686",
+    "Swiggy, Shetty's Parcel Kitchen, Bhoiwada (Veg Tawa Pulao ₹200): https://www.swiggy.com/city/mumbai/shettys-parcel-kitchen-bhoiwada-rest76995",
+    "Swiggy, Shiv Sagar, Juhu Tara Road (₹330; premium, excluded): https://www.swiggy.com/menu/111513",
+    "Swiggy, Zakkas Pav Bhaji, Kalwa (MMR, ₹175): https://www.swiggy.com/city/mumbai/zakkas-pav-bhaji-kalwa-rest66062",
+    "Swiggy, Morya Misal, Ambarnath (MMR, ₹249): https://www.swiggy.com/city/mumbai/morya-misal-ambarnath-rest1255009",
+    "Swiggy, Potoba, West Mulund (special ₹160, not used): https://www.swiggy.com/restaurants/potoba-west-mulund-mumbai-88002",
+    "Swiggy, Tawa Tikka, Jogeshwari West (₹60, unconfirmed, not used): https://www.swiggy.com/restaurants/tawa-tikka-jog-gor-west-mumbai-396507",
+    "Swiggy, Bhau's Kitchen, Airoli (cheese variant, MMR): https://www.swiggy.com/restaurants/cheese-tawa-pulao-by-bhaus-kitchen-airoli-mumbai-45123",
+    "Swiggy, Tawa Twist, Goregaon East (paneer variant): https://www.swiggy.com/restaurants/tawa-twist-pure-veg-east-goregaon-mumbai-5948",
+    "Swiggy, Shakti Dosa, Bhayandar West (MMR ₹140): https://www.swiggy.com/city/mumbai/shakti-dosa-bhayandar-west-rest367068",
+    "Swiggy, Dakshinadi, Vashi (MMR ₹336.88): https://www.swiggy.com/city/mumbai/dakshinadi-village-vashi-rest1287366",
+    "magicpin, Dabba Garam, Worli (₹115): https://magicpin.in/Mumbai/Worli/Restaurant/Dabba-Garam/store/1534064/delivery",
+    "magicpin, Mumbai Fast Food, Mahakali (₹156): https://magicpin.in/Mumbai/Mahakali/Restaurant/Mumbai-Fast-Food/store/a36ab/menu",
+    "magicpin, Mastani Pavbhaji Centre, Kandivali West (₹170): https://magicpin.in/Mumbai/Kandivali-West/Restaurant/Mastani-Pavbhaji-Centre/store/5c78b7/delivery",
+    "magicpin, Tawa Tikka Express, Malad West (₹190): https://magicpin.in/Mumbai/Malad-West/Restaurant/Tawa-Tikka-Express/store/618ab7/menu/",
+    "magicpin, Maruti Pav Bhaji, Borivali West (₹199): https://magicpin.in/Mumbai/Borivali-West/Restaurant/Maruti-Pav-Bhaji/store/57b6b9/menu/",
+    "magicpin, Foodway Inn, Nerul (MMR ₹200): https://magicpin.in/Navi-Mumbai/Nerul/Restaurant/Foodway-Inn/store/379748/delivery",
+    "magicpin, Classic Pure Veg, Malad (₹150; dated, 2026-10-27 file): https://magicpin.in/Mumbai/Malad/Restaurant/Classic-Pure-Veg/store/521827/",
+    "Zomato, Veg Sutra, Mahakali (Tawa Pulao with Boondi Raita ₹329): https://www.zomato.com/mumbai/veg-sutra-mahakali/order",
+    "Zomato, Veggies, Mira Road (MMR ₹310, 650 ml 1-2 serves): https://www.zomato.com/mumbai/veggies-mira-road/order"
   ],
   "allergens": [
     "treeNut",
@@ -603,10 +625,14 @@
     {
       "date": "2026-10-27",
       "file": "FitPlate_Dishes_2026-10-27.md"
+    },
+    {
+      "date": "2026-12-03",
+      "file": "FitPlate_Dishes_2026-12-03.md"
     }
   ],
   "mergeMethod": {
-    "nutritionPerServing": "stable (single)",
+    "nutritionPerServing": "stable (mean-2)",
     "ingredients": "newest",
     "steps": "newest",
     "healthiness": "newest",
@@ -615,6 +641,7 @@
     "tags": "tag engine (tags.ts) on the merged dish"
   },
   "mergeNotes": [
-    "2026-10-27: research declares treeNut not detected from ingredient names; added"
+    "2026-10-27: research declares treeNut not detected from ingredient names; added",
+    "2026-12-03: research declares treeNut not detected from ingredient names; added"
   ]
 }

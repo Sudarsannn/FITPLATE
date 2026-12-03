@@ -531,7 +531,11 @@
     "The Third House, Andheri Lokhandwala, Swiggy Dineout menu (Methi Paneer seen in snippet): https://www.swiggy.com/restaurants/mumbai/andheri-lokhandwala/the-third-house-51016/dineout/menu",
     "Swiggy, Borivali Biryani Centre (BBC), Mira Road (Methi Chicken ₹435): https://www.swiggy.com/city/mumbai/borivali-biryani-centre-bbc--mira-road-rest37205",
     "Swiggy, Curry Leaves, Bangalore (Lehsuni Methi Murgh ₹403, not used): https://www.swiggy.com/menu/43417",
-    "Swiggy, Cibo Hotel Mathoshree, Dombivli (no methi chicken): https://www.swiggy.com/restaurants/cibo-hotel-mathoshree-dombivli-mumbai-101358"
+    "Swiggy, Cibo Hotel Mathoshree, Dombivli (no methi chicken): https://www.swiggy.com/restaurants/cibo-hotel-mathoshree-dombivli-mumbai-101358",
+    "Swiggy, Sheetal Restaurant and Bar, Khar West (Murgh Methi ₹670, seen 3 Dec 2026): https://www.swiggy.com/restaurants/sheetal-restaurant-and-bar-bandra-west-khar-west-mumbai-334921 and https://www.swiggy.com/menu/334921",
+    "Swiggy, Chulha Village, Hiranandani Estate, Thane West (Chicken Methi Keema ₹479, not used): https://www.swiggy.com/restaurants/chulha-village-hiranandani-estate-thane-west-thane-hiranandani-estate-mumbai-67518",
+    "Swiggy, Dalchini Kitchen, Sarjapura, Bangalore (Methi Chicken ₹339, not Mumbai, not used): https://www.swiggy.com/city/bangalore/dalchini-kitchen-sarjapura-rest1211361",
+    "Swiggy, Curry Leaves (Lehsuni Methi Murgh ₹403, city not confirmed, not used; carried over): https://www.swiggy.com/menu/43417"
   ],
   "allergens": [
     "milk"
@@ -634,10 +638,14 @@
     {
       "date": "2026-10-25",
       "file": "FitPlate_Dishes_2026-10-25.md"
+    },
+    {
+      "date": "2026-12-03",
+      "file": "FitPlate_Dishes_2026-12-03.md"
     }
   ],
   "mergeMethod": {
-    "nutritionPerServing": "stable (single)",
+    "nutritionPerServing": "stable (mean-2)",
     "ingredients": "newest",
     "steps": "newest",
     "healthiness": "newest",

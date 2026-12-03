@@ -616,7 +616,18 @@
     "Swiggy, Bikkgane Biryani, Chembur (not used): https://www.swiggy.com/city/mumbai/bikkgane-biryani-station-road-chembur-rest866739",
     "Swiggy, Mani's Dum Biryani, Chennai (nutrition context): https://www.swiggy.com/city/chennai/manis-dum-biryani-rajiv-gandhi-salai-rest397753",
     "Zomato, Egg. Biryani dish page, Mumbai (cost for two only): https://www.zomato.com/mumbai/restaurants/dish-egg-biryani",
-    "Curly Tales, AndaMental offer (promotion, not used): https://curlytales.com/andamental-andheri-offering-dish-%E2%82%B993-till-november-3rd/"
+    "Curly Tales, AndaMental offer (promotion, not used): https://curlytales.com/andamental-andheri-offering-dish-%E2%82%B993-till-november-3rd/",
+    "Swiggy, Sawantwadi Lunch Home, Lower Parel (₹210): https://swiggy.com/city/mumbai/sawantwadi-lunch-home-lower-parel-lower-parel-worli-rest802833",
+    "Swiggy, The Bengal Club, Malad East (₹239): https://swiggy.com/restaurants/the-bengal-club-thakur-village-malad-kan-east-mumbai-393921",
+    "Swiggy, Charcoal Eats - Biryani & Beyond, Wadala (₹229): https://www.swiggy.com/city/mumbai/charcoal-eats-biryani-and-beyond-wadala-rest7135 ; Mumbai biryani dish page (₹269): https://www.swiggy.com/city/mumbai/biryani-dish-restaurants ; Mazgaon (not used): https://www.swiggy.com/city/mumbai/charcoal-eats-biryani-and-beyond-ward-e-mazgaon-rest1073468",
+    "Zomato, Manorekha's Biryani House, Andheri East (₹210): https://www.zomato.com/mumbai/manorekhas-biryani-house-1-near-andheri-east-station/order",
+    "Zomato, Biryani By Kilo, Ghatkopar West (₹399): https://www.zomato.com/mumbai/biryani-by-kilo-vikhroli/order ; Vashi (Navi Mumbai): https://www.zomato.com/mumbai/biryani-by-kilo-vashi-navi-mumbai/order",
+    "Zomato, Matka Dum Biryani, Powai (₹250): https://www.zomato.com/mumbai/matka-dum-biryani-powai/order",
+    "magicpin, Biryani Pot, Lower Parel (₹295): https://magicpin.in/Mumbai/Lower-Parel/Restaurant/Biryani-Pot/store/1757435",
+    "magicpin, Biryani By Kilo, Powai (₹330.65): https://magicpin.in/Mumbai/Powai/Restaurant/Biryani-By-Kilo/store/155aa77/delivery/ ; Andheri West, Industrial Area (₹399): https://magicpin.in/Mumbai/Industrial-Area/Restaurant/Biryani-By-Kilo/store/158416c/delivery?itemId=115060212 ; Andheri West (₹314 discounted, not used): https://magicpin.in/Mumbai/Andheri-West/Restaurant/Biryani-By-Kilo/store/155a8ab",
+    "MMR, not used: Bikkgane Biryani, Mira Road (₹329, Swiggy): https://www.swiggy.com/city/mumbai/bikkgane-biryani-mira-road-rest616340 ; Matka Biryani, Vasai (Zomato): https://www.zomato.com/mumbai/matka-biryani-vasai/order ; Biryani Bazar, Mumbra (Zomato): https://www.zomato.com/mumbai/biryani-bazar-mumbra-thane/order ; Egg Katta, Virar (magicpin): https://magicpin.in/Mumbai/Virar/Restaurant/Egg-Katta/store/414618/delivery/ ; Mallow Restro Bar, Thane (dated, 2026-10-25): https://www.swiggy.com/restaurants/mallow-restro-bar-brahmand-phase-4-thane-hiranandani-mumbai-652904",
+    "Zomato dish pages (cost for two only, not used): https://www.zomato.com/mumbai/restaurants/dish-egg-biryani ; https://www.zomato.com/mumbai/restaurants/dish-egg-dum-biryani?icici=1&dish_id=55341",
+    "Swiggy, Mani's Dum Biryani, Chennai (nutrition context, dated 2026-10-25): https://www.swiggy.com/city/chennai/manis-dum-biryani-rajiv-gandhi-salai-rest397753"
   ],
   "allergens": [
     "milk",
@@ -712,10 +723,14 @@
     {
       "date": "2026-10-25",
       "file": "FitPlate_Dishes_2026-10-25.md"
+    },
+    {
+      "date": "2026-12-03",
+      "file": "FitPlate_Dishes_2026-12-03.md"
     }
   ],
   "mergeMethod": {
-    "nutritionPerServing": "stable (single)",
+    "nutritionPerServing": "stable (mean-2)",
     "ingredients": "newest",
     "steps": "newest",
     "healthiness": "newest",
